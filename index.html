@@ -104,7 +104,7 @@ input[type=number],.field{background:var(--paper2);border:2px solid var(--line);
 .cand{--c:var(--red);padding:.5em 1.2em;border-radius:12px;background:var(--paper2);border:3px solid var(--c);font-family:var(--display);font-weight:900;font-size:clamp(1.1em,2vw,1.8em);color:var(--c);animation:pop .5s both}
 @keyframes pop{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:none}}
 /* Board */
-.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.5em;width:100%;align-items:start}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.5em;width:100%;align-items:stretch}
 @media (max-width:820px){.board{grid-template-columns:1fr}}
 .rank{display:flex;flex-direction:column;gap:.45em;text-align:left}
 .rank-row{--c:var(--red);display:grid;grid-template-columns:1.8em minmax(0,7em) 1fr 3em;gap:.6em;align-items:center}
@@ -313,6 +313,18 @@ input[type=checkbox]{accent-color:var(--red);width:1.2em;height:1.2em}
 .lu .w-legs i{animation:none}
 .lu .w-name{font-size:1.7em;animation:none}
 @keyframes luBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-.6em) rotate(1.5deg)}}
+.rot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:.4em;width:100%;max-width:980px}
+.rot{background:var(--paper2);border:1.5px solid var(--line);border-radius:10px;padding:.35em .7em;font-size:.85em;font-weight:700;text-align:left}
+.hint{font-size:1.35em;font-weight:700}
+.hint.cur{font-size:1.75em;font-weight:900;color:var(--red)}
+.undo-btn{padding:.15em .7em;font-size:.8em;color:var(--muted)}
+.scorebar .sb-p.turn{animation:turnGlow 1.6s ease-in-out infinite;border-color:var(--c)}
+.scorebar .sb-p.turn .sb-place{color:#fff8ec;background:var(--c);border-radius:999px;padding:.05em .55em;font-family:var(--body);font-size:.7em}
+@keyframes turnGlow{0%,100%{box-shadow:0 0 0 2px var(--c),0 0 10px color-mix(in srgb,var(--c) 50%,transparent)}50%{box-shadow:0 0 0 4px var(--c),0 0 28px color-mix(in srgb,var(--c) 80%,transparent)}}
+.sb-place{font-size:1.05em;color:var(--ink)}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.r-stage{padding-bottom:6em!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -833,7 +845,7 @@ function fresh(old){
   const players=(old&&old.players)||['Anna','Ben','Clara','David','Eva','Felix'].map((n,i)=>({id:i+1,name:n,color:COLORS[i]}));
   const setDone=(old&&old.setDone)||[];let set=old&&old.set!=null?old.set:0;if(setDone.includes(set)){const nx=[0,1,2,3].find(i=>!setDone.includes(i));if(nx!=null)set=nx;}
   return {screen:'setup',players,nextId:(old&&old.nextId)||players.length+1,total:{},jokers:{},played:[],history:[],current:null,next:null,muted:old?old.muted:false,
-    cfg:old&&old.cfg,off:old&&old.off,big:old&&old.big,setDone,set};
+    cfg:old&&old.cfg,off:old&&old.off,big:old&&old.big,setDone,set,halftimeDone:false};
 }
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.players)&&s.screen){if(s.current&&!s.current.award){s.current=null;if(['intro','game','result'].includes(s.screen))s.screen='board';}s.players.forEach((p,i)=>{if(!COLORS.includes(p.color))p.color=COLORS[i%COLORS.length];});return s;}}catch(e){}return null;}
 let S=load()||fresh();
@@ -897,7 +909,7 @@ const endLink=()=>h('div',{class:'end-link tv-hide'},h('button',{class:'btn ghos
 
 const GAMES={
   wf:{name:'Wahr oder Falsch',kind:'Alle gegen alle',icon:'⚖️',
-    rules:'Ich lese eine Behauptung vor. Alle Kandidaten legen sich gleichzeitig fest: Daumen hoch für wahr, Daumen runter für falsch. Jede richtige Antwort bringt Punkte.',
+    rules:'Eine Behauptung erscheint. Alle legen sich gleichzeitig fest: Daumen hoch für wahr, Daumen runter für falsch. Dann wird aufgelöst, und jede richtige Antwort bringt Punkte.',
     per:1,score:'1 Punkt pro richtiger Antwort',unit:'richtig',
     init:()=>({i:0,phase:'ask',marks:{},items:shuffle(WF).slice(0,cfg('wf','n'))}),
     temp:g=>countMarks(g.marks),
@@ -915,7 +927,7 @@ const GAMES={
           h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten'))];
     }},
   emoji:{name:'Emoji-Rätsel',kind:'Alle gegen alle · mit Zettel',icon:'🧩',
-    rules:'Hinter den Emojis steckt ein Film, ein Lied oder ein Märchen. Jeder hat pro Rätsel nur kurz Zeit, um seine Antwort auf den Zettel zu schreiben, ohne sie laut zu sagen. Dann wird aufgelöst, und jede richtige Antwort bringt Punkte.',
+    rules:'Hinter den Emojis steckt ein Film, ein Lied oder ein Märchen. Jeder schreibt seine Antwort heimlich auf den Zettel, bevor die Zeit abläuft. Dann wird aufgelöst, und jede richtige Antwort bringt Punkte.',
     per:1,score:'1 Punkt pro richtiger Antwort',unit:'richtig',
     init:()=>({i:0,phase:'ask',marks:{},items:shuffle(EMOJI).slice(0,cfg('emoji','n'))}),
     temp:g=>countMarks(g.marks),
@@ -936,7 +948,7 @@ const GAMES={
           g.i<g.items.length-1?h('button',{class:'btn gold big',onclick:()=>{g.i++;g.phase='ask';update();}},'Nächstes Rätsel'):h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')]:null];
     }},
   estimate:{name:'Schätzen',kind:'Alle gegen alle',icon:'🎯',
-    rules:'Ich stelle eine Frage, auf die niemand die genaue Antwort weiß. Jeder nennt nacheinander seine Zahl, ich tippe sie ein. Wer am nächsten dran ist, bekommt die volle Punktzahl, der Zweitnächste die Hälfte. Gleich nah heißt: gleiche Punkte.',
+    rules:'Eine Frage erscheint, auf die niemand die genaue Antwort weiß. Jeder nennt reihum seine Zahl, sie wird eingetippt. Wer am nächsten dran ist, bekommt die volle Punktzahl, der Zweitnächste die Hälfte. Gleich nah heißt: gleiche Punkte.',
     per:1,score:'2 Punkte für den Nächsten, 1 für den Zweitnächsten',unit:'Punkte',
     init:()=>({i:0,phase:'ask',marks:{},second:{},guesses:{},items:shuffle(ESTIMATE).slice(0,cfg('estimate','n'))}),
     temp:g=>{const p1=cfg('estimate','p'),p2=Math.floor(p1/2),t={};Object.values(g.marks).forEach(a=>(a||[]).forEach(id=>t[id]=(t[id]||0)+p1));Object.values(g.second||{}).forEach(a=>(a||[]).forEach(id=>t[id]=(t[id]||0)+p2));return t;},
@@ -945,7 +957,7 @@ const GAMES={
       const body=[progress(g.i,g.items.length),h('div',{class:'card'},h('div',{class:'big-text'},it.q))];
       if(!rev){
         body.push(h('div',{class:'est-grid'},S.players.map(p=>h('label',{for:`est-${g.i}-${p.id}`,style:`color:${p.color}`},p.name,
-          h('input',{type:'number',inputmode:'numeric',id:`est-${g.i}-${p.id}`,value:gs[p.id]??'',oninput:e=>{gs[p.id]=e.target.value;save();}})))));
+          h('input',{type:'number',inputmode:'numeric',id:`est-${g.i}-${p.id}`,value:gs[p.id]??'',oninput:e=>{gs[p.id]=e.target.value;save();syncUndoBase();}})))));
         body.push(h('button',{class:'btn gold big',onclick:()=>{
           const vals=Object.entries(gs).filter(([,v])=>v!==''&&!isNaN(parseFloat(v))).map(([id,v])=>[+id,Math.abs(parseFloat(v)-it.a)]);
           const best=Math.min(...vals.map(v=>v[1]));
@@ -963,7 +975,7 @@ const GAMES={
       return body;
     }},
   sprint:{name:'30-Sekunden-Sprint',kind:'Hot Seat',icon:'⏱️',
-    rules:'Jeder Kandidat kommt einzeln auf den heißen Stuhl und bekommt ein eigenes Thema. Gegen die Uhr nennt er so viele passende Begriffe wie möglich. Ich zähle mit. Wer die meisten schafft, gewinnt.',
+    rules:'Jeder kommt einzeln auf den heißen Stuhl und bekommt ein eigenes Thema. Gegen die Uhr nennt er so viele passende Begriffe wie möglich, die anderen zählen mit. Wer die meisten schafft, gewinnt.',
     init:()=>{const o=shuffle(ids());return {order:o,topics:shuffle(SPRINT).slice(0,o.length),t:0,phase:'ready',counts:{}};},
     temp:g=>({...g.counts}),
     view(g){
@@ -1015,7 +1027,7 @@ const GAMES={
       return body;
     }},
   bomb:{name:'Tick-Tack-Bumm',kind:'Alle gegen alle',icon:'💣',
-    rules:'Ich nenne eine Kategorie und zünde die Bombe. Reihum nennt jeder einen passenden Begriff und gibt die Bombe an den Nächsten weiter. Niemand weiß, wann die Bombe hochgeht. Wer sie in dem Moment hat, fliegt raus. Wer einen Begriff wiederholt, Unsinn sagt oder zu lange zögert, fliegt sofort raus. Das entscheidet der Moderator. Wer länger durchhält, landet weiter vorn.',
+    rules:'Eine Kategorie erscheint, dann tickt die Bombe. Reihum nennt jeder einen passenden Begriff und gibt die Bombe weiter. Niemand weiß, wann sie hochgeht. Wer sie in dem Moment hat, fliegt raus. Wer einen Begriff wiederholt, Unsinn sagt oder zu lange zögert, fliegt ebenfalls raus. Wer länger durchhält, landet weiter vorn.',
     init:()=>({alive:ids(),cats:shuffle(BOMB),ci:0,phase:'ready',out:[],dur:35}),
     temp:g=>{const t={};g.out.forEach((id,i)=>t[id]=i+1);g.alive.forEach(id=>t[id]=g.out.length+1);return t;},
     view(g){
@@ -1123,7 +1135,7 @@ function scoreTable(sc,unit){
   return h('table',{class:'table'},Object.keys(sc).map(Number).sort((a,b)=>sc[b]-sc[a]).map(id=>h('tr',{},h('td',{style:`color:${P(id).color}`},nm(id)),h('td',{},sc[id]+' '+unit))));
 }
 function rotationView(rounds){
-  return h('table',{class:'table'},rounds.map((r,i)=>h('tr',{},h('td',{},`Runde ${i+1}`),h('td',{style:'text-align:left'},r.pairs.map(p=>p.map(nm).join(' & ')).join('  ·  ')),h('td',{class:'muted'},r.bye?nm(r.bye)+' setzt aus':''))));
+  return h('div',{class:'rot-grid'},rounds.map((r,i)=>h('div',{class:'rot muted'},`Runde ${i+1}: `+r.pairs.map(p=>p.map(nm).join(' & ')).join(' · ')+(r.bye?` (${nm(r.bye)} setzt aus)`:''))));
 }
 function stageGame(cfg0){const cfg_=cfg0;
   return {name:cfg0.name,kind:'Bühne · jeder ist einmal dran',icon:cfg0.icon,rules:cfg0.rules,
@@ -1176,11 +1188,11 @@ function stageGame(cfg0){const cfg_=cfg0;
     }};
 }
 GAMES.taboo=stageGame({key:'taboo',name:'Tabu',icon:'🤐',verb:'Erklärt jetzt',cards:TABOO,
-  rules:'Jeder ist einmal dran und erklärt gegen die Uhr so viele Begriffe wie möglich, ohne die verbotenen Wörter zu benutzen. Wer richtig rät, ruft rein. Für jeden erratenen Begriff bekommen Erklärer und Rater Punkte. Einmal pro Runde darf man einen Begriff überspringen. Nach jeder Runde könnt ihr die Punkte noch korrigieren.'});
+  rules:'Jeder ist einmal dran und erklärt gegen die Uhr so viele Begriffe wie möglich, ohne die verbotenen Wörter zu benutzen. Wer richtig rät, ruft rein. Für jeden erratenen Begriff bekommen Erklärer und Rater Punkte. Einmal pro Runde darf man überspringen. Nach jeder Runde könnt ihr die Punkte noch korrigieren.'});
 GAMES.mime=stageGame({key:'mime',name:'Pantomime',icon:'🎭',verb:'Spielt jetzt vor',cards:MIME,foul:'Geredet oder Geräusch gemacht',
-  rules:'Jeder ist einmal dran und stellt gegen die Uhr so viele Begriffe wie möglich dar, ganz ohne Worte und Geräusche. Wer richtig rät, ruft rein. Für jeden erratenen Begriff bekommen Darsteller und Rater Punkte. Einmal pro Runde darf man einen Begriff überspringen. Nach jeder Runde könnt ihr die Punkte noch korrigieren.'});
+  rules:'Jeder ist einmal dran und stellt gegen die Uhr so viele Begriffe wie möglich dar, ganz ohne Worte und Geräusche. Wer richtig rät, ruft rein. Für jeden erratenen Begriff bekommen Darsteller und Rater Punkte. Einmal pro Runde darf man überspringen. Nach jeder Runde könnt ihr die Punkte noch korrigieren.'});
 GAMES.same={name:'Gleiche Gedanken',kind:'Paare (Rotation)',icon:'🧠',pairs:true,
-  rules:'Jede Runde werden die Paare neu gemischt, und einer setzt aus. Ich nenne ein Thema, zum Beispiel „Das beste Weihnachtsessen“. Jeder hat kurz Zeit, um geheim ein einziges Wort auf den Zettel zu schreiben. Dann zeigen alle gleichzeitig. Haben beide im Paar dasselbe Wort, bekommen beide Punkte.',
+  rules:'Jede Runde werden die Paare neu gemischt, und einer setzt aus. Ein Thema erscheint, zum Beispiel „Ein Haustier“. Jeder schreibt heimlich ein einziges Wort auf. Dann zeigen alle gleichzeitig. Haben beide im Paar dasselbe Wort, bekommen beide Punkte.',
   per:1,score:'1 Punkt pro Übereinstimmung',unit:'Übereinstimmungen',
   init:()=>{const rounds=makeRotation(cfg('same','n'));return {rounds,topics:shuffle(SAME).slice(0,rounds.length),i:0,phase:'think',marks:{}};},
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.entries(g.marks).forEach(([ri,arr])=>arr.forEach(pi=>{const p=g.rounds[ri]&&g.rounds[ri].pairs[pi];if(p)p.forEach(id=>t[id]=(t[id]||0)+1);}));return t;},
@@ -1221,7 +1233,7 @@ GAMES.ladder={name:'Hinweis-Leiter',kind:'Alle gegen alle · mit Zettel',icon:'�
     const body=[progress(g.i,g.items.length),h('div',{class:'kicker'},`Begriff ${g.i+1} von ${g.items.length}`),
       !rev?h('span',{class:'pill gold'},`Hinweis ${g.hint+1} von 5 · wer jetzt einloggt, kann ${pts(5-g.hint)} holen`):null,
       h('div',{class:'card',style:'max-width:860px;text-align:left'},h('ol',{style:'margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:.35em'},
-        it.h.slice(0,rev?5:g.hint+1).map((t,k)=>h('li',{style:`font-size:${k===g.hint&&!rev?'1.45em':'1.15em'};font-weight:${k===g.hint&&!rev?900:700}`},t))))];
+        it.h.slice(0,rev?5:g.hint+1).map((t,k)=>h('li',{class:k===g.hint&&!rev?'hint cur':'hint'},t))))];
     if(!rev){
       body.push(h('p',{class:'muted',style:'margin:0'},'Sicher? Antwort und Hinweis-Nummer auf den Zettel!'));
       body.push(g.hint<4?h('button',{class:'btn gold big',onclick:()=>{g.hint++;sfx.click();update();}},'Nächster Hinweis')
@@ -1278,7 +1290,7 @@ function likelyRound(g,i){
   return {cnt,max,top,hit};
 }
 GAMES.likely={name:'Wer würde am ehesten …?',kind:'Alle gegen alle · mit Zettel',icon:'🤔',
-  rules:'Ich stelle eine Frage wie „Wer würde am ehesten an Heiligabend auf dem Sofa einschlafen?“. Jeder hat kurz Zeit, um geheim einen Namen aus der Runde aufzuschreiben, auch den eigenen. Dann zeigen alle gleichzeitig. Wer den Namen gewählt hat, den die meisten aufgeschrieben haben, bekommt Punkte.',
+  rules:'Eine Frage erscheint, zum Beispiel „Wer würde am ehesten an Heiligabend auf dem Sofa einschlafen?“. Jeder schreibt heimlich einen Namen aus der Runde auf, auch den eigenen. Dann zeigen alle gleichzeitig. Wer den Namen gewählt hat, den die meisten aufgeschrieben haben, bekommt Punkte.',
   per:1,score:'1 Punkt, wenn du mit der Mehrheit liegst',unit:'mit der Mehrheit',
   init:()=>({qs:shuffle(LIKELY).slice(0,cfg('likely','n')),i:0,phase:'think',votes:{}}),
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);g.qs.forEach((_,i)=>likelyRound(g,i).hit.forEach(id=>t[id]=(t[id]||0)+1));return t;},
@@ -1394,9 +1406,25 @@ function award(){
   Object.keys(c.award).map(Number).forEach(id=>{S.total[id]=total(id)+gain(c,id);});
   S.history.push({key:c.key,award:{...c.award},double:c.double.slice()});
   if(c.key==='final'){S.screen='ceremony';S.current=null;save();render();sfx.fanfare();confetti(7000);return;}
-  S.played.push(c.key); S.current=null; S.screen='board'; save(); render();
+  S.played.push(c.key); S.current=null;
+  const half=Math.ceil(activeGames().length/2);
+  if(!S.halftimeDone&&activeGames().length>=4&&S.played.length===half){S.halftimeDone=true;S.screen='halftime';save();render();sfx.win();confetti(3000);return;}
+  S.screen='board'; save(); render();
 }
 function update(){save();render();}
+let undoStack=[], undoBase=null, undoKey=null;
+function trackUndo(){
+  if(S.screen!=='game'||!S.current){undoStack=[];undoBase=null;undoKey=null;return;}
+  const key=S.current.key+':'+S.played.length, cur=JSON.stringify(S.current.g);
+  if(key!==undoKey){undoKey=key;undoStack=[];undoBase=cur;return;}
+  if(undoBase&&undoBase!==cur){undoStack.push(undoBase);if(undoStack.length>30)undoStack.shift();}
+  undoBase=cur;
+}
+function syncUndoBase(){if(S.screen==='game'&&S.current)undoBase=JSON.stringify(S.current.g);}
+function undo(){
+  if(!undoStack.length||!S.current) return;
+  stopAll(); const prev=undoStack.pop(); S.current.g=JSON.parse(prev); undoBase=prev; sfx.click(); save(); render();
+}
 
 /* =====================================================================
    Bildschirme
@@ -1404,10 +1432,11 @@ function update(){save();render();}
 function render(){
   if(isRemote()) return renderRemote();
   if(S.screen==='showintro'&&document.querySelector('.intro-stage')){publishCtrl();return;}
+  trackUndo();
   const app=$('#app'); app.replaceChildren();
   app.append(headerView());
   const main=h('main',{}); app.append(main);
-  const scr={setup:setupView,opening:openingView,board:boardView,intro:introView,game:gameView,result:resultView,ceremony:ceremonyView,tiebreak:tiebreakView}[S.screen]||setupView;
+  const scr={setup:setupView,opening:openingView,board:boardView,intro:introView,game:gameView,result:resultView,ceremony:ceremonyView,halftime:halftimeView,tiebreak:tiebreakView}[S.screen]||setupView;
   if(ROOM&&innerWidth<760) main.append(h('div',{class:'phone-hint','data-noremote':''},
     h('span',{},'📱 Du bist am Handy? Dann nutze es als Fernbedienung für die Show am Fernseher.'),
     h('button',{class:'btn gold','data-noremote':'',onclick:()=>setRole('remote')},'Als Fernbedienung nutzen')));
@@ -1474,22 +1503,31 @@ function headerView(){
   let info='';
   if(S.current){const G=GAMES[S.current.key];info=(S.current.key==='final'?`Finale · ${G.name} · ${FINAL_VALUE} Punkte für den Sieger`:`Spiel ${S.played.length+1} von ${SHOW_GAMES.length} · ${G.name}`);}
   else if(S.screen==='board') info=S.played.length<SHOW_GAMES.length?`Gleich: Spiel ${S.played.length+1} von ${SHOW_GAMES.length}`:'Gleich: die Siegerehrung';
-  return h('header',{},h('div',{class:'logo'},'Die große Weihnachtsshow'),h('div',{class:'hdr-info'},remoteOn?'📱 Fernbedienung verbunden · ':'',info),
+  return h('header',{},h('div',{class:'logo'},'Die große Weihnachtsshow'),h('div',{class:'hdr-info'},remoteOn?h('span',{title:'Handy-Fernbedienung verbunden','aria-label':'Handy-Fernbedienung verbunden'},'📱 '):'',info),
     h('div',{class:'hdr-actions'},
       h('button',{class:'btn',onclick:()=>{S.muted=!S.muted;update();},'aria-label':'Ton an oder aus'},S.muted?'🔇 Ton aus':'🔊 Ton an'),
       h('button',{class:'btn',onclick:()=>{const d=document;try{if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}},'⛶ Vollbild'),
       h('button',{class:'btn',onclick:menuModal},'☰ Menü')));
 }
+function activeTurn(){
+  const c=S.current; if(!c||S.screen!=='game') return [];
+  const g=c.g;
+  try{
+    if(c.key==='sprint'||c.key==='taboo'||c.key==='mime'||c.key==='who') return g.t<g.order.length?[g.order[g.t]]:[];
+    if(c.key==='duel') return g.i<g.seq.length?g.seq[g.i].slice():[];
+  }catch(e){}
+  return [];
+}
 function scoreBar(){
   const r=ranking(), lead=r.length&&r[0].s>0?r[0].s:null;
   const place={};r.forEach((x,i)=>place[x.id]=i===0||x.s!==r[i-1].s?i+1:place[r[i-1].id]);
   return h('div',{class:'scorebar',style:`--n:${S.players.length}`},S.players.map(p=>{
-    const j=J(p.id), isLead=total(p.id)===lead;
-    return h('button',{class:'sb-p'+(isLead?' lead':''),'data-pid':p.id,style:`--c:${p.color}`,onclick:()=>playerModal(p.id),title:'Punkte und Joker bearbeiten'},
+    const j=J(p.id), isLead=total(p.id)===lead, turn=activeTurn().includes(p.id);
+    return h('button',{class:'sb-p'+(isLead?' lead':'')+(turn?' turn':''),'data-pid':p.id,style:`--c:${p.color}`,onclick:()=>playerModal(p.id),title:'Punkte und Joker bearbeiten'},
       h('span',{class:'sb-ava'},avatar(p.id,'2.7em'),isLead?h('span',{class:'crown'},'👑'):null),
       h('span',{class:'sb-name'},p.name||'Kandidat'),
       h('span',{class:'sb-score'},total(p.id)),
-      h('span',{class:'sb-place'},lead!==null?place[p.id]+'.':''),
+      h('span',{class:'sb-place'},turn?'ist dran':lead!==null?place[p.id]+'.':''),
       h('span',{class:'sb-j'},h('span',{class:'jk-badge'+(j.x2?' used':''),title:j.x2?'×2-Joker verbraucht':'×2-Joker verfügbar','aria-label':j.x2?'×2-Joker verbraucht':'×2-Joker verfügbar'},'×2')));
   }));
 }
@@ -1505,10 +1543,10 @@ function setupView(){
   const started=S.history.length>0||S.current;
   return [h('div',{class:'kicker'},'Vor der Show'),h('h1',{},'Die Kandidaten'),
     h('p',{class:'muted'},'Trag die Namen ein (2 bis 12 Kandidaten). Tipp auf den Kreis links, um ein Bild auszuwählen.'),
-    h('div',{class:'setup-list'},S.players.map(p=>h('div',{class:'setup-item'},h('button',{class:'ava-btn',title:'Bild auswählen','aria-label':'Bild für '+(p.name||'Kandidat')+' auswählen','data-noremote':'',onclick:()=>pickImage(p)},avatar(p.id,'2.4em'),h('span',{class:'ava-plus'},'📷')),
+    h('div',{class:'setup-list'},S.players.map(p=>h('div',{class:'setup-item'},h('button',{class:'ava-btn',title:'Bild auswählen','aria-label':'Bild für '+(p.name||'Kandidat')+' auswählen','data-imgpid':p.id,onclick:()=>pickImage(p)},avatar(p.id,'2.4em'),h('span',{class:'ava-plus'},'📷')),
       h('input',{id:'name-'+p.id,value:p.name,'aria-label':'Name Kandidat '+(S.players.indexOf(p)+1),maxlength:18,oninput:e=>{p.name=e.target.value;save();}}),
       p.img?h('button',{'aria-label':'Bild entfernen: '+(p.name||'Kandidat'),title:'Bild entfernen','data-noremote':'',style:'font-size:.75em',onclick:()=>{delete p.img;update();}},'🗑️'):null,
-      S.players.length>2?h('button',{'aria-label':'Entfernen: '+(p.name||'Kandidat'),onclick:()=>{S.players=S.players.filter(x=>x!==p);update();}},'×'):null))),
+      S.players.length>2?h('button',{'data-noremote':'','aria-label':'Entfernen: '+(p.name||'Kandidat'),onclick:()=>{S.players=S.players.filter(x=>x!==p);update();}},'×'):null))),
     setPicker(started),
     h('div',{class:'row'},
       h('button',{class:'btn','data-noremote':'',onclick:gamesModal},`🎮 Spiele (${activeGames().length})`),
@@ -1522,9 +1560,9 @@ function openingView(){
     h('div',{class:'cands'},S.players.map((p,i)=>h('div',{class:'cand',style:`--c:${p.color};animation-delay:${.4+i*.25}s`},avatar(p.id,'2.6em'),p.name))),
     h('div',{class:'card',style:'max-width:780px;text-align:left'},
       h('h3',{style:'color:var(--red);margin-bottom:.5em'},'So läuft die Show'),
-      h('p',{style:'margin:.3em 0'},'Das Glücksrad bestimmt die Reihenfolge der Spiele. Bei Quiz-Spielen zählt jeder Treffer direkt. Bei den anderen Spielen gibt es Platzpunkte: 5 für den 1. Platz, dann 3, 2, 1 und 0.'),
-      h('p',{style:'margin:.3em 0'},'Jeder Kandidat hat einen ×2-Joker für die ganze Show: Vor einem Spiel angesagt, verdoppelt er die Punkte aus diesem Spiel (nicht im Finale).'),
-      h('p',{style:'margin:.3em 0'},'Wer nach allen Spielen die meisten Punkte hat, wird zum Sieger gekrönt.')),
+      h('p',{style:'margin:.3em 0'},'Das Glücksrad bestimmt die Reihenfolge der Spiele. Vor jedem Spiel steht, wie es gewertet wird: Punkte pro Treffer oder Punkte nach Platzierung.'),
+      h('p',{style:'margin:.3em 0'},'Jeder hat einen ×2-Joker für die ganze Show. Wer ihn vor einem Spiel einsetzt, bekommt in diesem Spiel doppelte Punkte.'),
+      h('p',{style:'margin:.3em 0'},'Wer am Ende die meisten Punkte hat, wird gekrönt. Bei Gleichstand entscheidet eine Stechfrage.')),
     h('button',{class:'btn gold big',onclick:()=>{S.screen='board';update();}},'Zum Glücksrad')];
 }
 let wheelRot=0, spinning=false;
@@ -1576,6 +1614,12 @@ function standingsView(){
       h('span',{class:'rank-pos'},x.place+'.'),h('span',{class:'rank-name'},avatar(x.id,'1.6em'),nm(x.id)),
       h('span',{class:'rank-bar'},h('i',{style:`width:${x.s/max*100}%`})),
       h('span',{class:'rank-pts'},x.s,' ',gain(x),' ',move(x))))):null);
+}
+function halftimeView(){
+  return [h('div',{class:'kicker'},`Nach ${S.played.length} von ${activeGames().length} Spielen`),h('h1',{},'☕ Halbzeit!'),
+    h('p',{class:'big-text',style:'font-size:1.3em;font-weight:700;margin:0'},'Zeit für eine kurze Pause: Getränke nachfüllen, Plätzchen holen, durchatmen.'),
+    h('div',{style:'width:100%;max-width:720px'},standingsView()),
+    h('button',{class:'btn gold huge',onclick:()=>{S.screen='board';update();}},'Weiter zur zweiten Hälfte')];
 }
 function boardView(){
   const r=ranking(), max=Math.max(1,...r.map(x=>x.s)), rem=remaining();
@@ -1649,7 +1693,7 @@ function introView(){
   const parts=[h('div',{class:'kicker'},(c.key==='final'?'Finale':`Spiel ${S.played.length+1}`)+' · '+G.kind),
     h('h1',{},G.icon+' '+G.name),h('span',{class:'pill gold'},c.key==='final'?`Der Sieger bekommt ${FINAL_VALUE} Punkte`:'Wertung: '+scoreText(c.key)),
     settingsLine(c.key)?h('div',{class:'muted',style:'font-weight:800'},settingsLine(c.key)):null,
-    h('div',{class:'card',style:'max-width:820px'},h('p',{class:'big-text',style:'font-size:1.25em;font-weight:600;margin:0'},G.rules))];
+    h('div',{class:'card',style:'max-width:820px'},h('p',{class:'big-text rules',style:'font-size:1.25em;font-weight:600;margin:0'},G.rules))];
   if(G.duel&&c.key!=='final') parts.push(h('div',{class:'kicker'},'Im Ring'),vsView(g.duel,{},null),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
   if(c.key==='final') parts.push(h('div',{class:'kicker'},'Im Showdown'),vsView(g.duel,{},null));
   if(G.pairs) parts.push(h('div',{class:'kicker'},'Die Paarungen (jeder spielt mit jedem)'),rotationView(g.rounds),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
@@ -1661,7 +1705,8 @@ function introView(){
 function gameView(){
   const c=S.current; if(!c){S.screen='board';return boardView();}
   const G=GAMES[c.key];
-  return [h('div',{class:'kicker'},G.icon+' '+G.name+(c.double.length?' · ×2: '+c.double.map(nm).join(', '):'')),...[G.view(c.g)].flat(),c.key!=='final'?endLink():null];
+  return [h('div',{class:'row',style:'gap:.6em'},h('div',{class:'kicker'},G.icon+' '+G.name+(c.double.length?' · ×2: '+c.double.map(nm).join(', '):'')),
+    undoStack.length?h('button',{class:'btn ghost undo-btn',onclick:undo,title:'Letzten Schritt rückgängig machen'},'↶ Zurück'):null),...[G.view(c.g)].flat(),c.key!=='final'?endLink():null];
 }
 function resultView(){
   const c=S.current, G=GAMES[c.key], t=c.temp||{};
@@ -1980,6 +2025,7 @@ function collectBlocks(root){
   const walk=el=>{
     for(const c of el.children){
       if(c.matches('canvas,.progress,.podium,.timer,.pointer,.wheel-wrap>canvas')||c.hasAttribute('data-noremote')) continue;
+      if(c.tagName==='BUTTON'&&c.hasAttribute('data-imgpid')){ const pid=+c.getAttribute('data-imgpid'); out.push({k:'img',id:pid,t:(P(pid).name||'Kandidat').slice(0,24),has:P(pid).img?1:0}); continue; }
       if(c.tagName==='BUTTON'){ if(!c.disabled&&rid<MAXB) out.push({k:'b',...btn(c)}); continue; }
       if(c.tagName==='INPUT'){ c.dataset.rin=iid;
         const lab=(c.labels&&c.labels[0]?txt(c.labels[0]):c.getAttribute('aria-label')||'').slice(0,40);
@@ -1988,6 +2034,7 @@ function collectBlocks(root){
         if(bs.length) out.push({k:'c',b:bs.map(btn)}); else { const t=[...c.children].map(txt).filter(Boolean).join('  ·  '); if(t) out.push({k:'m',t:t.slice(0,90)}); } continue; }
       if(c.tagName==='TR'&&c.querySelector('button')){ const tds=[...c.children];
         out.push({k:'r',t:txt(tds[1]||c).slice(0,24),pt:txt(c.querySelector('strong')||c).slice(0,12),b:[...c.querySelectorAll('button')].map(btn)}); continue; }
+      if(c.matches('.rules')){ out.push({k:'t',t:txt(c).slice(0,600)}); continue; }
       if(c.matches('h1,h2')){ out.push({k:'h',t:txt(c).slice(0,60)}); continue; }
       if(c.matches('.kicker')){ out.push({k:'k',t:txt(c).slice(0,60)}); continue; }
       if(c.matches('.warn')){ out.push({k:'w',t:txt(c).slice(0,70)}); continue; }
@@ -2004,7 +2051,7 @@ function publishCtrl(){
   const main=$('main'); if(!main) return;
   const v=++ctrlSeq;
   let bl=collectBlocks(main);
-  const ti=(($('.hdr-info')||{}).textContent||'').replace('📱 Fernbedienung verbunden · ','').slice(0,70)||'Die große Weihnachtsshow';
+  const ti=(($('.hdr-info')||{}).textContent||'').replace(/^📱\s*/,'').slice(0,70)||'Die große Weihnachtsshow';
   const hideT=S.current&&S.current.key==='bomb';
   const tm=T&&!hideT?{left:Math.max(0,Math.round(T.end-performance.now())),sec:T.sec}:null;
   let ctrl={v,ti,bl,s:secretInfo(),tm};
@@ -2054,7 +2101,7 @@ function renderRemote(){
   if(remoteTimer){clearInterval(remoteTimer);remoteTimer=null;}
   app.replaceChildren();
   app.append(h('header',{},h('div',{class:'logo'},'📱 Fernbedienung'),h('div',{class:'hdr-info'},''),
-    h('div',{class:'hdr-actions'},h('button',{class:'btn',onclick:()=>setRole('display')},'Als Bildschirm'))));
+    h('div',{class:'hdr-actions'},h('button',{class:'btn','aria-label':'Fernbedienung beenden',onclick:()=>{let close;close=modal('Fernbedienung beenden?',h('p',{style:'margin:0'},'Das Handy zeigt dann wieder die normale Show-Ansicht und steuert den Fernseher nicht mehr.'),h('button',{class:'btn red',onclick:()=>{close();setRole('display');}},'Ja, als Bildschirm nutzen'));}},'⋯'))));
   const body=[];
   const codeForm=()=>{const inp=h('input',{type:'text',id:'tv-code',class:'field',autocomplete:'off',maxlength:6,placeholder:'z. B. K7M2QX',style:'text-transform:uppercase;font-size:1.4em;text-align:center;letter-spacing:.2em',value:(remoteTarget()||'').toUpperCase()});
     return [h('label',{for:'tv-code',style:'font-weight:800'},'Code vom Fernseher'),inp,
@@ -2109,12 +2156,49 @@ function renderRemote(){
         b.b[0]?h('button',{class:'btn r-pm','aria-label':b.b[0].t,onclick:()=>send('press',{i:b.b[0].i})},'−'):null,
         h('strong',{class:'r-row-p'},b.pt),
         b.b[1]?h('button',{class:'btn r-pm','aria-label':b.b[1].t,onclick:()=>send('press',{i:b.b[1].i})},'+'):null));
+      else if(b.k==='img') body.push(h('button',{class:'btn r-btn r-img','data-imgid':b.id,onclick:()=>remotePickImage(b.id,b.t)},(b.has?'📷 Bild ändern: ':'📷 Bild wählen: ')+b.t));
       else if(b.k==='b') body.push(mkBtn(b));
     }
     flushInputs();
   }
   app.append(h('main',{},h('div',{class:'stage r-stage'},body)));
   if(focusId){const el=document.getElementById(focusId);if(el)el.focus();}
+}
+/* ---- Bilder vom Handy: verkleinern, in Stücken schicken, am Fernseher zusammensetzen ---- */
+const imgParts={};
+function handleImg(msg){
+  if(isRemote()||msg.sameTab) return;
+  const d=msg.data||{}; if(typeof d.tag!=='string'||typeof d.d!=='string'||!(d.n>0&&d.n<=40)) return;
+  const b=(imgParts[d.tag]=imgParts[d.tag]||{n:d.n,parts:{},id:+d.id,t:Date.now()});
+  b.parts[d.k]=d.d;
+  if(Object.keys(b.parts).length===b.n){
+    delete imgParts[d.tag];
+    const data=Array.from({length:b.n},(_,i)=>b.parts[i]||'').join('');
+    const p=S.players.find(x=>x.id===b.id);
+    if(p&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(data)&&data.length<80000){p.img=data;sfx.good();update();}
+  }
+}
+function remotePickImage(pid,name){
+  const inp=h('input',{type:'file',accept:'image/*,.jpg,.jpeg,.png,.webp,.gif',style:'display:none'});
+  const status=t=>{const el=document.querySelector(`[data-imgid="${pid}"]`);if(el)el.textContent=t;};
+  const fail=()=>{status('📷 Bild nicht lesbar – anderes Foto probieren');};
+  const send=dataUrl=>{
+    const tag=Math.random().toString(36).slice(2,10), size=2800, n=Math.ceil(dataUrl.length/size);
+    status(`📤 Sende Bild für ${name} …`);
+    let k=0;const next=()=>{ if(k>=n){status(`✓ Bild für ${name} gesendet`);return;}
+      ROOM.emit('img',{id:pid,tag,n,k,d:dataUrl.slice(k*size,(k+1)*size)}).catch(()=>{});k++;setTimeout(next,120);};
+    next();
+  };
+  const draw=(src,w,h0)=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+    const m=Math.min(w,h0);x.drawImage(src,(w-m)/2,(h0-m)/2,m,m,0,0,N,N);send(c.toDataURL('image/jpeg',.75));};
+  inp.addEventListener('change',()=>{
+    const f=inp.files&&inp.files[0]; inp.remove(); if(!f||!ROOM) return;
+    const viaBitmap=()=>{if(window.createImageBitmap)createImageBitmap(f).then(bm=>draw(bm,bm.width,bm.height)).catch(fail);else fail();};
+    const fr=new FileReader();
+    fr.onload=()=>{const im=new Image();im.onload=()=>draw(im,im.naturalWidth,im.naturalHeight);im.onerror=viaBitmap;im.src=fr.result;};
+    fr.onerror=viaBitmap; fr.readAsDataURL(f);
+  });
+  document.body.append(inp); inp.click();
 }
 function handleRemote(topic,msg){
   if(isRemote()||msg.sameTab) return;
@@ -2145,6 +2229,7 @@ async function initRoom(){
   if(!ROOM){ if(isRemote()) render(); return; }
   ROOM.on('press',m=>handleRemote('press',m),()=>{});
   ROOM.on('set',m=>handleRemote('set',m),()=>{});
+  ROOM.on('img',m=>handleImg(m),()=>{});
   ROOM.onPeers(ch=>{
     if(isRemote()){renderRemote();return;}
     const on=ch.peers.some(p=>!p.sameTab&&p.presence&&p.presence.role==='remote');
