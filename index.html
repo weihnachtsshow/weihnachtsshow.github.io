@@ -325,6 +325,7 @@ input[type=checkbox]{accent-color:var(--red);width:1.2em;height:1.2em}
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .r-stage{padding-bottom:6em!important}
+.r-del{align-self:flex-end;margin-top:-.3em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1546,7 +1547,7 @@ function setupView(){
     h('div',{class:'setup-list'},S.players.map(p=>h('div',{class:'setup-item'},h('button',{class:'ava-btn',title:'Bild auswählen','aria-label':'Bild für '+(p.name||'Kandidat')+' auswählen','data-imgpid':p.id,onclick:()=>pickImage(p)},avatar(p.id,'2.4em'),h('span',{class:'ava-plus'},'📷')),
       h('input',{id:'name-'+p.id,value:p.name,'aria-label':'Name Kandidat '+(S.players.indexOf(p)+1),maxlength:18,oninput:e=>{p.name=e.target.value;save();}}),
       p.img?h('button',{'aria-label':'Bild entfernen: '+(p.name||'Kandidat'),title:'Bild entfernen','data-noremote':'',style:'font-size:.75em',onclick:()=>{delete p.img;update();}},'🗑️'):null,
-      S.players.length>2?h('button',{'data-noremote':'','aria-label':'Entfernen: '+(p.name||'Kandidat'),onclick:()=>{S.players=S.players.filter(x=>x!==p);update();}},'×'):null))),
+      S.players.length>2?h('button',{'aria-label':'Entfernen: '+(p.name||'Kandidat'),onclick:()=>{S.players=S.players.filter(x=>x!==p);update();}},'×'):null))),
     setPicker(started),
     h('div',{class:'row'},
       h('button',{class:'btn','data-noremote':'',onclick:gamesModal},`🎮 Spiele (${activeGames().length})`),
@@ -1705,7 +1706,7 @@ function introView(){
 function gameView(){
   const c=S.current; if(!c){S.screen='board';return boardView();}
   const G=GAMES[c.key];
-  return [h('div',{class:'row',style:'gap:.6em'},h('div',{class:'kicker'},G.icon+' '+G.name+(c.double.length?' · ×2: '+c.double.map(nm).join(', '):'')),
+  return [h('div',{class:'row',style:'gap:.6em'},h('div',{class:'kicker'},G.icon+' '+G.name+(maxPoints(c.key)&&!/offen/.test(maxPoints(c.key))?' · '+maxPoints(c.key).replace(/ \(mit.*\)/,''):'')+(c.double.length?' · ×2: '+c.double.map(nm).join(', '):'')),
     undoStack.length?h('button',{class:'btn ghost undo-btn',onclick:undo,title:'Letzten Schritt rückgängig machen'},'↶ Zurück'):null),...[G.view(c.g)].flat(),c.key!=='final'?endLink():null];
 }
 function resultView(){
@@ -1826,7 +1827,22 @@ function settingsLine(k){
   if('n' in d) parts.push(`${cfg(k,'n')} ${CFG_N_LABEL[k]}`);
   if('t' in d) parts.push(`${cfg(k,'t')} Sek. ${k==='taboo'||k==='mime'||k==='sprint'?'pro Person':'pro Frage'}`);
   if('tmin' in d) parts.push(`Bombe nach ${Math.min(cfg(k,'tmin'),cfg(k,'tmax'))}–${Math.max(cfg(k,'tmin'),cfg(k,'tmax'))} Sek.`);
+  const mx=maxPoints(k); if(mx) parts.push(mx);
   return parts.join(' · ');
+}
+function maxPoints(k){
+  if(!CFGDEF[k]) return '';
+  const p=cfg(k,'p'), n=cfg(k,'n'), P=S.players.length;
+  let m;
+  switch(k){
+    case 'wf': case 'emoji': case 'likely': m=n*p; break;
+    case 'estimate': m=Math.min(n,ESTIMATE.length)*p; break;
+    case 'same': { const r=Math.min(n,P%2?P:P-1); m=(P%2&&r>=P?r-1:r)*p; break; }
+    case 'duel': m=(P-1)*p; break;
+    case 'taboo': case 'mime': return 'max. Punkte: offen';
+    default: m=p;
+  }
+  return `max. ${pts(m)} pro Person`+(m?` (mit ×2-Joker ${2*m})`:'');
 }
 function cfgModal(k){
   const d=CFGDEF[k]; if(!d) return;
@@ -2131,6 +2147,7 @@ function renderRemote(){
       remoteTimer=setInterval(()=>{const l=Math.max(0,end-performance.now());num.textContent=Math.ceil(l/1000);bar.style.transform=`scaleX(${l/1000/ctrl.tm.sec})`;if(!l){clearInterval(remoteTimer);remoteTimer=null;}},200);
     }
     const mkBtn=(b,extra)=>{
+      if(/^Entfernen: /.test(b.t)){const who=b.t.slice(11);return h('button',{class:'btn ghost r-small r-del',onclick:()=>{let close;close=modal('Kandidat entfernen?',h('p',{style:'margin:0'},`${who} wirklich aus der Show nehmen?`),h('button',{class:'btn red',onclick:()=>{close();send('press',{i:b.i});}},'Ja, entfernen'));}},'✕ '+who+' entfernen');}
       const small=/vorzeitig/.test(b.t);
       const cls=b.c?'chip r-chip'+(b.on?' on':''):b.p?'btn big r-btn '+b.p+(b.p==='gold'?' r-primary':''):small?'btn ghost r-small':'btn r-btn'+(b.g?' ghost':'');
       return h('button',{class:cls,style:b.c?`--c:${b.c}`:null,onclick:()=>{sfx.click();send('press',{i:b.i});},...(extra||{})},b.t);
