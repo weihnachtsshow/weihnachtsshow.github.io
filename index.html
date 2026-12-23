@@ -1535,7 +1535,7 @@ function topMatch(list,typed){
   return best;
 }
 GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
-  rules:'Ziel: Möglichst viele Einträge einer versteckten Liste aufdecken.\nAblauf: Ein Thema erscheint, zum Beispiel „Die 10 größten Städte Deutschlands“. Darunter stehen die Einträge verdeckt. Reihum nennt jeder einen Begriff, der eingetippt und geprüft wird. Wer dran ist, hat dafür nur wenige Sekunden, die Uhr läuft.\nTreffer: Steht der Begriff auf der Liste, wird er aufgedeckt und bringt einen Punkt. Steht er nicht drauf, ist er schon aufgedeckt oder ist die Zeit um, gibt es nichts. Dann ist der Nächste dran.\nRundenende: Die Liste endet, wenn alles aufgedeckt ist oder eine ganze Runde lang niemand mehr trifft. Bei jeder neuen Liste fängt jemand anderes an.\nPunkte: Jeder aufgedeckte Eintrag bringt Punkte.',
+  rules:'Ziel: Möglichst viele Einträge einer versteckten Liste aufdecken.\nAblauf: Ein Thema erscheint, zum Beispiel „Die 10 größten Städte Deutschlands“. Darunter stehen die Einträge verdeckt. Reihum nennt jeder einen Begriff, der eingetippt und geprüft wird. Wer dran ist, muss seinen Begriff reinrufen, bevor die Uhr abläuft. Eintippen darf man danach in Ruhe.\nTreffer: Steht der Begriff auf der Liste, wird er aufgedeckt und bringt einen Punkt. Steht er nicht drauf, ist er schon aufgedeckt oder wurde nichts rechtzeitig gerufen, gibt es nichts. Dann ist der Nächste dran.\nRundenende: Die Liste endet, wenn alles aufgedeckt ist oder eine ganze Runde lang niemand mehr trifft. Bei jeder neuen Liste fängt jemand anderes an.\nPunkte: Jeder aufgedeckte Eintrag bringt Punkte.',
   per:1,score:'1 Punkt pro aufgedecktem Eintrag',unit:'aufgedeckt',
   init:()=>{const lists=shuffle(TOP).slice(0,cfg('top','n'));const base=shuffle(ids());return {lists,base,i:0,order:base.slice(),turn:0,rev:{},typed:'',msg:'',ok:null,misses:0,phase:'play'};},
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.values(g.rev).forEach(r=>Object.values(r).forEach(id=>{if(id)t[id]=(t[id]||0)+1;}));return t;},
@@ -1546,7 +1546,8 @@ GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
     const found=Object.keys(rv).filter(k=>rv[k]).length;
     const body=[progress(g.i,g.lists.length),h('div',{class:'kicker'},`Liste ${g.i+1} von ${g.lists.length} · ${found} von ${L.e.length} aufgedeckt`),
       h('div',{class:'card',style:'max-width:900px;padding:.5em 1em'},h('div',{class:'big-text',style:'font-size:1.6em'},L.t)),
-      !done?h('div',{class:'row top-turn'},h('h2',{style:`color:${P(pid).color};margin:0`},'Dran: '+nm(pid)),timerView(cfg('top','t'))):null,
+      !done?h('div',{class:'row top-turn'},h('h2',{style:`color:${P(pid).color};margin:0`},'Dran: '+nm(pid)),g.expired===g.i+'-'+g.turn?h('div',{class:'timer-num',style:'font-size:2.4em'},'⏰'):timerView(cfg('top','t'))):null,
+      !done?h('p',{class:'muted top-late',style:'margin:0;font-weight:800'},g.expired===g.i+'-'+g.turn?'Zeit um! Wurde rechtzeitig etwas gerufen? Dann eintippen und prüfen, sonst „Weiß nichts / weiter“.':''):null,
       g.msg?h('p',{class:g.ok?'top-msg ok':'top-msg'},g.msg):null,
       h('div',{class:'top-grid'},L.e.map((alts,k)=>{const who=rv[k];
         if(who) return h('div',{class:'top-slot hit',style:`--c:${P(who).color}`},h('b',{},(k+1)+'.'),' '+alts[0],h('span',{class:'top-who'},nm(who)));
@@ -1560,8 +1561,8 @@ GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
       else if(g.misses>=g.order.length){stopTimer();g.phase='done';g.msg='Eine ganze Runde ohne Treffer: Die Liste wird aufgelöst.';g.ok=false;}};
     if(!done){
       const tkey=g.i+'-'+g.turn;
-      if(S.screen==='game'&&(g.tk!==tkey||!T)){g.tk=tkey;
-        startTimer(cfg('top','t'),()=>{if(S.current&&S.current.g===g&&g.phase==='play'&&g.tk===tkey){g.ok=false;g.msg=`⏰ Zeit um für ${nm(pid)}.`;g.misses++;g.turn++;g.typed='';endCheck();update();}});}
+      if(S.screen==='game'&&g.expired!==tkey&&(g.tk!==tkey||!T)){g.tk=tkey;
+        startTimer(cfg('top','t'),()=>{if(S.current&&S.current.g===g&&g.phase==='play'&&g.tk===tkey){g.expired=tkey;const n=document.getElementById('tval');if(n)n.textContent='⏰';const w=document.querySelector('.top-late');if(w)w.textContent='Zeit um! Wurde rechtzeitig etwas gerufen? Dann eintippen und prüfen, sonst „Weiß nichts / weiter“.';save();publishCtrl();}});}
       const check=()=>{
         const typed=(g.typed||'').trim(); if(!typed) return; stopTimer();
         const k=topMatch(L,typed);
