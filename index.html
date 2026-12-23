@@ -444,6 +444,11 @@ const TIE_Q = [
 ];
 const FINAL_VALUE = 8;
 const PLACE_POINTS = [5,3,2,1,0];
+const PLACE_SHARE=[1,.6,.4,.2,0];
+const CFGDEF={wf:{n:6,p:1},emoji:{n:7,t:10,p:1},estimate:{n:4,p:2},sprint:{t:30,p:5},bomb:{tmin:10,tmax:30,p:5},ladder:{n:5,p:5},
+  who:{p:5},taboo:{t:60,p:1},mime:{t:60,p:1},same:{n:5,t:15,p:1},likely:{n:6,t:15,p:1},duel:{p:2}};
+function cfg(k,f){const c=S.cfg&&S.cfg[k];const v=c&&c[f];return (v!=null&&!isNaN(v))?v:(CFGDEF[k]||{})[f];}
+const placeScale=k=>PLACE_SHARE.map(x=>Math.round(cfg(k,'p')*x));
 const FINAL_TARGET = 3;
 const COLORS = ['#b3242c','#1f6b45','#b07d14','#2c5d8f','#7b3f8c','#c2571a','#2f7f7a','#a23b6b','#5c6b1e','#7a4a24','#3d3d8f','#8a1f4a'];
 
@@ -576,9 +581,9 @@ const endLink=()=>h('div',{class:'end-link tv-hide'},h('button',{class:'btn ghos
 
 const GAMES={
   wf:{name:'Wahr oder Falsch',kind:'Alle gegen alle',icon:'⚖️',
-    rules:'Ich lese eine Behauptung vor. Alle Kandidaten legen sich gleichzeitig fest: Daumen hoch für wahr, Daumen runter für falsch. Jede richtige Antwort bringt 1 Punkt.',
+    rules:'Ich lese eine Behauptung vor. Alle Kandidaten legen sich gleichzeitig fest: Daumen hoch für wahr, Daumen runter für falsch. Jede richtige Antwort bringt Punkte.',
     per:1,score:'1 Punkt pro richtiger Antwort',unit:'richtig',
-    init:()=>({i:0,phase:'ask',marks:{},items:shuffle(WF).slice(0,6)}),
+    init:()=>({i:0,phase:'ask',marks:{},items:shuffle(WF).slice(0,cfg('wf','n'))}),
     temp:g=>countMarks(g.marks),
     view(g){
       const it=g.items[g.i], rev=g.phase==='reveal';
@@ -594,19 +599,19 @@ const GAMES={
           h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten'))];
     }},
   emoji:{name:'Emoji-Rätsel',kind:'Alle gegen alle · mit Zettel',icon:'🧩',
-    rules:'Hinter den Emojis steckt ein Film, ein Lied oder ein Märchen. Jeder hat pro Rätsel 10 Sekunden, um seine Antwort auf den Zettel zu schreiben, ohne sie laut zu sagen. Dann wird aufgelöst, und jede richtige Antwort bringt 1 Punkt.',
+    rules:'Hinter den Emojis steckt ein Film, ein Lied oder ein Märchen. Jeder hat pro Rätsel nur kurz Zeit, um seine Antwort auf den Zettel zu schreiben, ohne sie laut zu sagen. Dann wird aufgelöst, und jede richtige Antwort bringt Punkte.',
     per:1,score:'1 Punkt pro richtiger Antwort',unit:'richtig',
-    init:()=>({i:0,phase:'ask',marks:{},items:shuffle(EMOJI).slice(0,7)}),
+    init:()=>({i:0,phase:'ask',marks:{},items:shuffle(EMOJI).slice(0,cfg('emoji','n'))}),
     temp:g=>countMarks(g.marks),
     view(g){
       const it=g.items[g.i], rev=g.phase==='reveal';
       g.marks[g.i]=g.marks[g.i]||[]; g.timed=g.timed||{};
-      if(!rev&&!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(10,()=>update());}
+      if(!rev&&!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(cfg('emoji','t'),()=>update());}
       return [progress(g.i,g.items.length),
         h('div',{class:'kicker'},`Rätsel ${g.i+1} von ${g.items.length}`),
         h('span',{class:'pill'},it.k),
         h('div',{class:'emoji-big'},it.e),
-        !rev?(T?timerView(10):h('div',{class:'warn'},'Zeit um – Stifte weg!')):null,
+        !rev?(T?timerView(cfg('emoji','t')):h('div',{class:'warn'},'Zeit um – Stifte weg!')):null,
         !rev?h('p',{class:'muted',style:'margin:0'},'Jeder schreibt seine Antwort auf den Zettel. Nicht verraten!'):null,
         !rev?h('button',{class:'btn gold big',onclick:()=>{stopTimer();g.phase='reveal';sfx.fanfare();update();}},'Auflösen'):null,
         rev?[h('div',{class:'answer'},it.a),
@@ -615,10 +620,10 @@ const GAMES={
           g.i<g.items.length-1?h('button',{class:'btn gold big',onclick:()=>{g.i++;g.phase='ask';update();}},'Nächstes Rätsel'):h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')]:null];
     }},
   estimate:{name:'Schätzen',kind:'Alle gegen alle',icon:'🎯',
-    rules:'Ich stelle eine Frage, auf die niemand die genaue Antwort weiß. Jeder nennt nacheinander seine Zahl, ich tippe sie ein. Wer am nächsten dran ist, bekommt 2 Punkte, der Zweitnächste 1 Punkt. Gleich nah heißt: gleiche Punkte.',
+    rules:'Ich stelle eine Frage, auf die niemand die genaue Antwort weiß. Jeder nennt nacheinander seine Zahl, ich tippe sie ein. Wer am nächsten dran ist, bekommt die volle Punktzahl, der Zweitnächste die Hälfte. Gleich nah heißt: gleiche Punkte.',
     per:1,score:'2 Punkte für den Nächsten, 1 für den Zweitnächsten',unit:'Punkte',
-    init:()=>({i:0,phase:'ask',marks:{},second:{},guesses:{},items:shuffle(ESTIMATE).slice(0,4)}),
-    temp:g=>{const t={};Object.values(g.marks).forEach(a=>(a||[]).forEach(id=>t[id]=(t[id]||0)+2));Object.values(g.second||{}).forEach(a=>(a||[]).forEach(id=>t[id]=(t[id]||0)+1));return t;},
+    init:()=>({i:0,phase:'ask',marks:{},second:{},guesses:{},items:shuffle(ESTIMATE).slice(0,cfg('estimate','n'))}),
+    temp:g=>{const p1=cfg('estimate','p'),p2=Math.floor(p1/2),t={};Object.values(g.marks).forEach(a=>(a||[]).forEach(id=>t[id]=(t[id]||0)+p1));Object.values(g.second||{}).forEach(a=>(a||[]).forEach(id=>t[id]=(t[id]||0)+p2));return t;},
     view(g){
       const it=g.items[g.i], rev=g.phase==='reveal', gs=(g.guesses[g.i]=g.guesses[g.i]||{});
       const body=[progress(g.i,g.items.length),h('div',{class:'card'},h('div',{class:'big-text'},it.q))];
@@ -636,13 +641,13 @@ const GAMES={
         const rows=S.players.filter(p=>gs[p.id]!==undefined&&gs[p.id]!=='').map(p=>({p,v:parseFloat(gs[p.id]),d:Math.abs(parseFloat(gs[p.id])-it.a)})).sort((a,b)=>a.d-b.d);
         body.push(h('div',{class:'answer'},fmt(it.a)+(it.u?' '+it.u:'')));
         body.push(h('table',{class:'table'},h('tr',{},h('th',{},'Kandidat'),h('th',{},'Tipp'),h('th',{},'Abstand'),h('th',{},'Punkte')),
-          rows.map(r=>{const w=g.marks[g.i].includes(r.p.id),s2=((g.second||{})[g.i]||[]).includes(r.p.id);return h('tr',{class:w?'win':''},h('td',{},r.p.name),h('td',{},fmt(r.v)),h('td',{},fmt(r.d)),h('td',{},w?'+2':s2?'+1':''));})));
+          rows.map(r=>{const w=g.marks[g.i].includes(r.p.id),s2=((g.second||{})[g.i]||[]).includes(r.p.id);return h('tr',{class:w?'win':''},h('td',{},r.p.name),h('td',{},fmt(r.v)),h('td',{},fmt(r.d)),h('td',{},w?'+'+cfg('estimate','p'):s2&&Math.floor(cfg('estimate','p')/2)?'+'+Math.floor(cfg('estimate','p')/2):''));})));
         body.push(g.i<g.items.length-1?h('button',{class:'btn gold big',onclick:()=>{g.i++;g.phase='ask';update();}},'Nächste Frage'):h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten'));
       }
       return body;
     }},
   sprint:{name:'30-Sekunden-Sprint',kind:'Hot Seat',icon:'⏱️',
-    rules:'Jeder Kandidat kommt einzeln auf den heißen Stuhl und bekommt ein eigenes Thema. In 30 Sekunden nennt er so viele passende Begriffe wie möglich. Ich zähle mit. Wer die meisten schafft, gewinnt.',
+    rules:'Jeder Kandidat kommt einzeln auf den heißen Stuhl und bekommt ein eigenes Thema. Gegen die Uhr nennt er so viele passende Begriffe wie möglich. Ich zähle mit. Wer die meisten schafft, gewinnt.',
     init:()=>{const o=shuffle(ids());return {order:o,topics:shuffle(SPRINT).slice(0,o.length),t:0,phase:'ready',counts:{}};},
     temp:g=>({...g.counts}),
     view(g){
@@ -652,10 +657,10 @@ const GAMES={
       const body=[progress(g.t,g.order.length),h('div',{class:'kicker'},'Auf dem heißen Stuhl'),h('h2',{style:`color:${P(pid).color}`},nm(pid))];
       if(g.phase==='ready'){
         body.push(h('p',{class:'muted'},'Das Thema wird erst beim Start gezeigt.'));
-        body.push(h('button',{class:'btn gold huge',onclick:()=>{g.phase='run';startTimer(30,()=>{g.phase='after';update();});update();}},'Start'));
+        body.push(h('button',{class:'btn gold huge',onclick:()=>{g.phase='run';startTimer(cfg('sprint','t'),()=>{g.phase='after';update();});update();}},'Start'));
       }else{
         body.push(h('div',{class:'card'},h('div',{class:'big-text'},g.topics[g.t])));
-        if(g.phase==='run') body.push(timerView(30));
+        if(g.phase==='run') body.push(timerView(cfg('sprint','t')));
         body.push(h('div',{class:'counter'},g.counts[pid]));
         if(g.phase==='run') body.push(h('div',{class:'row'},
           h('button',{class:'btn ghost',onclick:()=>{g.counts[pid]=Math.max(0,g.counts[pid]-1);update();}},'−1'),
@@ -708,11 +713,11 @@ const GAMES={
         body.push(h('div',{class:'bomb',style:'font-size:clamp(4em,9vw,7em)'},'💣'));
         body.push(h('div',{class:'row'},
           h('button',{class:'btn red huge',onclick:()=>{
-            g.dur=10+Math.floor(Math.random()*21); g.phase='run';
+            {const a=Math.min(cfg('bomb','tmin'),cfg('bomb','tmax')),b2=Math.max(cfg('bomb','tmin'),cfg('bomb','tmax'));g.dur=a+Math.floor(Math.random()*(b2-a+1));} g.phase='run';
             startTimer(g.dur,()=>{sfx.boom();g.phase='boom';update();});
             startTicker(); update();}},'Bombe zünden'),
           h('button',{class:'btn ghost tv-hide',onclick:()=>{g.ci++;update();}},'Andere Kategorie')));
-        body.push(h('p',{class:'muted',style:'margin:0'},'Niemand weiß, wann es knallt: irgendwann zwischen 10 und 30 Sekunden.'));
+        body.push(h('p',{class:'muted',style:'margin:0'},`Niemand weiß, wann es knallt: irgendwann zwischen ${Math.min(cfg('bomb','tmin'),cfg('bomb','tmax'))} und ${Math.max(cfg('bomb','tmin'),cfg('bomb','tmax'))} Sekunden.`));
       }else if(g.phase==='run'){
         body.push(h('div',{class:'bomb live',style:'font-size:clamp(4em,9vw,7em)'},'💣'));
         body.push(h('p',{class:'muted',style:'margin:0'},'Die Bombe tickt … weitergeben!'));
@@ -804,10 +809,10 @@ function scoreTable(sc,unit){
 function rotationView(rounds){
   return h('table',{class:'table'},rounds.map((r,i)=>h('tr',{},h('td',{},`Runde ${i+1}`),h('td',{style:'text-align:left'},r.pairs.map(p=>p.map(nm).join(' & ')).join('  ·  ')),h('td',{class:'muted'},r.bye?nm(r.bye)+' setzt aus':''))));
 }
-function stageGame(cfg){
-  return {name:cfg.name,kind:'Bühne · jeder ist einmal dran',icon:cfg.icon,rules:cfg.rules,
+function stageGame(cfg0){const cfg_=cfg0;
+  return {name:cfg0.name,kind:'Bühne · jeder ist einmal dran',icon:cfg0.icon,rules:cfg0.rules,
     per:1,score:'1 Punkt pro erratenem Begriff, für Erklärer und Rater',unit:'Punkte',
-    init:()=>{const o=shuffle(ids());const c={};o.forEach(id=>c[id]=0);return {order:o,cards:shuffle(cfg.cards.map((_,i)=>i)),ci:0,t:0,phase:'ready',counts:c,got:0,skip:false,log:{}};},
+    init:()=>{const o=shuffle(ids());const c={};o.forEach(id=>c[id]=0);return {order:o,cards:shuffle(cfg0.cards.map((_,i)=>i)),ci:0,t:0,phase:'ready',counts:c,got:0,skip:false,log:{}};},
     temp:g=>({...g.counts}),
     view(g){
       const table=()=>h('table',{class:'table'},Object.keys(g.counts).map(Number).sort((a,b)=>g.counts[b]-g.counts[a]).map(id=>h('tr',{},h('td',{style:`color:${P(id).color}`},nm(id)),h('td',{},pts(g.counts[id])))));
@@ -815,8 +820,8 @@ function stageGame(cfg){
       const pid=g.order[g.t];
       g.log=g.log||{}; const lg=(g.log[g.t]=g.log[g.t]||{});
       if(g.phase==='run'&&!T) g.phase='after';
-      const card=cfg.cards[g.cards[g.ci%g.cards.length]];
-      const body=[progress(g.t,g.order.length),h('div',{class:'kicker'},`${cfg.verb} (${g.t+1} von ${g.order.length})`),h('h2',{style:`color:${P(pid).color}`},nm(pid))];
+      const card=cfg0.cards[g.cards[g.ci%g.cards.length]];
+      const body=[progress(g.t,g.order.length),h('div',{class:'kicker'},`${cfg0.verb} (${g.t+1} von ${g.order.length})`),h('h2',{style:`color:${P(pid).color}`},nm(pid))];
       if(g.phase==='ready'){
         if(remoteOn){
           body.push(h('div',{class:'warn'},`📱 Gib das Handy an ${nm(pid)}`));
@@ -825,16 +830,16 @@ function stageGame(cfg){
           body.push(h('div',{class:'warn'},`Nur ${nm(pid)} schaut auf den Bildschirm!`));
           body.push(h('p',{class:'muted'},'Alle anderen drehen sich weg und raten nur mit den Ohren.'));
         }
-        body.push(h('button',{class:'btn gold huge',onclick:()=>{g.phase='run';g.got=0;g.skip=false;startTimer(cfg.time,()=>{g.phase='after';update();});update();}},'Karte zeigen & los'));
+        body.push(h('button',{class:'btn gold huge',onclick:()=>{g.phase='run';g.got=0;g.skip=false;startTimer(cfg(cfg0.key,'t'),()=>{g.phase='after';update();});update();}},'Karte zeigen & los'));
       }else if(g.phase==='run'){
         const word=Array.isArray(card)?card[0]:card, forb=Array.isArray(card)?card.slice(1):[];
         if(remoteOn) body.push(h('div',{class:'card',style:'max-width:760px;padding:.8em 1em'},h('div',{class:'word'},'📱 Begriff steht auf dem Handy')));
         else body.push(h('div',{class:'card',style:'max-width:760px;padding:.8em 1em'},h('div',{class:'word'},word),forb.length?[h('div',{class:'kicker',style:'margin-top:.6em'},'Verboten'),h('div',{class:'taboo'},forb.map(f=>h('span',{},f)))]:null));
-        body.push(timerView(cfg.time));
+        body.push(timerView(cfg(cfg0.key,'t')));
         body.push(h('div',{class:'kicker'},'Richtig erraten von …'));
         body.push(chips(ids().filter(x=>x!==pid),[],id=>{g.counts[pid]++;g.counts[id]++;lg[pid]=(lg[pid]||0)+1;lg[id]=(lg[id]||0)+1;g.got++;g.ci++;sfx.good();update();}));
         body.push(h('div',{class:'row'},
-          h('button',{class:'btn red',onclick:()=>{g.ci++;sfx.bad();update();}},cfg.foul||'Verbotenes Wort gesagt'),
+          h('button',{class:'btn red',onclick:()=>{g.ci++;sfx.bad();update();}},cfg0.foul||'Verbotenes Wort gesagt'),
           !g.skip?h('button',{class:'btn',onclick:()=>{g.skip=true;g.ci++;update();}},'Überspringen (1× pro Runde)'):h('span',{class:'muted'},'Überspringen schon genutzt')));
         body.push(h('div',{class:'muted'},`In dieser Runde erraten: ${g.got}`));
         body.push(h('button',{class:'btn ghost tv-hide',style:'font-size:.85em',onclick:()=>{stopTimer();g.phase='after';update();}},'Runde vorzeitig beenden'));
@@ -854,14 +859,14 @@ function stageGame(cfg){
       return body;
     }};
 }
-GAMES.taboo=stageGame({name:'Tabu',icon:'🤐',verb:'Erklärt jetzt',time:60,cards:TABOO,
-  rules:'Jeder ist einmal dran und erklärt 60 Sekunden lang so viele Begriffe wie möglich, ohne die verbotenen Wörter zu benutzen. Wer richtig rät, ruft rein. Für jeden erratenen Begriff bekommen Erklärer und Rater je 1 Punkt. Einmal pro Runde darf man einen Begriff überspringen. Nach jeder Runde könnt ihr die Punkte noch korrigieren.'});
-GAMES.mime=stageGame({name:'Pantomime',icon:'🎭',verb:'Spielt jetzt vor',time:60,cards:MIME,foul:'Geredet oder Geräusch gemacht',
-  rules:'Jeder ist einmal dran und stellt 60 Sekunden lang so viele Begriffe wie möglich dar, ganz ohne Worte und Geräusche. Wer richtig rät, ruft rein. Für jeden erratenen Begriff bekommen Darsteller und Rater je 1 Punkt. Einmal pro Runde darf man einen Begriff überspringen. Nach jeder Runde könnt ihr die Punkte noch korrigieren.'});
+GAMES.taboo=stageGame({key:'taboo',name:'Tabu',icon:'🤐',verb:'Erklärt jetzt',cards:TABOO,
+  rules:'Jeder ist einmal dran und erklärt gegen die Uhr so viele Begriffe wie möglich, ohne die verbotenen Wörter zu benutzen. Wer richtig rät, ruft rein. Für jeden erratenen Begriff bekommen Erklärer und Rater Punkte. Einmal pro Runde darf man einen Begriff überspringen. Nach jeder Runde könnt ihr die Punkte noch korrigieren.'});
+GAMES.mime=stageGame({key:'mime',name:'Pantomime',icon:'🎭',verb:'Spielt jetzt vor',cards:MIME,foul:'Geredet oder Geräusch gemacht',
+  rules:'Jeder ist einmal dran und stellt gegen die Uhr so viele Begriffe wie möglich dar, ganz ohne Worte und Geräusche. Wer richtig rät, ruft rein. Für jeden erratenen Begriff bekommen Darsteller und Rater Punkte. Einmal pro Runde darf man einen Begriff überspringen. Nach jeder Runde könnt ihr die Punkte noch korrigieren.'});
 GAMES.same={name:'Gleiche Gedanken',kind:'Paare (Rotation)',icon:'🧠',pairs:true,
-  rules:'Jede Runde werden die Paare neu gemischt, und einer setzt aus. Ich nenne ein Thema, zum Beispiel „Das beste Weihnachtsessen“. Jeder hat 15 Sekunden, um geheim ein einziges Wort auf den Zettel zu schreiben. Dann zeigen alle gleichzeitig. Haben beide im Paar dasselbe Wort, bekommt jeder von beiden 1 Punkt.',
+  rules:'Jede Runde werden die Paare neu gemischt, und einer setzt aus. Ich nenne ein Thema, zum Beispiel „Das beste Weihnachtsessen“. Jeder hat kurz Zeit, um geheim ein einziges Wort auf den Zettel zu schreiben. Dann zeigen alle gleichzeitig. Haben beide im Paar dasselbe Wort, bekommen beide Punkte.',
   per:1,score:'1 Punkt pro Übereinstimmung',unit:'Übereinstimmungen',
-  init:()=>{const rounds=makeRotation(5);return {rounds,topics:shuffle(SAME).slice(0,rounds.length),i:0,phase:'think',marks:{}};},
+  init:()=>{const rounds=makeRotation(cfg('same','n'));return {rounds,topics:shuffle(SAME).slice(0,rounds.length),i:0,phase:'think',marks:{}};},
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.entries(g.marks).forEach(([ri,arr])=>arr.forEach(pi=>{const p=g.rounds[ri]&&g.rounds[ri].pairs[pi];if(p)p.forEach(id=>t[id]=(t[id]||0)+1);}));return t;},
   view(g){
     const tt=GAMES.same.temp(g);
@@ -872,9 +877,9 @@ GAMES.same={name:'Gleiche Gedanken',kind:'Paare (Rotation)',icon:'🧠',pairs:tr
       h('div',{class:'card',style:'max-width:820px'},h('div',{class:'kicker'},'Thema'),h('div',{class:'big-text'},g.topics[g.i]))];
     if(g.phase==='think'){
       g.timed=g.timed||{};
-      if(!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(15,()=>{g.phase='reveal';sfx.fanfare();update();});}
+      if(!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(cfg('same','t'),()=>{g.phase='reveal';sfx.fanfare();update();});}
       if(!T){g.phase='reveal';return GAMES.same.view(g);}
-      body.push(timerView(15));
+      body.push(timerView(cfg('same','t')));
       body.push(h('p',{class:'muted',style:'margin:0'},'Jeder schreibt geheim ein Wort auf. Nicht absprechen! Wenn die Zeit um ist, zeigen alle gleichzeitig.'));
       body.push(h('button',{class:'btn gold big',onclick:()=>{stopTimer();g.phase='reveal';sfx.fanfare();update();}},'Alle fertig – zeigen!'));
     }else if(g.phase==='count'){
@@ -891,7 +896,7 @@ GAMES.same={name:'Gleiche Gedanken',kind:'Paare (Rotation)',icon:'🧠',pairs:tr
   }};
 GAMES.ladder={name:'Hinweis-Leiter',kind:'Alle gegen alle · mit Zettel',icon:'🔎',
   rules:'Gesucht ist ein Begriff: eine Person, ein Ort, ein Essen, ein Gegenstand … Nach und nach erscheinen 5 Hinweise, von schwer bis eindeutig. Sobald du glaubst, es zu wissen, schreibst du deine Antwort und die Nummer des Hinweises auf deinen Zettel. Danach darfst du nichts mehr ändern. Nach dem 5. Hinweis wird aufgelöst: Richtig ab Hinweis 1 bringt 5 Punkte, ab Hinweis 5 noch 1 Punkt. Am Ende gibt es Platzpunkte.',
-  init:()=>({items:shuffle(LADDER).slice(0,5),i:0,hint:0,phase:'ask',pick:{}}),
+  init:()=>({items:shuffle(LADDER).slice(0,cfg('ladder','n')),i:0,hint:0,phase:'ask',pick:{}}),
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.values(g.pick).forEach(r=>Object.entries(r).forEach(([id,v])=>{t[id]=(t[id]||0)+(v>0?6-v:0);}));return t;},
   view(g){
     const tt=GAMES.ladder.temp(g);
@@ -957,9 +962,9 @@ function likelyRound(g,i){
   return {cnt,max,top,hit};
 }
 GAMES.likely={name:'Wer würde am ehesten …?',kind:'Alle gegen alle · mit Zettel',icon:'🤔',
-  rules:'Ich stelle eine Frage wie „Wer würde am ehesten an Heiligabend auf dem Sofa einschlafen?“. Jeder hat 15 Sekunden, um geheim einen Namen aus der Runde aufzuschreiben, auch den eigenen. Dann zeigen alle gleichzeitig. Wer den Namen gewählt hat, den die meisten aufgeschrieben haben, bekommt 1 Punkt.',
+  rules:'Ich stelle eine Frage wie „Wer würde am ehesten an Heiligabend auf dem Sofa einschlafen?“. Jeder hat kurz Zeit, um geheim einen Namen aus der Runde aufzuschreiben, auch den eigenen. Dann zeigen alle gleichzeitig. Wer den Namen gewählt hat, den die meisten aufgeschrieben haben, bekommt Punkte.',
   per:1,score:'1 Punkt, wenn du mit der Mehrheit liegst',unit:'mit der Mehrheit',
-  init:()=>({qs:shuffle(LIKELY).slice(0,6),i:0,phase:'think',votes:{}}),
+  init:()=>({qs:shuffle(LIKELY).slice(0,cfg('likely','n')),i:0,phase:'think',votes:{}}),
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);g.qs.forEach((_,i)=>likelyRound(g,i).hit.forEach(id=>t[id]=(t[id]||0)+1));return t;},
   view(g){
     const tt=GAMES.likely.temp(g);
@@ -968,9 +973,9 @@ GAMES.likely={name:'Wer würde am ehesten …?',kind:'Alle gegen alle · mit Zet
       h('div',{class:'card',style:'max-width:900px'},h('div',{class:'kicker'},'Wer würde am ehesten …'),h('div',{class:'big-text'},g.qs[g.i].replace(/^… /,'')))];
     if(g.phase==='think'){
       g.timed=g.timed||{};
-      if(!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(15,()=>{g.phase='reveal';sfx.fanfare();update();});}
+      if(!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(cfg('likely','t'),()=>{g.phase='reveal';sfx.fanfare();update();});}
       if(!T){g.phase='reveal';return GAMES.likely.view(g);}
-      body.push(timerView(15));
+      body.push(timerView(cfg('likely','t')));
       body.push(h('p',{class:'muted',style:'margin:0'},'Jeder schreibt geheim einen Namen auf. Dann zeigen alle gleichzeitig.'));
       body.push(h('button',{class:'btn gold big',onclick:()=>{stopTimer();g.phase='reveal';sfx.fanfare();update();}},'Alle fertig – zeigen!'));
     }else{
@@ -1000,7 +1005,7 @@ function duelSchedule(){
   return seq;
 }
 GAMES.duel={name:'Duell-Runde',kind:'Jeder gegen jeden',icon:'⚔️',
-  rules:'Jeder tritt einmal gegen jeden an. Pro Duell gibt es eine schnelle Frage. Wer zuerst die richtige Antwort ruft, gewinnt das Duell. Wer falsch reinruft, hat sofort verloren. Wer gerade nicht spielt, ist Schiedsrichter und entscheidet im Zweifel. Jedes gewonnene Duell bringt 2 Punkte.',
+  rules:'Jeder tritt einmal gegen jeden an. Pro Duell gibt es eine schnelle Frage. Wer zuerst die richtige Antwort ruft, gewinnt das Duell. Wer falsch reinruft, hat sofort verloren. Wer gerade nicht spielt, ist Schiedsrichter und entscheidet im Zweifel. Jedes gewonnene Duell bringt Punkte.',
   per:2,score:'2 Punkte pro gewonnenem Duell',unit:'Duelle gewonnen',
   init:()=>({seq:duelSchedule(),qs:shuffle(DUEL_Q),i:0,phase:'ready',win:{}}),
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.values(g.win).forEach(id=>{if(id)t[id]=(t[id]||0)+1;});return t;},
@@ -1047,9 +1052,10 @@ function sprintTable(g){
    Ablauf
    ===================================================================== */
 function ranking(){return S.players.map(p=>({id:p.id,s:total(p.id)})).sort((a,b)=>b.s-a.s);}
-function placeAward(t,keys){
+function placeAward(t,keys,k){
+  const scale=k&&CFGDEF[k]&&!GAMES[k].per?placeScale(k):PLACE_POINTS;
   const rows=keys.map(id=>({id,v:t[id]||0})).sort((a,b)=>b.v-a.v), out={}, place={};
-  rows.forEach((r,i)=>{place[r.id]=(i>0&&r.v===rows[i-1].v)?place[rows[i-1].id]:i+1;out[r.id]=r.v>0?(PLACE_POINTS[place[r.id]-1]||0):0;});
+  rows.forEach((r,i)=>{place[r.id]=(i>0&&r.v===rows[i-1].v)?place[rows[i-1].id]:i+1;out[r.id]=r.v>0?(scale[place[r.id]-1]||0):0;});
   return {award:out,place};
 }
 function prepareGame(key){S.current={key,double:[],g:GAMES[key].init(),award:{}};S.screen='intro';S.next=null;save();render();if(!isRemote()){splash(GAMES[key].icon,GAMES[key].name,`Spiel ${S.played.length+1} von ${SHOW_GAMES.length}`);sfx.fanfare();}}
@@ -1060,8 +1066,8 @@ function goResult(){
     const max=Math.max(...c.g.duel.map(id=>t[id]||0));
     c.award={};c.place={};c.g.duel.forEach(id=>{const w=max>0&&t[id]===max;c.award[id]=w?FINAL_VALUE:0;c.place[id]=w?1:2;});
   }else{
-    const G=GAMES[c.key], r=placeAward(t,ids()); c.place=r.place;
-    if(G.per){c.award={};ids().forEach(id=>c.award[id]=(t[id]||0)*G.per);} else c.award=r.award;
+    const G=GAMES[c.key], r=placeAward(t,ids(),c.key); c.place=r.place;
+    if(G.per){const pp=c.key==='estimate'?1:cfg(c.key,'p');c.award={};ids().forEach(id=>c.award[id]=(t[id]||0)*pp);} else c.award=r.award;
   }
   c.temp=t; S.screen='result'; save(); render(); sfx.win(); confetti(2500);
 }
@@ -1312,7 +1318,8 @@ function introView(){
   const c=S.current, G=GAMES[c.key], g=c.g;
   const avail=ids().filter(id=>!J(id).x2||c.double.includes(id));
   const parts=[h('div',{class:'kicker'},(c.key==='final'?'Finale':`Spiel ${S.played.length+1}`)+' · '+G.kind),
-    h('h1',{},G.icon+' '+G.name),h('span',{class:'pill gold'},c.key==='final'?`Der Sieger bekommt ${FINAL_VALUE} Punkte`:G.per?'Wertung: '+G.score:'Wertung: Platzpunkte 5 · 3 · 2 · 1 · 0'),
+    h('h1',{},G.icon+' '+G.name),h('span',{class:'pill gold'},c.key==='final'?`Der Sieger bekommt ${FINAL_VALUE} Punkte`:'Wertung: '+scoreText(c.key)),
+    settingsLine(c.key)?h('div',{class:'muted',style:'font-weight:800'},settingsLine(c.key)):null,
     h('div',{class:'card',style:'max-width:820px'},h('p',{class:'big-text',style:'font-size:1.25em;font-weight:600;margin:0'},G.rules))];
   if(G.duel&&c.key!=='final') parts.push(h('div',{class:'kicker'},'Im Ring'),vsView(g.duel,{},null),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
   if(c.key==='final') parts.push(h('div',{class:'kicker'},'Im Showdown'),vsView(g.duel,{},null));
@@ -1426,6 +1433,48 @@ function playerModal(id){
   bg.addEventListener('click',e=>{if(e.target===bg)render();});
   bg.querySelector('.modal .row:last-child .btn').addEventListener('click',()=>render());
 }
+function scoreText(k){
+  const p=cfg(k,'p'), P1=pts(p);
+  switch(k){
+    case 'wf': case 'emoji': return `${P1} pro richtiger Antwort`;
+    case 'estimate': return `${P1} für den Nächsten, ${pts(Math.floor(p/2))} für den Zweitnächsten`;
+    case 'same': return `${P1} pro Übereinstimmung`;
+    case 'likely': return `${P1}, wenn du mit der Mehrheit liegst`;
+    case 'taboo': case 'mime': return `${P1} pro erratenem Begriff, für Erklärer und Rater`;
+    case 'duel': return `${P1} pro gewonnenem Duell`;
+    default: return 'Platzpunkte '+placeScale(k).join(' · ');
+  }
+}
+const CFG_N_LABEL={wf:'Behauptungen',emoji:'Rätsel',estimate:'Fragen',ladder:'Begriffe',same:'Runden',likely:'Fragen'};
+const CFG_MAX_N=()=>({wf:WF.length,emoji:EMOJI.length,estimate:ESTIMATE.length,ladder:LADDER.length,same:Math.max(1,S.players.length-(S.players.length%2?0:1)),likely:LIKELY.length});
+function settingsLine(k){
+  const d=CFGDEF[k]||{}, parts=[];
+  if('n' in d) parts.push(`${cfg(k,'n')} ${CFG_N_LABEL[k]}`);
+  if('t' in d) parts.push(`${cfg(k,'t')} Sek. ${k==='taboo'||k==='mime'||k==='sprint'?'pro Person':'pro Frage'}`);
+  if('tmin' in d) parts.push(`Bombe nach ${Math.min(cfg(k,'tmin'),cfg(k,'tmax'))}–${Math.max(cfg(k,'tmin'),cfg(k,'tmax'))} Sek.`);
+  return parts.join(' · ');
+}
+function cfgModal(k){
+  const d=CFGDEF[k]; if(!d) return;
+  S.cfg=S.cfg||{}; const c=(S.cfg[k]=S.cfg[k]||{});
+  const maxN=CFG_MAX_N()[k];
+  const pLabel=GAMES[k].per?(k==='estimate'?'Punkte für den Nächsten (Zweitnächster: die Hälfte)':k==='duel'?'Punkte pro gewonnenem Duell':k==='likely'?'Punkte, wenn man mit der Mehrheit liegt':k==='same'?'Punkte pro Übereinstimmung':(k==='taboo'||k==='mime')?'Punkte pro erratenem Begriff':'Punkte pro richtiger Antwort'):'Punkte für Platz 1 (die anderen Plätze anteilig)';
+  const fields=[];
+  const field=(f,label,min,max)=>{const id=`cfg-${k}-${f}`;fields.push(h('label',{for:id,class:'jk',style:'gap:.8em'},h('span',{style:'flex:1;font-weight:700'},label+(max?` (${min}–${max})`:'')),
+    h('input',{type:'number',id,min,max,value:cfg(k,f),style:'width:5.5em',onchange:e=>{let v=parseInt(e.target.value,10);if(isNaN(v))v=d[f];v=Math.max(min,max?Math.min(max,v):v);e.target.value=v;c[f]=v;save();info.textContent=summary();}})));};
+  if('n' in d) field('n','Anzahl '+CFG_N_LABEL[k],1,maxN);
+  if('t' in d) field('t',(k==='taboo'||k==='mime'||k==='sprint')?'Sekunden pro Person':'Sekunden pro Frage',3,180);
+  if('tmin' in d){field('tmin','Bombe frühestens nach Sekunden',3,120);field('tmax','Bombe spätestens nach Sekunden',3,180);}
+  field('p',pLabel,0,50);
+  const summary=()=>'Wertung: '+scoreText(k)+(settingsLine(k)?' · '+settingsLine(k):'');
+  const info=h('p',{class:'muted',style:'margin:0;font-weight:800'},summary());
+  let close;
+  close=modal(`⚙️ ${GAMES[k].icon} ${GAMES[k].name}`,...fields,info,
+    h('button',{class:'btn ghost',onclick:()=>{delete S.cfg[k];save();close();cfgModal(k);}},'Standard wiederherstellen'),
+    h('p',{class:'muted',style:'margin:0;font-size:.85em'},'Änderungen gelten ab dem nächsten Start dieses Spiels.'));
+  const bg=document.querySelector('.modal-bg:last-of-type');
+  bg.querySelector('.modal .row:last-child .btn').addEventListener('click',()=>render());
+}
 function gamesModal(){
   let close;
   const off=S.off||(S.off=[]);
@@ -1437,10 +1486,11 @@ function gamesModal(){
     const cb=h('input',{type:'checkbox',id,checked:!off.includes(k),disabled:played,onchange:e=>{
       if(e.target.checked){S.off=S.off.filter(x=>x!==k);}else{if(activeGames().length<=1){e.target.checked=true;return;}S.off.push(k);}
       save();upd();}});
-    list.append(h('label',{for:id,class:'jk',style:'cursor:pointer;justify-content:flex-start'},cb,h('span',{style:'flex:1'},GAMES[k].icon+' '+GAMES[k].name),h('span',{class:'muted',style:'font-size:.85em'},played?'schon gespielt':`ca. ${GAME_MIN[k]} Min.`)));
+    list.append(h('div',{class:'jk',style:'justify-content:flex-start'},h('label',{for:id,style:'display:flex;align-items:center;gap:.6em;flex:1;cursor:pointer'},cb,h('span',{style:'flex:1'},GAMES[k].icon+' '+GAMES[k].name),h('span',{class:'muted',style:'font-size:.85em'},played?'schon gespielt':`ca. ${GAME_MIN[k]} Min.`)),
+      h('button',{class:'btn',style:'padding:.2em .6em','aria-label':'Einstellungen '+GAMES[k].name,title:'Fragen, Zeit und Punkte einstellen',onclick:()=>{document.querySelectorAll('.modal-bg').forEach(m=>m.remove());cfgModal(k);}},'⚙️')));
   });
   upd();
-  close=modal('🎮 Spiele auswählen',h('p',{style:'margin:0'},'Nur angehakte Spiele kommen ins Glücksrad.'),list,sum);
+  close=modal('🎮 Spiele auswählen',h('p',{style:'margin:0'},'Nur angehakte Spiele kommen ins Glücksrad. Mit ⚙️ stellst du pro Spiel Fragen, Zeit und Punkte ein.'),list,sum);
   const bg=document.querySelector('.modal-bg:last-of-type');
   bg.addEventListener('click',e=>{if(e.target===bg)render();});
   bg.querySelector('.modal .row:last-child .btn').addEventListener('click',()=>render());
