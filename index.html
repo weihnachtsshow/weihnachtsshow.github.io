@@ -345,6 +345,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .top-fix{display:flex;flex-wrap:wrap;gap:.25em;width:100%}.top-fix .chip{font-size:.7em;padding:.15em .55em}
 .top-msg{margin:0;font-weight:900;font-size:1.25em;color:var(--red)}.top-msg.ok{color:#1f6b45}
 .top-input{min-width:16em;font-size:1.15em}
+.top-turn{align-items:center;gap:1.2em;flex-wrap:nowrap}.top-turn .timer{margin:0;display:flex;align-items:center;gap:.6em;width:auto}.top-turn .timer-num{font-size:2.4em;line-height:1;min-width:1.4em}.top-turn .timer-track{width:9em;margin:0}
 @media (max-width:700px){.mc-grid,.top-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -865,7 +866,7 @@ const PLACE_POINTS = [5,3,2,1,0];
 const PLACE_SHARE=[1,.6,.4,.2,0];
 const CFGDEF={wf:{n:6,p:1},emoji:{n:7,t:10,p:1},estimate:{n:4,p:2},sprint:{t:30,p:5},bomb:{tmin:10,tmax:30,p:5},ladder:{n:5,p:5},
   who:{p:5},taboo:{t:60,p:1},mime:{t:60,p:1},same:{n:5,t:15,p:1},likely:{n:6,t:15,p:1},duel:{p:2},
-  mill:{n:7,p:1},order:{n:4,p:1},top:{n:3,p:1}};
+  mill:{n:7,p:1},order:{n:4,p:1},top:{n:3,t:15,p:1}};
 function cfg(k,f){const c=S.cfg&&S.cfg[k];const v=c&&c[f];return (v!=null&&!isNaN(v))?v:(CFGDEF[k]||{})[f];}
 const placeScale=k=>PLACE_SHARE.map(x=>Math.round(cfg(k,'p')*x));
 const FINAL_TARGET = 3;
@@ -1534,7 +1535,7 @@ function topMatch(list,typed){
   return best;
 }
 GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
-  rules:'Ziel: Möglichst viele Einträge einer versteckten Liste aufdecken.\nAblauf: Ein Thema erscheint, zum Beispiel „Die 10 größten Städte Deutschlands“. Darunter stehen die Einträge verdeckt. Reihum nennt jeder einen Begriff, der eingetippt und geprüft wird.\nTreffer: Steht der Begriff auf der Liste, wird er aufgedeckt und bringt einen Punkt. Steht er nicht drauf oder ist er schon aufgedeckt, gibt es nichts. Dann ist der Nächste dran.\nRundenende: Die Liste endet, wenn alles aufgedeckt ist oder eine ganze Runde lang niemand mehr trifft. Bei jeder neuen Liste fängt jemand anderes an.\nPunkte: Jeder aufgedeckte Eintrag bringt Punkte.',
+  rules:'Ziel: Möglichst viele Einträge einer versteckten Liste aufdecken.\nAblauf: Ein Thema erscheint, zum Beispiel „Die 10 größten Städte Deutschlands“. Darunter stehen die Einträge verdeckt. Reihum nennt jeder einen Begriff, der eingetippt und geprüft wird. Wer dran ist, hat dafür nur wenige Sekunden, die Uhr läuft.\nTreffer: Steht der Begriff auf der Liste, wird er aufgedeckt und bringt einen Punkt. Steht er nicht drauf, ist er schon aufgedeckt oder ist die Zeit um, gibt es nichts. Dann ist der Nächste dran.\nRundenende: Die Liste endet, wenn alles aufgedeckt ist oder eine ganze Runde lang niemand mehr trifft. Bei jeder neuen Liste fängt jemand anderes an.\nPunkte: Jeder aufgedeckte Eintrag bringt Punkte.',
   per:1,score:'1 Punkt pro aufgedecktem Eintrag',unit:'aufgedeckt',
   init:()=>{const lists=shuffle(TOP).slice(0,cfg('top','n'));const base=shuffle(ids());return {lists,base,i:0,order:base.slice(),turn:0,rev:{},typed:'',msg:'',ok:null,misses:0,phase:'play'};},
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.values(g.rev).forEach(r=>Object.values(r).forEach(id=>{if(id)t[id]=(t[id]||0)+1;}));return t;},
@@ -1545,7 +1546,7 @@ GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
     const found=Object.keys(rv).filter(k=>rv[k]).length;
     const body=[progress(g.i,g.lists.length),h('div',{class:'kicker'},`Liste ${g.i+1} von ${g.lists.length} · ${found} von ${L.e.length} aufgedeckt`),
       h('div',{class:'card',style:'max-width:900px;padding:.5em 1em'},h('div',{class:'big-text',style:'font-size:1.6em'},L.t)),
-      !done?h('h2',{style:`color:${P(pid).color};margin:0`},'Dran: '+nm(pid)):null,
+      !done?h('div',{class:'row top-turn'},h('h2',{style:`color:${P(pid).color};margin:0`},'Dran: '+nm(pid)),timerView(cfg('top','t'))):null,
       g.msg?h('p',{class:g.ok?'top-msg ok':'top-msg'},g.msg):null,
       h('div',{class:'top-grid'},L.e.map((alts,k)=>{const who=rv[k];
         if(who) return h('div',{class:'top-slot hit',style:`--c:${P(who).color}`},h('b',{},(k+1)+'.'),' '+alts[0],h('span',{class:'top-who'},nm(who)));
@@ -1554,25 +1555,26 @@ GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
         return h('div',{class:'top-slot'},h('b',{},(k+1)+'.'),' ? ? ?');}))];
     const nextList=()=>{g.i++;g.turn=0;g.misses=0;g.msg='';g.ok=null;g.typed='';g.fix=false;g.phase='play';
       const off=g.i%g.base.length;g.order=g.base.slice(off).concat(g.base.slice(0,off));update();};
+    const endCheck=()=>{const all=L.e.every((_,j)=>rv[j]);
+      if(all){stopTimer();g.phase='done';g.msg='Alles aufgedeckt!';g.ok=true;sfx.fanfare();}
+      else if(g.misses>=g.order.length){stopTimer();g.phase='done';g.msg='Eine ganze Runde ohne Treffer: Die Liste wird aufgelöst.';g.ok=false;}};
     if(!done){
+      const tkey=g.i+'-'+g.turn;
+      if(S.screen==='game'&&(g.tk!==tkey||!T)){g.tk=tkey;
+        startTimer(cfg('top','t'),()=>{if(S.current&&S.current.g===g&&g.phase==='play'&&g.tk===tkey){g.ok=false;g.msg=`⏰ Zeit um für ${nm(pid)}.`;g.misses++;g.turn++;g.typed='';endCheck();update();}});}
       const check=()=>{
-        const typed=(g.typed||'').trim(); if(!typed) return;
+        const typed=(g.typed||'').trim(); if(!typed) return; stopTimer();
         const k=topMatch(L,typed);
         if(k>=0&&!rv[k]){rv[k]=pid;g.ok=true;g.msg=`✓ ${L.e[k][0]}: Treffer für ${nm(pid)}!`;g.misses=0;sfx.good();}
         else{g.ok=false;g.msg=k>=0?`„${typed}“ ist schon aufgedeckt.`:`✗ „${typed}“ steht nicht auf der Liste.`;g.misses++;sfx.bad();}
-        g.typed='';g.turn++;
-        const all=L.e.every((_,j)=>rv[j]);
-        if(all){g.phase='done';g.msg='Alles aufgedeckt!';g.ok=true;sfx.fanfare();}
-        else if(g.misses>=g.order.length){g.phase='done';g.msg='Eine ganze Runde ohne Treffer: Die Liste wird aufgelöst.';g.ok=false;}
-        update();};
+        g.typed='';g.turn++;endCheck();update();};
       body.push(h('div',{class:'row'},
         h('input',{type:'text',class:'field top-input','aria-label':'Genannter Begriff',placeholder:'Genannten Begriff eintippen',autocomplete:'off',value:g.typed||'',
           oninput:e=>{g.typed=e.target.value;save();syncUndoBase();},onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();check();}}}),
         h('button',{class:'btn gold big',onclick:check},'Prüfen')));
       body.push(h('div',{class:'row'},
-        h('button',{class:'btn ghost',onclick:()=>{g.ok=false;g.msg=`${nm(pid)} weiß nichts, weiter.`;g.misses++;g.turn++;g.typed='';
-          if(g.misses>=g.order.length){g.phase='done';g.msg='Eine ganze Runde ohne Treffer: Die Liste wird aufgelöst.';}update();}},'Weiß nichts / weiter'),
-        h('button',{class:'btn ghost',onclick:()=>{g.phase='done';g.msg='';sfx.fanfare();update();}},'Liste auflösen')));
+        h('button',{class:'btn ghost',onclick:()=>{stopTimer();g.ok=false;g.msg=`${nm(pid)} weiß nichts, weiter.`;g.misses++;g.turn++;g.typed='';endCheck();update();}},'Weiß nichts / weiter'),
+        h('button',{class:'btn ghost',onclick:()=>{stopTimer();g.phase='done';g.msg='';sfx.fanfare();update();}},'Liste auflösen')));
     }else{
       body.push(h('div',{class:'row'},
         h('button',{class:'btn ghost tv-hide',onclick:()=>{g.fix=!g.fix;update();}},g.fix?'Korrektur fertig':'Korrigieren: Begriff wurde doch genannt'),
@@ -2051,7 +2053,7 @@ const CFG_MAX_N=()=>({wf:WF.length,emoji:EMOJI.length,estimate:ESTIMATE.length,l
 function settingsLine(k){
   const d=CFGDEF[k]||{}, parts=[];
   if('n' in d) parts.push(`${cfg(k,'n')} ${CFG_N_LABEL[k]}`);
-  if('t' in d) parts.push(`${cfg(k,'t')} Sek. ${k==='taboo'||k==='mime'||k==='sprint'?'pro Person':'pro Frage'}`);
+  if('t' in d) parts.push(`${cfg(k,'t')} Sek. ${k==='taboo'||k==='mime'||k==='sprint'?'pro Person':k==='top'?'pro Zug':'pro Frage'}`);
   if('tmin' in d) parts.push(`Bombe nach ${Math.min(cfg(k,'tmin'),cfg(k,'tmax'))}–${Math.max(cfg(k,'tmin'),cfg(k,'tmax'))} Sek.`);
   const mx=maxPoints(k); if(mx) parts.push(mx);
   return parts.join(' · ');
@@ -2082,7 +2084,7 @@ function cfgModal(k){
   const field=(f,label,min,max)=>{const id=`cfg-${k}-${f}`;fields.push(h('label',{for:id,class:'jk',style:'gap:.8em'},h('span',{style:'flex:1;font-weight:700'},label+(max?` (${min}–${max})`:'')),
     h('input',{type:'number',id,min,max,value:cfg(k,f),style:'width:5.5em',onchange:e=>{let v=parseInt(e.target.value,10);if(isNaN(v))v=d[f];v=Math.max(min,max?Math.min(max,v):v);e.target.value=v;c[f]=v;save();info.textContent=summary();}})));};
   if('n' in d) field('n','Anzahl '+CFG_N_LABEL[k],1,maxN);
-  if('t' in d) field('t',(k==='taboo'||k==='mime'||k==='sprint')?'Sekunden pro Person':'Sekunden pro Frage',3,180);
+  if('t' in d) field('t',(k==='taboo'||k==='mime'||k==='sprint')?'Sekunden pro Person':k==='top'?'Sekunden pro Zug':'Sekunden pro Frage',3,180);
   if('tmin' in d){field('tmin','Bombe frühestens nach Sekunden',3,120);field('tmax','Bombe spätestens nach Sekunden',3,180);}
   field('p',pLabel,0,50);
   const summary=()=>'Wertung: '+scoreText(k)+(settingsLine(k)?' · '+settingsLine(k):'');
