@@ -290,6 +290,29 @@ main.intro-main{padding:0;overflow:hidden}
 input[type=checkbox]{accent-color:var(--red);width:1.2em;height:1.2em}
 .qr-box{display:flex;justify-content:center;padding:.6em;background:#fffaf0;border-radius:12px;border:2px solid var(--line)}
 .code-big{font-family:var(--display);font-weight:900;font-size:2.4em;letter-spacing:.2em;text-align:center;color:var(--red)}
+/* Punkteleiste über die ganze Breite */
+.scorebar{display:grid;grid-template-columns:repeat(var(--n),minmax(9.5em,1fr));gap:.6em;padding:.55em 1.2em .65em;justify-content:stretch;overflow-x:auto;
+  background:linear-gradient(180deg,rgba(10,32,21,.92),rgba(6,22,14,.97));border-top:2px solid var(--frame);box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+.scorebar .sb-p{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:.65em;row-gap:0;align-items:center;justify-items:start;
+  text-align:left;min-width:0;padding:.4em .7em .4em .5em;border-radius:12px;background:linear-gradient(180deg,var(--paper2),var(--paper));color:var(--ink);
+  border:2px solid transparent;border-left:6px solid var(--c);box-shadow:0 3px 10px rgba(0,0,0,.25);transition:transform .15s}
+.scorebar .sb-p:hover{transform:translateY(-2px)}
+.scorebar .sb-p.lead{border-color:var(--gold);border-left-color:var(--c);box-shadow:0 0 0 2px rgba(212,168,67,.45),0 0 22px rgba(212,168,67,.35)}
+.sb-ava{grid-row:1/3;grid-column:1;position:relative;display:flex}
+.sb-ava .ava{border-width:3px}
+.sb-ava .crown{position:absolute;top:-.95em;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:1.1em}
+.scorebar .sb-name{grid-row:1;grid-column:2;display:block;font-weight:900;font-size:.9em;color:var(--c);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scorebar .sb-score{grid-row:2;grid-column:2;font-size:1.9em;line-height:1}
+.sb-place{grid-row:1;grid-column:3;justify-self:end;font-family:var(--display);font-weight:900;font-size:.8em;color:var(--muted)}
+.scorebar .sb-j{grid-row:2;grid-column:3;margin:0;justify-self:end}
+.scorebar .jk-badge{font-size:.7em}
+/* Startaufstellung im Zwischenstand */
+.lineup-card{display:flex;align-items:center;justify-content:center;min-height:16em}
+.lineup{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:3.2em .8em;padding:2.8em .2em .8em;font-size:clamp(6px,.68vw,12px)}
+.lu{display:flex;flex-direction:column;align-items:center;animation:luBob 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.45s)}
+.lu .w-legs i{animation:none}
+.lu .w-name{font-size:1.7em;animation:none}
+@keyframes luBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-.6em) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1459,11 +1482,14 @@ function headerView(){
 }
 function scoreBar(){
   const r=ranking(), lead=r.length&&r[0].s>0?r[0].s:null;
-  return h('div',{class:'scorebar'},S.players.map(p=>{
-    const j=J(p.id);
-    return h('button',{class:'sb-p'+(total(p.id)===lead?' lead':''),'data-pid':p.id,style:`--c:${p.color}`,onclick:()=>playerModal(p.id),title:'Punkte und Joker bearbeiten'},
-      total(p.id)===lead?h('span',{class:'crown'},'👑'):null,
-      h('span',{class:'sb-name'},avatar(p.id,'1.5em'),p.name||'Kandidat'),h('span',{class:'sb-score'},total(p.id)),
+  const place={};r.forEach((x,i)=>place[x.id]=i===0||x.s!==r[i-1].s?i+1:place[r[i-1].id]);
+  return h('div',{class:'scorebar',style:`--n:${S.players.length}`},S.players.map(p=>{
+    const j=J(p.id), isLead=total(p.id)===lead;
+    return h('button',{class:'sb-p'+(isLead?' lead':''),'data-pid':p.id,style:`--c:${p.color}`,onclick:()=>playerModal(p.id),title:'Punkte und Joker bearbeiten'},
+      h('span',{class:'sb-ava'},avatar(p.id,'2.7em'),isLead?h('span',{class:'crown'},'👑'):null),
+      h('span',{class:'sb-name'},p.name||'Kandidat'),
+      h('span',{class:'sb-score'},total(p.id)),
+      h('span',{class:'sb-place'},lead!==null?place[p.id]+'.':''),
       h('span',{class:'sb-j'},h('span',{class:'jk-badge'+(j.x2?' used':''),title:j.x2?'×2-Joker verbraucht':'×2-Joker verfügbar','aria-label':j.x2?'×2-Joker verbraucht':'×2-Joker verfügbar'},'×2')));
   }));
 }
@@ -1531,8 +1557,9 @@ function standingsView(){
   const prevPlace={};prev.forEach((x,i)=>prevPlace[x.id]=i===0||x.s!==prev[i-1].s?i+1:prevPlace[prev[i-1].id]);
   const move=x=>{if(!last)return null;const d=prevPlace[x.id]-x.place;return d>0?h('span',{class:'mv up',title:'aufgestiegen'},'▲'+d):d<0?h('span',{class:'mv down',title:'abgestiegen'},'▼'+(-d)):h('span',{class:'mv same'},'–');};
   const gain=x=>last&&gainOf(x.id)?h('span',{class:'gain'},'+'+gainOf(x.id)):null;
-  if(!S.played.length) return h('div',{class:'card'},h('h3',{style:'margin-bottom:.7em'},'Alle starten bei null'),
-    h('div',{class:'chips'},S.players.map(p=>h('span',{class:'cand',style:`--c:${p.color};font-size:1.1em;animation:none`},p.name))));
+  if(!S.played.length) return h('div',{class:'card lineup-card'},h('div',{class:'lineup'},S.players.map((p,i)=>h('div',{class:'lu',style:`--c:${p.color};--i:${i}`},
+    h('div',{class:'w-head'},h('div',{class:'w-hat'}),avatar(p.id,'5.4em')),h('div',{class:'w-body'}),h('div',{class:'w-legs'},h('i'),h('i',{class:'r'})),
+    h('div',{class:'w-name'},p.name||'Kandidat')))));
   const top=places.slice(0,3), rest=places.slice(3);
   const order=[top[1],top[0],top[2]].filter(Boolean);
   const hgt={1:'4.4em',2:'3.4em',3:'2.6em'};
