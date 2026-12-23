@@ -331,6 +331,21 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .rule-p:not(.nolabel){display:grid;grid-template-columns:6.4em 1fr;gap:.6em}
 .rule-l{color:var(--red);font-weight:900}
 @media (max-width:600px){.rule-p:not(.nolabel){grid-template-columns:1fr;gap:0}}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6em;width:100%;max-width:900px}
+.mc{background:var(--paper2);border:2px solid var(--line);border-radius:14px;padding:.55em .9em;font-size:1.3em;font-weight:700;text-align:left}
+.mc b{color:var(--gold)}
+.mc.hit{background:#1f6b45;color:#fff8ec;border-color:#1f6b45}.mc.hit b{color:#fff8ec}
+.mc.miss{opacity:.45}
+.order-list{margin:0;padding-left:1.4em;text-align:left;font-size:1.2em;font-weight:700;display:flex;flex-direction:column;gap:.2em}
+.top-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4em;width:100%;max-width:900px}
+.top-slot{background:var(--paper2);border:2px dashed var(--line);border-radius:12px;padding:.4em .8em;font-size:1.15em;font-weight:700;text-align:left;color:var(--muted);display:flex;flex-wrap:wrap;gap:.3em;align-items:center}
+.top-slot.hit{border:2px solid var(--c);color:var(--ink);background:color-mix(in srgb,var(--c) 12%,var(--paper2))}
+.top-slot.open{border-style:solid;color:var(--ink);opacity:.75}
+.top-who{margin-left:auto;font-size:.75em;color:var(--c);font-weight:900}
+.top-fix{display:flex;flex-wrap:wrap;gap:.25em;width:100%}.top-fix .chip{font-size:.7em;padding:.15em .55em}
+.top-msg{margin:0;font-weight:900;font-size:1.25em;color:var(--red)}.top-msg.ok{color:#1f6b45}
+.top-input{min-width:16em;font-size:1.15em}
+@media (max-width:700px){.mc-grid,.top-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -767,8 +782,79 @@ const TIE_POOL = [
   {q:'In welchem Jahr wurde die erste E-Mail verschickt?',a:1971}
 ];
 let WF,EMOJI,ESTIMATE,SPRINT,BOMB,LADDER,PERSONS,TABOO,MIME,SAME,LIKELY,DUEL_Q,TIE_Q=TIE_POOL;
+/* ---- Inhalte der neuen Spiele: je Show ein Eintrag ---- */
+const MILL_SETS=[
+ [ {q:'Welche Farbe hat der Mantel des Weihnachtsmanns traditionell?',o:['Grün','Rot','Blau','Gelb'],a:1},
+   {q:'Wie viele Kerzen hat ein klassischer Adventskranz?',o:['2','3','4','5'],a:2},
+   {q:'Wie heißt die Hauptstadt von Australien?',o:['Sydney','Melbourne','Canberra','Perth'],a:2},
+   {q:'Wie heißt die Hauptstadt der Türkei?',o:['Istanbul','Ankara','Izmir','Antalya'],a:1},
+   {q:'In welchem Jahr fiel die Berliner Mauer?',o:['1987','1989','1990','1991'],a:1},
+   {q:'Welches ist das größte Organ des Menschen?',o:['Leber','Lunge','Haut','Gehirn'],a:2},
+   {q:'Welches chemische Element hat das Symbol „W“?',o:['Wasserstoff','Wolfram','Wismut','Vanadium'],a:1} ],
+ [ {q:'An welchem Tag ist Nikolaus?',o:['1. Dezember','6. Dezember','13. Dezember','24. Dezember'],a:1},
+   {q:'Wie viele Spieler einer Mannschaft stehen beim Fußball gleichzeitig auf dem Feld?',o:['9','10','11','12'],a:2},
+   {q:'Welcher Planet ist der Sonne am nächsten?',o:['Venus','Merkur','Mars','Erde'],a:1},
+   {q:'Welche Sprache spricht man in Brasilien?',o:['Spanisch','Portugiesisch','Französisch','Italienisch'],a:1},
+   {q:'Wer schrieb „Faust“?',o:['Friedrich Schiller','Johann Wolfgang von Goethe','Heinrich Heine','Gotthold Ephraim Lessing'],a:1},
+   {q:'Wie viele Knochen hat ein erwachsener Mensch ungefähr?',o:['106','206','306','406'],a:1},
+   {q:'Welches Land hat (mit seinen Überseegebieten) die meisten Zeitzonen?',o:['Russland','USA','Frankreich','Großbritannien'],a:2} ],
+ [ {q:'Welches warme Getränk aus Rotwein gibt es auf jedem Weihnachtsmarkt?',o:['Glühwein','Eierpunsch','Bowle','Kakao'],a:0},
+   {q:'Wie viele Tage hat ein Schaltjahr?',o:['364','365','366','367'],a:2},
+   {q:'Welches Instrument hat normalerweise 88 Tasten?',o:['Akkordeon','Klavier','Orgel','Cembalo'],a:1},
+   {q:'Welches ist das größte Tier der Erde?',o:['Afrikanischer Elefant','Pottwal','Blauwal','Walhai'],a:2},
+   {q:'Wie heißt der längste Fluss Europas?',o:['Donau','Rhein','Wolga','Dnepr'],a:2},
+   {q:'Wer war der erste Mensch im Weltall?',o:['Neil Armstrong','Juri Gagarin','Buzz Aldrin','Sigmund Jähn'],a:1},
+   {q:'Wie viele Zähne hat ein Erwachsener normalerweise, Weisheitszähne mitgezählt?',o:['28','30','32','36'],a:2} ],
+ [ {q:'Welcher Baum wird in Deutschland am häufigsten als Weihnachtsbaum gekauft?',o:['Nordmanntanne','Eiche','Birke','Kiefer'],a:0},
+   {q:'Welche Farbe entsteht, wenn man Blau und Gelb mischt?',o:['Lila','Orange','Grün','Braun'],a:2},
+   {q:'Wie heißt die Hauptstadt von Kanada?',o:['Toronto','Vancouver','Ottawa','Montreal'],a:2},
+   {q:'Welcher berühmte Komponist wurde in Bonn geboren?',o:['Wolfgang Amadeus Mozart','Ludwig van Beethoven','Johann Sebastian Bach','Johannes Brahms'],a:1},
+   {q:'Was misst ein Seismograf?',o:['Windstärke','Erdbeben','Luftdruck','Radioaktivität'],a:1},
+   {q:'Welches Land hat die meisten Einwohner in Afrika?',o:['Ägypten','Nigeria','Äthiopien','Südafrika'],a:1},
+   {q:'Wie viele Sekunden hat ein Tag?',o:['36.400','64.800','86.400','96.400'],a:2} ]
+];
+/* Reihenfolge: it = Dinge in RICHTIGER Reihenfolge, v = Werte zur Auflösung */
+const ORDER_SETS=[
+ [ {q:'Sortiere nach Datum, vom frühesten zum spätesten',it:['Nikolaus','Heiligabend','Silvester','Heilige Drei Könige'],v:['6. Dez.','24. Dez.','31. Dez.','6. Jan.']},
+   {q:'Sortiere nach Erscheinungsjahr, vom ältesten zum neuesten',it:['Kevin – Allein zu Haus','Der König der Löwen','Titanic','Die Eiskönigin'],v:['1990','1994','1997','2013']},
+   {q:'Sortiere nach Höhe, vom niedrigsten zum höchsten',it:['Zugspitze','Mont Blanc','Kilimandscharo','Mount Everest'],v:['2.962 m','4.806 m','5.895 m','8.849 m']},
+   {q:'Sortiere nach Erscheinungsjahr, vom ältesten zum neuesten',it:['White Christmas','Feliz Navidad','Last Christmas','All I Want for Christmas Is You'],v:['1942','1970','1984','1994']},
+   {q:'Sortiere nach Größe, vom kleinsten zum größten Ozean',it:['Arktischer Ozean','Indischer Ozean','Atlantischer Ozean','Pazifischer Ozean'],v:['ca. 14 Mio. km²','ca. 70 Mio. km²','ca. 106 Mio. km²','ca. 165 Mio. km²']} ],
+ [ {q:'Sortiere nach Erscheinungsjahr, vom ältesten zum neuesten',it:['Schneewittchen und die sieben Zwerge','Das Dschungelbuch','Aladdin','Vaiana'],v:['1937','1967','1992','2016']},
+   {q:'Sortiere nach Jahr der Erfindung, von früh nach spät',it:['Buchdruck (Gutenberg)','Telefon (Bell)','Glühbirne (Edison)','Automobil (Benz)'],v:['um 1450','1876','1879','1886']},
+   {q:'Sortiere nach Länge, vom kürzesten zum längsten Fluss',it:['Themse','Rhein','Donau','Nil'],v:['ca. 350 km','ca. 1.230 km','ca. 2.850 km','ca. 6.650 km']},
+   {q:'Sortiere die Olympischen Sommerspiele nach Jahr, von früh nach spät',it:['München','Seoul','Sydney','London'],v:['1972','1988','2000','2012']},
+   {q:'Sortiere nach Fläche, vom kleinsten zum größten Land',it:['Deutschland','Frankreich','Australien','Russland'],v:['ca. 0,36 Mio. km²','ca. 0,55 Mio. km²','ca. 7,7 Mio. km²','ca. 17,1 Mio. km²']} ],
+ [ {q:'Sortiere nach Abstand zur Sonne, vom nächsten zum entferntesten',it:['Venus','Mars','Jupiter','Saturn'],v:['2. Planet','4. Planet','5. Planet','6. Planet']},
+   {q:'Sortiere nach Jahr, von früh nach spät',it:['Erste Mondlandung','Fall der Berliner Mauer','Euro-Bargeld wird eingeführt','Deutschland wird Fußball-Weltmeister in Brasilien'],v:['1969','1989','2002','2014']},
+   {q:'Sortiere nach Gewicht eines ausgewachsenen Tieres, vom leichtesten zum schwersten',it:['Fuchs','Rentier','Eisbär','Nilpferd'],v:['ca. 6 kg','ca. 100–150 kg','ca. 400–600 kg','ca. 1.500 kg']},
+   {q:'Sortiere die Bundeskanzler nach Amtsantritt, vom ersten zum letzten',it:['Konrad Adenauer','Willy Brandt','Helmut Kohl','Angela Merkel'],v:['1949','1969','1982','2005']},
+   {q:'Sortiere nach Höhe, vom niedrigsten zum höchsten Bauwerk',it:['Kölner Dom','Eiffelturm','Empire State Building','CN Tower in Toronto'],v:['157 m','330 m','381 m (ohne Antenne)','553 m']} ],
+ [ {q:'Sortiere nach Einwohnerzahl, von der kleinsten zur größten Stadt',it:['Köln','München','Hamburg','Berlin'],v:['ca. 1,1 Mio.','ca. 1,5 Mio.','ca. 1,9 Mio.','ca. 3,8 Mio.']},
+   {q:'Sortiere nach Gründung bzw. Erscheinen, von früh nach spät',it:['Google','Facebook','YouTube','Erstes iPhone'],v:['1998','2004','2005','2007']},
+   {q:'Sortiere nach Größe, vom kleinsten zum größten Planeten',it:['Merkur','Mars','Erde','Jupiter'],v:['ca. 4.900 km','ca. 6.800 km','ca. 12.700 km','ca. 140.000 km']},
+   {q:'Sortiere nach Zahl der Spieler pro Mannschaft auf dem Feld, von wenig nach viel',it:['Basketball','Volleyball','Handball','Fußball'],v:['5','6','7','11']},
+   {q:'Sortiere nach Einwohnerzahl, vom kleinsten zum größten Land',it:['Luxemburg','Österreich','Spanien','Deutschland'],v:['ca. 0,7 Mio.','ca. 9 Mio.','ca. 48 Mio.','ca. 84 Mio.']} ]
+];
+/* Top-Liste: e = Einträge, jeweils [Anzeige, weitere erlaubte Schreibweisen …] */
+const TOP_SETS=[
+ [ {t:'Die 10 flächenmäßig größten Länder der Welt',e:[['Russland'],['Kanada'],['China'],['USA','Vereinigte Staaten','Amerika','United States'],['Brasilien'],['Australien'],['Indien'],['Argentinien'],['Kasachstan'],['Algerien']]},
+   {t:'Alle Bundeskanzler der Bundesrepublik Deutschland',e:[['Konrad Adenauer','Adenauer'],['Ludwig Erhard','Erhard'],['Kurt Georg Kiesinger','Kiesinger'],['Willy Brandt','Brandt'],['Helmut Schmidt','Schmidt'],['Helmut Kohl','Kohl'],['Gerhard Schröder','Schröder','Schroeder'],['Angela Merkel','Merkel'],['Olaf Scholz','Scholz'],['Friedrich Merz','Merz']]},
+   {t:'Die sieben Zwerge aus Disneys „Schneewittchen“ (deutsche Namen)',e:[['Chef'],['Brummbär','Brummbaer'],['Happy'],['Hatschi'],['Schlafmütz','Schlafmuetz','Schlafmütze'],['Pimpel'],['Seppl','Seppel']]} ],
+ [ {t:'Die 10 einwohnerreichsten Städte Deutschlands',e:[['Berlin'],['Hamburg'],['München','Muenchen'],['Köln','Koeln'],['Frankfurt am Main','Frankfurt'],['Stuttgart'],['Düsseldorf','Duesseldorf'],['Leipzig'],['Dortmund'],['Essen']]},
+   {t:'Die Planeten unseres Sonnensystems',e:[['Merkur'],['Venus'],['Erde'],['Mars'],['Jupiter'],['Saturn'],['Uranus'],['Neptun']]},
+   {t:'Die „neuen sieben Weltwunder“ (gewählt 2007)',e:[['Chinesische Mauer','Große Mauer'],['Petra'],['Christus-Statue in Rio','Christusstatue','Cristo Redentor','Christus der Erlöser'],['Machu Picchu'],['Chichén Itzá','Chichen Itza'],['Kolosseum','Colosseum'],['Taj Mahal','Tadsch Mahal']]} ],
+ [ {t:'Alle Nachbarländer Deutschlands',e:[['Dänemark','Daenemark'],['Polen'],['Tschechien','Tschechische Republik'],['Österreich','Oesterreich'],['Schweiz'],['Frankreich'],['Luxemburg'],['Belgien'],['Niederlande','Holland']]},
+   {t:'Die 12 Sternzeichen',e:[['Widder'],['Stier'],['Zwillinge','Zwilling'],['Krebs'],['Löwe','Loewe'],['Jungfrau'],['Waage'],['Skorpion'],['Schütze','Schuetze'],['Steinbock'],['Wassermann'],['Fische','Fisch']]},
+   {t:'Alle Länder, die schon Fußball-Weltmeister (Männer) wurden',e:[['Brasilien'],['Deutschland'],['Italien'],['Argentinien'],['Frankreich'],['Uruguay'],['England'],['Spanien']]} ],
+ [ {t:'Die 10 Bundesländer mit den meisten Einwohnern',e:[['Nordrhein-Westfalen','NRW'],['Bayern'],['Baden-Württemberg','Baden-Wuerttemberg','BW'],['Niedersachsen'],['Hessen'],['Rheinland-Pfalz'],['Sachsen'],['Berlin'],['Schleswig-Holstein'],['Brandenburg']]},
+   {t:'Die 12 Tiere des chinesischen Tierkreises',e:[['Ratte'],['Büffel','Bueffel','Ochse','Rind'],['Tiger'],['Hase','Kaninchen'],['Drache'],['Schlange'],['Pferd'],['Ziege','Schaf'],['Affe'],['Hahn'],['Hund'],['Schwein']]},
+   {t:'Alle Nachbarländer Österreichs',e:[['Deutschland'],['Tschechien'],['Slowakei'],['Ungarn'],['Slowenien'],['Italien'],['Schweiz'],['Liechtenstein']]} ]
+];
+let MILL=[],ORDER=[],TOP=[];
 function applySet(i){
-  const d=SETS[Math.max(0,Math.min(SETS.length-1,i|0))];
+  const si=Math.max(0,Math.min(SETS.length-1,i|0)), d=SETS[si];
+  MILL=MILL_SETS[si];ORDER=ORDER_SETS[si];TOP=TOP_SETS[si];
   WF=d.wf;EMOJI=d.emoji;ESTIMATE=d.estimate;SPRINT=d.sprint;BOMB=d.bomb;LADDER=d.ladder;
   PERSONS=d.persons.map(a=>({a,h:''}));TABOO=d.taboo;MIME=d.mime;SAME=d.same;LIKELY=d.likely;DUEL_Q=d.duel;
 }
@@ -778,7 +864,8 @@ const FINAL_VALUE = 8;
 const PLACE_POINTS = [5,3,2,1,0];
 const PLACE_SHARE=[1,.6,.4,.2,0];
 const CFGDEF={wf:{n:6,p:1},emoji:{n:7,t:10,p:1},estimate:{n:4,p:2},sprint:{t:30,p:5},bomb:{tmin:10,tmax:30,p:5},ladder:{n:5,p:5},
-  who:{p:5},taboo:{t:60,p:1},mime:{t:60,p:1},same:{n:5,t:15,p:1},likely:{n:6,t:15,p:1},duel:{p:2}};
+  who:{p:5},taboo:{t:60,p:1},mime:{t:60,p:1},same:{n:5,t:15,p:1},likely:{n:6,t:15,p:1},duel:{p:2},
+  mill:{n:7,p:1},order:{n:4,p:1},top:{n:3,p:1}};
 function cfg(k,f){const c=S.cfg&&S.cfg[k];const v=c&&c[f];return (v!=null&&!isNaN(v))?v:(CFGDEF[k]||{})[f];}
 const placeScale=k=>PLACE_SHARE.map(x=>Math.round(cfg(k,'p')*x));
 const FINAL_TARGET = 3;
@@ -847,13 +934,14 @@ const sfx={
    Zustand
    ===================================================================== */
 const KEY='weihnachtsshow.v1';
+const DEFAULT_OFF=['wf','sprint'];
 function fresh(old){
   const players=(old&&old.players)||['Anna','Ben','Clara','David','Eva','Felix'].map((n,i)=>({id:i+1,name:n,color:COLORS[i]}));
   const setDone=(old&&old.setDone)||[];let set=old&&old.set!=null?old.set:0;if(setDone.includes(set)){const nx=[0,1,2,3].find(i=>!setDone.includes(i));if(nx!=null)set=nx;}
   return {screen:'setup',players,nextId:(old&&old.nextId)||players.length+1,total:{},jokers:{},played:[],history:[],current:null,next:null,muted:old?old.muted:false,
-    cfg:old&&old.cfg,off:old&&old.off,big:old&&old.big,setDone,set,halftimeDone:false};
+    cfg:old&&old.cfg,off:old&&old.off?old.off:DEFAULT_OFF.slice(),big:old&&old.big,noX2:!!(old&&old.noX2),setDone,set,halftimeDone:false,gv:2};
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.players)&&s.screen){if(s.current&&!s.current.award){s.current=null;if(['intro','game','result'].includes(s.screen))s.screen='board';}s.players.forEach((p,i)=>{if(!COLORS.includes(p.color))p.color=COLORS[i%COLORS.length];});return s;}}catch(e){}return null;}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.players)&&s.screen){if(s.current&&!s.current.award){s.current=null;if(['intro','game','result'].includes(s.screen))s.screen='board';}s.players.forEach((p,i)=>{if(!COLORS.includes(p.color))p.color=COLORS[i%COLORS.length];});if(!s.gv){s.off=Array.from(new Set([...(s.off||[]),...DEFAULT_OFF.filter(k=>!(s.played||[]).includes(k))]));s.gv=2;}return s;}}catch(e){}return null;}
 let S=load()||fresh();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
@@ -1368,8 +1456,133 @@ GAMES.duel={name:'Duell-Runde',kind:'Jeder gegen jeden',icon:'⚔️',
     body.push(scoreTable(tt,'gewonnen'));
     return body;
   }};
-const ALL_GAMES=['wf','emoji','estimate','sprint','bomb','ladder','who','taboo','mime','same','likely','duel'];
-const GAME_MIN={wf:8,emoji:7,estimate:9,sprint:9,bomb:6,ladder:10,who:12,taboo:11,mime:11,same:7,likely:8,duel:9};
+
+/* ---- Wer wird Millionär: 7 Fragen, immer schwerer, falsch = raus ---- */
+const LETTERS=['A','B','C','D'];
+GAMES.mill={name:'Die Millionenfrage',kind:'Alle gegen alle · mit Zettel',icon:'💰',
+  rules:'Ziel: So viele Fragen wie möglich richtig beantworten, ohne rauszufliegen.\nAblauf: Es gibt bis zu 7 Fragen, jede schwerer als die vorige. Zu jeder Frage gibt es vier Antworten A, B, C und D. Wer noch dabei ist, schreibt seinen Buchstaben leise auf den Zettel. Dann zeigen alle gleichzeitig.\nRausfliegen: Wer falsch antwortet, scheidet aus und schaut ab dann zu.\nRettungsjoker: Jeder hat in diesem Spiel einen Rettungsjoker. Wer falsch liegt und ihn zieht, bleibt trotzdem im Spiel, bekommt für diese Frage aber keinen Punkt.\nPunkte: Jede richtige Antwort bringt Punkte. Das Spiel endet nach der letzten Frage oder wenn niemand mehr dabei ist.',
+  per:1,score:'1 Punkt pro richtiger Antwort',unit:'richtig',
+  init:()=>({i:0,phase:'ask',res:{},out:[],jk:[],
+    items:MILL.slice(0,cfg('mill','n')).map(it=>{const idx=shuffle([0,1,2,3]);return {q:it.q,o:idx.map(k=>it.o[k]),a:idx.indexOf(it.a)};})}),
+  temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.values(g.res).forEach(r=>Object.entries(r).forEach(([id,v])=>{if(v==='r')t[id]=(t[id]||0)+1;}));return t;},
+  view(g){
+    const tt=GAMES.mill.temp(g), alive=ids().filter(id=>!g.out.includes(id));
+    if(g.i>=g.items.length||!alive.length) return [h('h2',{},alive.length?'Alle Fragen gespielt!':'Alle sind ausgeschieden!'),scoreTable(tt,'richtig'),h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')];
+    const it=g.items[g.i], rev=g.phase==='reveal', r=(g.res[g.i]=g.res[g.i]||{});
+    const body=[progress(g.i,g.items.length),h('span',{class:'pill gold'},`Frage ${g.i+1} von ${g.items.length} · Stufe ${g.i+1}`),
+      h('div',{class:'card',style:'max-width:900px'},h('div',{class:'big-text'},it.q)),
+      h('div',{class:'mc-grid'},it.o.map((o,k)=>h('div',{class:'mc'+(rev?(k===it.a?' hit':' miss'):'')},h('b',{},LETTERS[k]+':'),' '+o)))];
+    body.push(h('p',{class:'muted',style:'margin:0;font-weight:800'},'Noch dabei: '+alive.map(nm).join(', ')+(g.out.length?' · Raus: '+g.out.map(nm).join(', '):'')));
+    if(!rev){
+      body.push(h('p',{class:'muted',style:'margin:0'},'Alle, die noch dabei sind: Buchstaben auf den Zettel!'));
+      body.push(h('button',{class:'btn gold big',onclick:()=>{g.phase='reveal';sfx.fanfare();update();}},'Auflösen'));
+    }else{
+      body.push(h('div',{class:'kicker'},'Wer lag richtig?'));
+      body.push(h('div',{class:'ladder-grid'},alive.map(id=>{const p=P(id),v=r[id],hasJ=!g.jk.includes(id)||v==='j';
+        const opt=(val,label,aria)=>h('button',{class:'chip'+(v===val?' on':''),style:`--c:${p.color}`,'aria-label':`${p.name}: ${aria}`,onclick:()=>{r[id]=val;val==='r'?sfx.good():sfx.click();update();}},label);
+        return h('div',{class:'ladder-row'},h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
+          h('div',{class:'chips'},opt('r','✓ Richtig','richtig'),opt('w','✗ Falsch','falsch, scheidet aus'),hasJ?opt('j','🛟 Falsch, Rettungsjoker','falsch, zieht den Rettungsjoker'):null));})));
+      const missing=alive.filter(id=>!r[id]);
+      if(missing.length) body.push(h('p',{class:'muted',style:'margin:0'},'Noch eintragen: '+missing.map(nm).join(', ')));
+      body.push(h('button',{class:'btn gold big',disabled:!!missing.length,onclick:()=>{
+        alive.forEach(id=>{if(r[id]==='w')g.out.push(id);if(r[id]==='j'&&!g.jk.includes(id))g.jk.push(id);});
+        g.i++;g.phase='ask';update();}},g.i<g.items.length-1?'Nächste Frage':'Ergebnis'));
+    }
+    body.push(scoreTable(tt,'richtig'));
+    return body;
+  }};
+/* ---- Reihenfolge ---- */
+GAMES.order={name:'Reihenfolge',kind:'Alle gegen alle · mit Zettel',icon:'🔢',
+  rules:'Ziel: Vier Dinge in die richtige Reihenfolge bringen.\nAblauf: Vier Dinge erscheinen mit den Buchstaben A bis D, dazu die Aufgabe, zum Beispiel „Sortiere nach Erscheinungsjahr“. Jeder schreibt seine Reihenfolge leise auf den Zettel, etwa „C A D B“.\nAuflösung: Die richtige Reihenfolge wird aufgedeckt. Für jeden wird eingetragen, wie viele Plätze er richtig hatte.\nPunkte: Jeder Eintrag am richtigen Platz bringt Punkte, also bis zu 4 pro Aufgabe.',
+  per:1,score:'1 Punkt pro richtig platziertem Eintrag',unit:'richtige Plätze',
+  init:()=>({i:0,phase:'ask',pick:{},items:shuffle(ORDER).slice(0,cfg('order','n')).map(it=>{const idx=shuffle(it.it.map((_,k)=>k));return {...it,show:idx};})}),
+  temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.values(g.pick).forEach(r=>Object.entries(r).forEach(([id,v])=>{t[id]=(t[id]||0)+(v||0);}));return t;},
+  view(g){
+    const tt=GAMES.order.temp(g);
+    if(g.i>=g.items.length) return [scoreTable(tt,'richtige Plätze'),h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')];
+    const it=g.items[g.i], rev=g.phase==='reveal', N=it.it.length;
+    const letterOf=k=>LETTERS[it.show.indexOf(k)];
+    const body=[progress(g.i,g.items.length),h('div',{class:'kicker'},`Aufgabe ${g.i+1} von ${g.items.length}`),
+      h('div',{class:'card',style:'max-width:900px'},h('div',{class:'big-text'},it.q))];
+    if(!rev){
+      body.push(h('div',{class:'mc-grid'},it.show.map((k,pos)=>h('div',{class:'mc'},h('b',{},LETTERS[pos]+':'),' '+it.it[k]))));
+      body.push(h('p',{class:'muted',style:'margin:0'},'Jeder schreibt seine Reihenfolge auf, zum Beispiel „C A D B“.'));
+      body.push(h('button',{class:'btn gold big',onclick:()=>{g.phase='reveal';sfx.fanfare();update();}},'Auflösen'));
+    }else{
+      const pk=(g.pick[g.i]=g.pick[g.i]||{});
+      body.push(h('div',{class:'answer',style:'font-size:1.6em'},it.it.map((_,k)=>letterOf(k)).join(' – ')));
+      body.push(h('ol',{class:'order-list'},it.it.map((x,k)=>h('li',{},h('b',{},letterOf(k)+': '),x,it.v?h('span',{class:'muted'},' · '+it.v[k]):null))));
+      body.push(h('div',{class:'kicker'},'Wie viele Plätze hatte jeder richtig?'));
+      body.push(h('div',{class:'ladder-grid'},S.players.map(p=>h('div',{class:'ladder-row'},
+        h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
+        h('div',{class:'chips'},Array.from({length:N+1},(_,v)=>h('button',{class:'chip'+(pk[p.id]===v?' on':''),style:`--c:${p.color}`,'aria-label':`${p.name}: ${v} richtig`,onclick:()=>{pk[p.id]=v;sfx.click();update();}},String(v)))),
+        h('strong',{class:'ladder-pts'},'+'+(pk[p.id]||0))))));
+      body.push(h('button',{class:'btn gold big',onclick:()=>{g.i++;g.phase='ask';update();}},g.i<g.items.length-1?'Nächste Aufgabe':'Ergebnis'));
+      body.push(scoreTable(tt,'richtige Plätze'));
+    }
+    return body;
+  }};
+/* ---- Top-Liste ---- */
+const normTerm=t=>String(t||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}return prev[n];}
+function topMatch(list,typed){
+  const t=normTerm(typed); if(t.length<2) return -1;
+  let best=-1,bd=9;
+  list.e.forEach((alts,k)=>alts.forEach(a=>{const n=normTerm(a);let d=n===t?0:lev(n,t);
+    const tol=n.length>=8?2:n.length>=4?1:0; if(d<=tol&&d<bd){bd=d;best=k;}}));
+  return best;
+}
+GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
+  rules:'Ziel: Möglichst viele Einträge einer versteckten Liste aufdecken.\nAblauf: Ein Thema erscheint, zum Beispiel „Die 10 größten Städte Deutschlands“. Darunter stehen die Einträge verdeckt. Reihum nennt jeder einen Begriff, der eingetippt und geprüft wird.\nTreffer: Steht der Begriff auf der Liste, wird er aufgedeckt und bringt einen Punkt. Steht er nicht drauf oder ist er schon aufgedeckt, gibt es nichts. Dann ist der Nächste dran.\nRundenende: Die Liste endet, wenn alles aufgedeckt ist oder eine ganze Runde lang niemand mehr trifft. Bei jeder neuen Liste fängt jemand anderes an.\nPunkte: Jeder aufgedeckte Eintrag bringt Punkte.',
+  per:1,score:'1 Punkt pro aufgedecktem Eintrag',unit:'aufgedeckt',
+  init:()=>{const lists=shuffle(TOP).slice(0,cfg('top','n'));const base=shuffle(ids());return {lists,base,i:0,order:base.slice(),turn:0,rev:{},typed:'',msg:'',ok:null,misses:0,phase:'play'};},
+  temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.values(g.rev).forEach(r=>Object.values(r).forEach(id=>{if(id)t[id]=(t[id]||0)+1;}));return t;},
+  view(g){
+    const tt=GAMES.top.temp(g);
+    if(g.i>=g.lists.length) return [h('h2',{},'Alle Listen gespielt!'),scoreTable(tt,'aufgedeckt'),h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')];
+    const L=g.lists[g.i], rv=(g.rev[g.i]=g.rev[g.i]||{}), done=g.phase==='done', pid=g.order[g.turn%g.order.length];
+    const found=Object.keys(rv).filter(k=>rv[k]).length;
+    const body=[progress(g.i,g.lists.length),h('div',{class:'kicker'},`Liste ${g.i+1} von ${g.lists.length} · ${found} von ${L.e.length} aufgedeckt`),
+      h('div',{class:'card',style:'max-width:900px;padding:.5em 1em'},h('div',{class:'big-text',style:'font-size:1.6em'},L.t)),
+      !done?h('h2',{style:`color:${P(pid).color};margin:0`},'Dran: '+nm(pid)):null,
+      g.msg?h('p',{class:g.ok?'top-msg ok':'top-msg'},g.msg):null,
+      h('div',{class:'top-grid'},L.e.map((alts,k)=>{const who=rv[k];
+        if(who) return h('div',{class:'top-slot hit',style:`--c:${P(who).color}`},h('b',{},(k+1)+'.'),' '+alts[0],h('span',{class:'top-who'},nm(who)));
+        if(done) return h('div',{class:'top-slot open'},h('b',{},(k+1)+'.'),' '+alts[0],
+          g.fix?h('span',{class:'top-fix tv-hide'},ids().map(id=>h('button',{class:'chip',style:`--c:${P(id).color}`,'aria-label':`${alts[0]} für ${nm(id)} werten`,onclick:()=>{rv[k]=id;sfx.good();update();}},nm(id)))):null);
+        return h('div',{class:'top-slot'},h('b',{},(k+1)+'.'),' ? ? ?');}))];
+    const nextList=()=>{g.i++;g.turn=0;g.misses=0;g.msg='';g.ok=null;g.typed='';g.fix=false;g.phase='play';
+      const off=g.i%g.base.length;g.order=g.base.slice(off).concat(g.base.slice(0,off));update();};
+    if(!done){
+      const check=()=>{
+        const typed=(g.typed||'').trim(); if(!typed) return;
+        const k=topMatch(L,typed);
+        if(k>=0&&!rv[k]){rv[k]=pid;g.ok=true;g.msg=`✓ ${L.e[k][0]}: Treffer für ${nm(pid)}!`;g.misses=0;sfx.good();}
+        else{g.ok=false;g.msg=k>=0?`„${typed}“ ist schon aufgedeckt.`:`✗ „${typed}“ steht nicht auf der Liste.`;g.misses++;sfx.bad();}
+        g.typed='';g.turn++;
+        const all=L.e.every((_,j)=>rv[j]);
+        if(all){g.phase='done';g.msg='Alles aufgedeckt!';g.ok=true;sfx.fanfare();}
+        else if(g.misses>=g.order.length){g.phase='done';g.msg='Eine ganze Runde ohne Treffer: Die Liste wird aufgelöst.';g.ok=false;}
+        update();};
+      body.push(h('div',{class:'row'},
+        h('input',{type:'text',class:'field top-input','aria-label':'Genannter Begriff',placeholder:'Genannten Begriff eintippen',autocomplete:'off',value:g.typed||'',
+          oninput:e=>{g.typed=e.target.value;save();syncUndoBase();},onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();check();}}}),
+        h('button',{class:'btn gold big',onclick:check},'Prüfen')));
+      body.push(h('div',{class:'row'},
+        h('button',{class:'btn ghost',onclick:()=>{g.ok=false;g.msg=`${nm(pid)} weiß nichts, weiter.`;g.misses++;g.turn++;g.typed='';
+          if(g.misses>=g.order.length){g.phase='done';g.msg='Eine ganze Runde ohne Treffer: Die Liste wird aufgelöst.';}update();}},'Weiß nichts / weiter'),
+        h('button',{class:'btn ghost',onclick:()=>{g.phase='done';g.msg='';sfx.fanfare();update();}},'Liste auflösen')));
+    }else{
+      body.push(h('div',{class:'row'},
+        h('button',{class:'btn ghost tv-hide',onclick:()=>{g.fix=!g.fix;update();}},g.fix?'Korrektur fertig':'Korrigieren: Begriff wurde doch genannt'),
+        h('button',{class:'btn gold big',onclick:nextList},g.i<g.lists.length-1?'Nächste Liste':'Ergebnis')));
+    }
+    body.push(scoreTable(tt,'aufgedeckt'));
+    return body;
+  }};
+const ALL_GAMES=['mill','order','top','emoji','estimate','bomb','ladder','who','taboo','mime','same','likely','duel','wf','sprint'];
+const GAME_MIN={wf:8,emoji:7,estimate:9,sprint:9,bomb:6,ladder:10,who:12,taboo:11,mime:11,same:7,likely:8,duel:9,mill:9,order:8,top:10};
 const activeGames=()=>{const off=S.off||[];const a=ALL_GAMES.filter(k=>!off.includes(k));return a.length?a:ALL_GAMES;};
 const SHOW_GAMES={get length(){return activeGames().length;}};
 function vsView(duel,sc,active){
@@ -1521,6 +1734,7 @@ function activeTurn(){
   try{
     if(c.key==='sprint'||c.key==='taboo'||c.key==='mime'||c.key==='who') return g.t<g.order.length?[g.order[g.t]]:[];
     if(c.key==='duel') return g.i<g.seq.length?g.seq[g.i].slice():[];
+    if(c.key==='top') return g.phase==='play'&&g.i<g.lists.length?[g.order[g.turn]]:[];
   }catch(e){}
   return [];
 }
@@ -1534,7 +1748,7 @@ function scoreBar(){
       h('span',{class:'sb-name'},p.name||'Kandidat'),
       h('span',{class:'sb-score'},total(p.id)),
       h('span',{class:'sb-place'},turn?'ist dran':lead!==null?place[p.id]+'.':''),
-      h('span',{class:'sb-j'},h('span',{class:'jk-badge'+(j.x2?' used':''),title:j.x2?'×2-Joker verbraucht':'×2-Joker verfügbar','aria-label':j.x2?'×2-Joker verbraucht':'×2-Joker verfügbar'},'×2')));
+      S.noX2?null:h('span',{class:'sb-j'},h('span',{class:'jk-badge'+(j.x2?' used':''),title:j.x2?'×2-Joker verbraucht':'×2-Joker verfügbar','aria-label':j.x2?'×2-Joker verbraucht':'×2-Joker verfügbar'},'×2')));
   }));
 }
 function setPicker(started){
@@ -1567,7 +1781,7 @@ function openingView(){
     h('div',{class:'card',style:'max-width:780px;text-align:left'},
       h('h3',{style:'color:var(--red);margin-bottom:.5em'},'So läuft die Show'),
       h('p',{style:'margin:.3em 0'},'Das Glücksrad bestimmt die Reihenfolge der Spiele. Vor jedem Spiel steht, wie es gewertet wird: Punkte pro Treffer oder Punkte nach Platzierung.'),
-      h('p',{style:'margin:.3em 0'},'Jeder hat einen ×2-Joker für die ganze Show. Wer ihn vor einem Spiel einsetzt, bekommt in diesem Spiel doppelte Punkte.'),
+      S.noX2?null:h('p',{style:'margin:.3em 0'},'Jeder hat einen ×2-Joker für die ganze Show. Wer ihn vor einem Spiel einsetzt, bekommt in diesem Spiel doppelte Punkte.'),
       h('p',{style:'margin:.3em 0'},'Wer am Ende die meisten Punkte hat, wird gekrönt. Bei Gleichstand entscheidet eine Stechfrage.')),
     h('button',{class:'btn gold big',onclick:()=>{S.screen='board';update();}},'Zum Glücksrad')];
 }
@@ -1703,7 +1917,7 @@ function introView(){
   if(G.duel&&c.key!=='final') parts.push(h('div',{class:'kicker'},'Im Ring'),vsView(g.duel,{},null),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
   if(c.key==='final') parts.push(h('div',{class:'kicker'},'Im Showdown'),vsView(g.duel,{},null));
   if(G.pairs) parts.push(h('div',{class:'kicker'},'Die Paarungen (jeder spielt mit jedem)'),rotationView(g.rounds),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
-  const eligible=c.key==='final'?[]:ids().filter(id=>avail.includes(id));
+  const eligible=c.key==='final'||S.noX2?[]:ids().filter(id=>avail.includes(id));
   if(eligible.length) parts.push(h('div',{class:'kicker',style:'margin-top:.5em'},'×2-Joker einsetzen? (vor Spielbeginn)'),chips(eligible,c.double,id=>{toggleIn(c.double,id);update();}));
   parts.push(h('button',{class:'btn gold huge',onclick:()=>{c.double.forEach(id=>J(id).x2=1);S.screen='game';sfx.fanfare();update();}},'Spiel starten'));
   return parts;
@@ -1826,11 +2040,14 @@ function scoreText(k){
     case 'likely': return `${P1}, wenn du mit der Mehrheit liegst`;
     case 'taboo': case 'mime': return `${P1} pro erratenem Begriff, für Erklärer und Rater`;
     case 'duel': return `${P1} pro gewonnenem Duell`;
+    case 'mill': return `${P1} pro richtiger Antwort, bis man rausfliegt`;
+    case 'order': return `${P1} pro richtig platziertem Eintrag`;
+    case 'top': return `${P1} pro aufgedecktem Eintrag`;
     default: return 'Platzpunkte '+placeScale(k).join(' · ');
   }
 }
-const CFG_N_LABEL={wf:'Behauptungen',emoji:'Rätsel',estimate:'Fragen',ladder:'Begriffe',same:'Runden',likely:'Fragen'};
-const CFG_MAX_N=()=>({wf:WF.length,emoji:EMOJI.length,estimate:ESTIMATE.length,ladder:LADDER.length,same:Math.max(1,S.players.length-(S.players.length%2?0:1)),likely:LIKELY.length});
+const CFG_N_LABEL={wf:'Behauptungen',emoji:'Rätsel',estimate:'Fragen',ladder:'Begriffe',same:'Runden',likely:'Fragen',mill:'Fragen',order:'Aufgaben',top:'Listen'};
+const CFG_MAX_N=()=>({wf:WF.length,emoji:EMOJI.length,estimate:ESTIMATE.length,ladder:LADDER.length,same:Math.max(1,S.players.length-(S.players.length%2?0:1)),likely:LIKELY.length,mill:MILL.length,order:ORDER.length,top:TOP.length});
 function settingsLine(k){
   const d=CFGDEF[k]||{}, parts=[];
   if('n' in d) parts.push(`${cfg(k,'n')} ${CFG_N_LABEL[k]}`);
@@ -1848,16 +2065,19 @@ function maxPoints(k){
     case 'estimate': m=Math.min(n,ESTIMATE.length)*p; break;
     case 'same': { const r=Math.min(n,P%2?P:P-1); m=(P%2&&r>=P?r-1:r)*p; break; }
     case 'duel': m=(P-1)*p; break;
+    case 'mill': m=Math.min(n,MILL.length)*p; break;
+    case 'order': m=Math.min(n,ORDER.length)*4*p; break;
+    case 'top': return 'max. Punkte: offen';
     case 'taboo': case 'mime': return 'max. Punkte: offen';
     default: m=p;
   }
-  return `max. ${pts(m)} pro Person`+(m?` (mit ×2-Joker ${2*m})`:'');
+  return `max. ${pts(m)} pro Person`+(m&&!S.noX2?` (mit ×2-Joker ${2*m})`:'');
 }
 function cfgModal(k){
   const d=CFGDEF[k]; if(!d) return;
   S.cfg=S.cfg||{}; const c=(S.cfg[k]=S.cfg[k]||{});
   const maxN=CFG_MAX_N()[k];
-  const pLabel=GAMES[k].per?(k==='estimate'?'Punkte für den Nächsten (Zweitnächster: die Hälfte)':k==='duel'?'Punkte pro gewonnenem Duell':k==='likely'?'Punkte, wenn man mit der Mehrheit liegt':k==='same'?'Punkte pro Übereinstimmung':(k==='taboo'||k==='mime')?'Punkte pro erratenem Begriff':'Punkte pro richtiger Antwort'):'Punkte für Platz 1 (die anderen Plätze anteilig)';
+  const pLabel=GAMES[k].per?(k==='estimate'?'Punkte für den Nächsten (Zweitnächster: die Hälfte)':k==='duel'?'Punkte pro gewonnenem Duell':k==='likely'?'Punkte, wenn man mit der Mehrheit liegt':k==='same'?'Punkte pro Übereinstimmung':k==='order'?'Punkte pro richtigem Platz':k==='top'?'Punkte pro aufgedecktem Eintrag':(k==='taboo'||k==='mime')?'Punkte pro erratenem Begriff':'Punkte pro richtiger Antwort'):'Punkte für Platz 1 (die anderen Plätze anteilig)';
   const fields=[];
   const field=(f,label,min,max)=>{const id=`cfg-${k}-${f}`;fields.push(h('label',{for:id,class:'jk',style:'gap:.8em'},h('span',{style:'flex:1;font-weight:700'},label+(max?` (${min}–${max})`:'')),
     h('input',{type:'number',id,min,max,value:cfg(k,f),style:'width:5.5em',onchange:e=>{let v=parseInt(e.target.value,10);if(isNaN(v))v=d[f];v=Math.max(min,max?Math.min(max,v):v);e.target.value=v;c[f]=v;save();info.textContent=summary();}})));};
@@ -1889,7 +2109,9 @@ function gamesModal(){
       h('button',{class:'btn',style:'padding:.2em .6em','aria-label':'Einstellungen '+GAMES[k].name,title:'Fragen, Zeit und Punkte einstellen',onclick:()=>{document.querySelectorAll('.modal-bg').forEach(m=>m.remove());cfgModal(k);}},'⚙️')));
   });
   upd();
-  close=modal('🎮 Spiele auswählen',h('p',{style:'margin:0'},'Nur angehakte Spiele kommen ins Glücksrad. Mit ⚙️ stellst du pro Spiel Fragen, Zeit und Punkte ein.'),list,sum);
+  const x2=h('div',{class:'jk',style:'justify-content:flex-start'},h('label',{for:'gsel-x2',style:'display:flex;align-items:center;gap:.6em;flex:1;cursor:pointer'},
+    h('input',{type:'checkbox',id:'gsel-x2',checked:!S.noX2,onchange:e=>{S.noX2=!e.target.checked;save();}}),h('span',{style:'flex:1;font-weight:800'},'×2-Joker spielen'),h('span',{class:'muted',style:'font-size:.85em'},'einmal pro Show doppelte Punkte')));
+  close=modal('🎮 Spiele auswählen',h('p',{style:'margin:0'},'Nur angehakte Spiele kommen ins Glücksrad. Mit ⚙️ stellst du pro Spiel Fragen, Zeit und Punkte ein.'),x2,list,sum);
   const bg=document.querySelector('.modal-bg:last-of-type');
   bg.addEventListener('click',e=>{if(e.target===bg)render();});
   bg.querySelector('.modal .row:last-child .btn').addEventListener('click',()=>render());
@@ -2060,6 +2282,8 @@ function collectBlocks(root){
       if(c.tagName==='TR'&&c.querySelector('button')){ const tds=[...c.children];
         out.push({k:'r',t:txt(tds[1]||c).slice(0,24),pt:txt(c.querySelector('strong')||c).slice(0,12),b:[...c.querySelectorAll('button')].map(btn)}); continue; }
       if(c.matches('.rules')){ c.querySelectorAll('.rule-p').forEach(par=>{const l=par.querySelector('.rule-l'),rest=par.querySelector('.rule-t');out.push({k:'t',t:(l?txt(l)+': '+txt(rest):txt(par)).slice(0,400)});}); continue; }
+      if(c.matches('.mc-grid')){ out.push({k:'t',t:[...c.children].map(txt).join('  ·  ').slice(0,300)}); continue; }
+      if(c.matches('.top-msg')){ out.push({k:'w',t:txt(c).slice(0,90)}); continue; }
       if(c.matches('h1,h2')){ out.push({k:'h',t:txt(c).slice(0,60)}); continue; }
       if(c.matches('.kicker')){ out.push({k:'k',t:txt(c).slice(0,60)}); continue; }
       if(c.matches('.warn')){ out.push({k:'w',t:txt(c).slice(0,70)}); continue; }
@@ -2233,7 +2457,7 @@ function handleRemote(topic,msg){
   else{
     const el=document.querySelector(`main input[data-rin="${Number(d.i)}"]`); if(!el) return;
     if(el.type==='checkbox'){el.checked=!!d.val;el.dispatchEvent(new Event('change',{bubbles:true}));}
-    else{el.value=String(d.val).slice(0,20);el.dispatchEvent(new Event('input',{bubbles:true}));}
+    else{el.value=String(d.val).slice(0,40);el.dispatchEvent(new Event('input',{bubbles:true}));}
   }
 }
 function applyRole(){
