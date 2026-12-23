@@ -1976,7 +1976,7 @@ function collectBlocks(root){
   const txt=el=>(el.textContent||'').trim().replace(/\s+/g,' ');
   const btn=b=>{b.dataset.rid=rid;const m=b.className.match(/\b(gold|mint|red)\b/);const tx=txt(b);
     return {i:rid++,t:(tx.length<=1&&!/^[0-9✗]$/.test(tx)&&b.getAttribute('aria-label')?b.getAttribute('aria-label'):tx).slice(0,36),
-      on:/\bon\b/.test(b.className)?1:0,c:(b.style.getPropertyValue('--c')||'').trim().slice(0,9),p:m?m[1]:'',g:/\bghost\b/.test(b.className)?1:0};};
+      on:/\bon\b/.test(b.className)?1:0,c:(b.style.getPropertyValue('--c')||'').trim().slice(0,24),p:m?m[1]:'',g:/\bghost\b/.test(b.className)?1:0};};
   const walk=el=>{
     for(const c of el.children){
       if(c.matches('canvas,.progress,.podium,.timer,.pointer,.wheel-wrap>canvas')||c.hasAttribute('data-noremote')) continue;
