@@ -872,8 +872,8 @@ const FINAL_VALUE = 8;
 const PLACE_POINTS = [5,3,2,1,0];
 const PLACE_SHARE=[1,.6,.4,.2,0];
 const CFGDEF={wf:{n:6,p:1},emoji:{n:7,t:10,p:1},estimate:{n:4,p:2},sprint:{t:30,p:5},bomb:{tmin:10,tmax:30,p:5},ladder:{n:5,p:5},
-  who:{p:5},taboo:{t:60,p:1},mime:{t:60,p:1},same:{n:5,t:15,p:1},likely:{n:6,t:15,p:1},duel:{p:2},
-  mill:{n:7,p:1},order:{n:4,p:1},top:{n:3,t:15,p:1}};
+  who:{p:5},taboo:{t:60,p:1},mime:{t:60,p:1},same:{n:10,t:15,p:1},likely:{n:6,t:15,p:1},duel:{p:2},
+  mill:{n:7,p:1},order:{n:4,p:5},top:{n:3,t:15,p:1}};
 function cfg(k,f){const c=S.cfg&&S.cfg[k];const v=c&&c[f];return (v!=null&&!isNaN(v))?v:(CFGDEF[k]||{})[f];}
 const placeScale=k=>PLACE_SHARE.map(x=>Math.round(cfg(k,'p')*x));
 const FINAL_TARGET = 3;
@@ -947,9 +947,9 @@ function fresh(old){
   const players=(old&&old.players)||['Anna','Ben','Clara','David','Eva','Felix'].map((n,i)=>({id:i+1,name:n,color:COLORS[i]}));
   const setDone=(old&&old.setDone)||[];let set=old&&old.set!=null?old.set:0;if(setDone.includes(set)){const nx=[0,1,2,3].find(i=>!setDone.includes(i));if(nx!=null)set=nx;}
   return {screen:'setup',players,nextId:(old&&old.nextId)||players.length+1,total:{},jokers:{},played:[],history:[],current:null,next:null,muted:old?old.muted:false,
-    cfg:old&&old.cfg,off:old&&old.off?old.off:DEFAULT_OFF.slice(),big:old&&old.big,noX2:!!(old&&old.noX2),setDone,set,halftimeDone:false,gv:2};
+    cfg:old&&old.cfg,off:old&&old.off?old.off:DEFAULT_OFF.slice(),big:old&&old.big,noX2:!!(old&&old.noX2),cfgV:2,setDone,set,halftimeDone:false,gv:2};
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.players)&&s.screen){if(s.current&&!s.current.award){s.current=null;if(['intro','game','result'].includes(s.screen))s.screen='board';}s.players.forEach((p,i)=>{if(!COLORS.includes(p.color))p.color=COLORS[i%COLORS.length];});if(!s.gv){s.off=Array.from(new Set([...(s.off||[]),...DEFAULT_OFF.filter(k=>!(s.played||[]).includes(k))]));s.gv=2;}return s;}}catch(e){}return null;}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.players)&&s.screen){if(!s.cfgV){if(s.cfg){if(s.cfg.order)delete s.cfg.order.p;if(s.cfg.same)delete s.cfg.same.n;}s.cfgV=2;}if(s.current&&!s.current.award){s.current=null;if(['intro','game','result'].includes(s.screen))s.screen='board';}s.players.forEach((p,i)=>{if(!COLORS.includes(p.color))p.color=COLORS[i%COLORS.length];});if(!s.gv){s.off=Array.from(new Set([...(s.off||[]),...DEFAULT_OFF.filter(k=>!(s.played||[]).includes(k))]));s.gv=2;}return s;}}catch(e){}return null;}
 let S=load()||fresh();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
@@ -1231,6 +1231,11 @@ function makeRotation(maxRounds){
     rounds.push({pairs,bye});
     arr=[arr[0],arr[m-1],...arr.slice(1,m-1)];
   }
+  /* mehr Runden als eine volle Rotation: weitere Rotation neu auslosen, aber niemand setzt zweimal hintereinander aus */
+  if(rounds.length&&rounds.length<maxRounds){
+    let more; for(let k=0;k<20;k++){more=makeRotation(maxRounds-rounds.length);if(!more[0].bye||more[0].bye!==rounds[rounds.length-1].bye)break;}
+    rounds.push(...more);
+  }
   return rounds.slice(0,maxRounds);
 }
 function scoreTable(sc,unit){
@@ -1294,9 +1299,9 @@ GAMES.taboo=stageGame({key:'taboo',name:'Tabu',icon:'🤐',verb:'Erklärt jetzt'
 GAMES.mime=stageGame({key:'mime',name:'Pantomime',icon:'🎭',verb:'Spielt jetzt vor',cards:MIME,foul:'Geredet oder Geräusch gemacht',
   rules:'Ziel: Möglichst viele Begriffe vorspielen, ganz ohne Worte.\nAblauf: Jeder ist einmal Darsteller. Nur der Darsteller sieht den Begriff. Die Uhr läuft, und er spielt einen Begriff nach dem anderen vor. Alle anderen raten und rufen rein.\nRegeln: Kein Sprechen, keine Geräusche, nicht auf Dinge im Raum zeigen. Wer es trotzdem tut, verliert die Karte. Einmal pro Runde darf eine Karte übersprungen werden.\nPunkte: Für jeden erratenen Begriff bekommen der Darsteller und der Rater je einen Punkt. Nach jeder Runde könnt ihr Fehler noch korrigieren.'});
 GAMES.same={name:'Gleiche Gedanken',kind:'Paare (Rotation)',icon:'🧠',pairs:true,
-  rules:'Ziel: Mit dem Partner das gleiche Wort aufschreiben.\nPaare: In jeder Runde werden neue Paare gebildet, bei einer ungeraden Zahl setzt einer aus. So spielt jeder einmal mit jedem.\nAblauf: Ein Thema erscheint, zum Beispiel „Ein Werkzeug“. Jeder schreibt leise ein einziges Wort auf seinen Zettel, ohne sich abzusprechen. Ist die Zeit um, zeigen alle gleichzeitig ihren Zettel.\nPunkte: Haben beide im Paar dasselbe Wort, bekommen beide einen Punkt.',
+  rules:'Ziel: Mit dem Partner das gleiche Wort aufschreiben.\nPaare: In jeder Runde werden neue Paare gebildet, bei einer ungeraden Zahl setzt einer aus. So spielt jeder mit jedem.\nAblauf: Ein Thema erscheint, zum Beispiel „Ein Werkzeug“. Jeder schreibt leise ein einziges Wort auf seinen Zettel, ohne sich abzusprechen. Ist die Zeit um, zeigen alle gleichzeitig ihren Zettel.\nPunkte: Haben beide im Paar dasselbe Wort, bekommen beide einen Punkt.',
   per:1,score:'1 Punkt pro Übereinstimmung',unit:'Übereinstimmungen',
-  init:()=>{const rounds=makeRotation(cfg('same','n'));return {rounds,topics:shuffle(SAME).slice(0,rounds.length),i:0,phase:'think',marks:{}};},
+  init:()=>{const rounds=makeRotation(Math.min(cfg('same','n'),SAME.length));return {rounds,topics:shuffle(SAME).slice(0,rounds.length),i:0,phase:'think',marks:{}};},
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.entries(g.marks).forEach(([ri,arr])=>arr.forEach(pi=>{const p=g.rounds[ri]&&g.rounds[ri].pairs[pi];if(p)p.forEach(id=>t[id]=(t[id]||0)+1);}));return t;},
   view(g){
     const tt=GAMES.same.temp(g);
@@ -1501,8 +1506,8 @@ GAMES.mill={name:'Die Millionenfrage',kind:'Alle gegen alle · mit Zettel',icon:
   }};
 /* ---- Reihenfolge ---- */
 GAMES.order={name:'Reihenfolge',kind:'Alle gegen alle · mit Zettel',icon:'🔢',
-  rules:'Ziel: Vier Dinge in die richtige Reihenfolge bringen.\nAblauf: Vier Dinge erscheinen mit den Buchstaben A bis D, dazu die Aufgabe, zum Beispiel „Sortiere nach Erscheinungsjahr“. Jeder schreibt seine Reihenfolge leise auf den Zettel, etwa „C A D B“.\nAuflösung: Die richtige Reihenfolge wird aufgedeckt. Für jeden wird eingetragen, wie viele Plätze er richtig hatte.\nPunkte: Jeder Eintrag am richtigen Platz bringt Punkte, also bis zu 4 pro Aufgabe.',
-  per:1,score:'1 Punkt pro richtig platziertem Eintrag',unit:'richtige Plätze',
+  rules:'Ziel: Vier Dinge in die richtige Reihenfolge bringen.\nAblauf: Vier Dinge erscheinen mit den Buchstaben A bis D, dazu die Aufgabe, zum Beispiel „Sortiere nach Erscheinungsjahr“. Jeder schreibt seine Reihenfolge leise auf den Zettel, etwa „C A D B“.\nAuflösung: Die richtige Reihenfolge wird aufgedeckt. Für jeden wird eingetragen, wie viele Plätze er richtig hatte.\nPunkte: Wer über alle Aufgaben die meisten richtigen Plätze hat, gewinnt. Am Ende gibt es Punkte nach Platzierung.',
+  unit:'richtige Plätze',
   init:()=>({i:0,phase:'ask',pick:{},items:shuffle(ORDER).slice(0,cfg('order','n')).map(it=>{let idx;do{idx=shuffle(it.it.map((_,k)=>k));}while(idx.every((v,k)=>v===k));return {...it,show:idx};})}),
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.values(g.pick).forEach(r=>Object.entries(r).forEach(([id,v])=>{t[id]=(t[id]||0)+(v||0);}));return t;},
   view(g){
@@ -1592,7 +1597,7 @@ GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
     return body;
   }};
 const ALL_GAMES=['mill','order','top','emoji','estimate','bomb','ladder','who','taboo','mime','same','likely','duel','wf','sprint'];
-const GAME_MIN={wf:8,emoji:7,estimate:9,sprint:9,bomb:6,ladder:10,who:12,taboo:11,mime:11,same:7,likely:8,duel:9,mill:9,order:8,top:10};
+const GAME_MIN={wf:8,emoji:7,estimate:9,sprint:9,bomb:6,ladder:10,who:12,taboo:11,mime:11,same:10,likely:8,duel:9,mill:9,order:8,top:10};
 const activeGames=()=>{const off=S.off||[];const a=ALL_GAMES.filter(k=>!off.includes(k));return a.length?a:ALL_GAMES;};
 const SHOW_GAMES={get length(){return activeGames().length;}};
 function vsView(duel,sc,active){
@@ -1941,7 +1946,7 @@ function introView(){
     h('div',{class:'card rules-card',style:'max-width:66em'},rulesView(G.rules))];
   if(G.duel&&c.key!=='final') parts.push(h('div',{class:'kicker'},'Im Ring'),vsView(g.duel,{},null),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
   if(c.key==='final') parts.push(h('div',{class:'kicker'},'Im Showdown'),vsView(g.duel,{},null));
-  if(G.pairs) parts.push(h('div',{class:'kicker'},'Die Paarungen (jeder spielt mit jedem)'),rotationView(g.rounds),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
+  if(G.pairs&&g.rounds.length<=5) parts.push(h('div',{class:'kicker'},'Die Paarungen (jeder spielt mit jedem)'),rotationView(g.rounds),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
   const eligible=c.key==='final'||S.noX2?[]:ids().filter(id=>avail.includes(id));
   if(eligible.length) parts.push(h('div',{class:'kicker',style:'margin-top:.5em'},'×2-Joker einsetzen? (vor Spielbeginn)'),chips(eligible,c.double,id=>{toggleIn(c.double,id);update();}));
   parts.push(h('button',{class:'btn gold huge',onclick:()=>{c.double.forEach(id=>J(id).x2=1);S.screen='game';sfx.fanfare();update();}},'Spiel starten'));
@@ -2066,13 +2071,12 @@ function scoreText(k){
     case 'taboo': case 'mime': return `${P1} pro erratenem Begriff, für Erklärer und Rater`;
     case 'duel': return `${P1} pro gewonnenem Duell`;
     case 'mill': return `${P1} pro richtiger Antwort, bis man rausfliegt`;
-    case 'order': return `${P1} pro richtig platziertem Eintrag`;
     case 'top': return `${P1} pro aufgedecktem Eintrag`;
     default: return 'Platzpunkte '+placeScale(k).join(' · ');
   }
 }
 const CFG_N_LABEL={wf:'Behauptungen',emoji:'Rätsel',estimate:'Fragen',ladder:'Begriffe',same:'Runden',likely:'Fragen',mill:'Fragen',order:'Aufgaben',top:'Listen'};
-const CFG_MAX_N=()=>({wf:WF.length,emoji:EMOJI.length,estimate:ESTIMATE.length,ladder:LADDER.length,same:Math.max(1,S.players.length-(S.players.length%2?0:1)),likely:LIKELY.length,mill:MILL.length,order:ORDER.length,top:TOP.length});
+const CFG_MAX_N=()=>({wf:WF.length,emoji:EMOJI.length,estimate:ESTIMATE.length,ladder:LADDER.length,same:SAME.length,likely:LIKELY.length,mill:MILL.length,order:ORDER.length,top:TOP.length});
 function settingsLine(k){
   const d=CFGDEF[k]||{}, parts=[];
   if('n' in d) parts.push(`${cfg(k,'n')} ${CFG_N_LABEL[k]}`);
@@ -2088,10 +2092,9 @@ function maxPoints(k){
   switch(k){
     case 'wf': case 'emoji': case 'likely': m=n*p; break;
     case 'estimate': m=Math.min(n,ESTIMATE.length)*p; break;
-    case 'same': { const r=Math.min(n,P%2?P:P-1); m=(P%2&&r>=P?r-1:r)*p; break; }
+    case 'same': { const r=Math.min(n,SAME.length); m=(P%2?r-Math.floor(r/P):r)*p; break; }
     case 'duel': m=(P-1)*p; break;
     case 'mill': m=Math.min(n,MILL.length)*p; break;
-    case 'order': m=Math.min(n,ORDER.length)*4*p; break;
     case 'top': return 'max. Punkte: offen';
     case 'taboo': case 'mime': return 'max. Punkte: offen';
     default: m=p;
@@ -2102,7 +2105,7 @@ function cfgModal(k){
   const d=CFGDEF[k]; if(!d) return;
   S.cfg=S.cfg||{}; const c=(S.cfg[k]=S.cfg[k]||{});
   const maxN=CFG_MAX_N()[k];
-  const pLabel=GAMES[k].per?(k==='estimate'?'Punkte für den Nächsten (Zweitnächster: die Hälfte)':k==='duel'?'Punkte pro gewonnenem Duell':k==='likely'?'Punkte, wenn man mit der Mehrheit liegt':k==='same'?'Punkte pro Übereinstimmung':k==='order'?'Punkte pro richtigem Platz':k==='top'?'Punkte pro aufgedecktem Eintrag':(k==='taboo'||k==='mime')?'Punkte pro erratenem Begriff':'Punkte pro richtiger Antwort'):'Punkte für Platz 1 (die anderen Plätze anteilig)';
+  const pLabel=GAMES[k].per?(k==='estimate'?'Punkte für den Nächsten (Zweitnächster: die Hälfte)':k==='duel'?'Punkte pro gewonnenem Duell':k==='likely'?'Punkte, wenn man mit der Mehrheit liegt':k==='same'?'Punkte pro Übereinstimmung':k==='top'?'Punkte pro aufgedecktem Eintrag':(k==='taboo'||k==='mime')?'Punkte pro erratenem Begriff':'Punkte pro richtiger Antwort'):'Punkte für Platz 1 (die anderen Plätze anteilig)';
   const fields=[];
   const field=(f,label,min,max)=>{const id=`cfg-${k}-${f}`;fields.push(h('label',{for:id,class:'jk',style:'gap:.8em'},h('span',{style:'flex:1;font-weight:700'},label+(max?` (${min}–${max})`:'')),
     h('input',{type:'number',id,min,max,value:cfg(k,f),style:'width:5.5em',onchange:e=>{let v=parseInt(e.target.value,10);if(isNaN(v))v=d[f];v=Math.max(min,max?Math.min(max,v):v);e.target.value=v;c[f]=v;save();info.textContent=summary();}})));};
