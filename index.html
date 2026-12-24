@@ -1283,7 +1283,7 @@ function stageGame(cfg0){const cfg_=cfg0;
             h('button',{class:'btn ghost',style:'padding:.1em .6em','aria-label':'−1 für '+p.name,onclick:()=>adj(p.id,-1)},'−'),
             h('strong',{style:'min-width:2.6em;text-align:center'},((lg[p.id]||0)>=0?'+':'')+(lg[p.id]||0)),
             h('button',{class:'btn ghost',style:'padding:.1em .6em','aria-label':'+1 für '+p.name,onclick:()=>adj(p.id,1)},'+')))))));
-        body.push(h('button',{class:'btn gold big',onclick:()=>{g.t++;g.phase='ready';update();}},g.t<g.order.length-1?'Weiter zum nächsten Kandidaten':'Fertig'));
+        body.push(h('button',{class:'btn gold big',onclick:()=>{g.t++;g.ci++;g.phase='ready';update();}},g.t<g.order.length-1?'Weiter zum nächsten Kandidaten':'Fertig'));
       }
       if(g.phase!=='after') body.push(table());
       return body;
