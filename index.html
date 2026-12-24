@@ -869,7 +869,7 @@ const PLACE_POINTS = [5,3,2,1,0];
 const PLACE_SHARE=[1,.6,.4,.2,0];
 const CFGDEF={wf:{n:6,p:1},emoji:{n:7,t:10,p:1},estimate:{n:4,p:2},sprint:{t:30,p:5},bomb:{tmin:10,tmax:30,p:5},ladder:{n:5,p:5},
   who:{p:5},taboo:{t:60,p:1},mime:{t:60,p:1},same:{n:10,t:15,p:1},likely:{n:6,t:15,p:1},duel:{p:2},
-  mill:{n:7,p:1},order:{n:4,p:5},top:{n:3,t:15,p:1}};
+  mill:{n:7,t:20,p:1},order:{n:4,p:5},top:{n:3,t:15,p:1}};
 function cfg(k,f){const c=S.cfg&&S.cfg[k];const v=c&&c[f];return (v!=null&&!isNaN(v))?v:(CFGDEF[k]||{})[f];}
 const placeScale=k=>PLACE_SHARE.map(x=>Math.round(cfg(k,'p')*x));
 const FINAL_TARGET = 3;
@@ -1469,7 +1469,7 @@ GAMES.duel={name:'Duell-Runde',kind:'Jeder gegen jeden',icon:'⚔️',
 /* ---- Wer wird Millionär: 7 Fragen, immer schwerer, falsch = raus ---- */
 const LETTERS=['A','B','C','D'];
 GAMES.mill={name:'Die Millionenfrage',kind:'Alle gegen alle · mit Zettel',icon:'💰',
-  rules:'Ziel: So viele Fragen wie möglich richtig beantworten, ohne rauszufliegen.\nAblauf: Es gibt bis zu 7 Fragen, jede schwerer als die vorige. Zu jeder Frage gibt es vier Antworten A, B, C und D. Wer noch dabei ist, schreibt seinen Buchstaben leise auf den Zettel. Dann zeigen alle gleichzeitig.\nRausfliegen: Wer falsch antwortet, scheidet aus und schaut ab dann zu.\nRettungsjoker: Jeder hat in diesem Spiel einen Rettungsjoker. Wer falsch liegt und ihn zieht, bleibt trotzdem im Spiel, bekommt für diese Frage aber keinen Punkt.\nPunkte: Jede richtige Antwort bringt Punkte. Das Spiel endet nach der letzten Frage oder wenn niemand mehr dabei ist.',
+  rules:'Ziel: So viele Fragen wie möglich richtig beantworten, ohne rauszufliegen.\nAblauf: Es gibt bis zu 7 Fragen, jede schwerer als die vorige. Zu jeder Frage gibt es vier Antworten A, B, C und D. Wer noch dabei ist, schreibt seinen Buchstaben leise auf den Zettel, bevor die Uhr abläuft. Dann zeigen alle gleichzeitig.\nRausfliegen: Wer falsch antwortet, scheidet aus und schaut ab dann zu.\nRettungsjoker: Jeder hat in diesem Spiel einen Rettungsjoker. Wer falsch liegt und ihn zieht, bleibt trotzdem im Spiel, bekommt für diese Frage aber keinen Punkt.\nPunkte: Jede richtige Antwort bringt Punkte. Das Spiel endet nach der letzten Frage oder wenn niemand mehr dabei ist.',
   per:1,score:'1 Punkt pro richtiger Antwort',unit:'richtig',
   init:()=>({i:0,phase:'ask',res:{},out:[],jk:[],
     items:MILL.slice(0,cfg('mill','n')).map(it=>{const idx=shuffle([0,1,2,3]);return {q:it.q,o:idx.map(k=>it.o[k]),a:idx.indexOf(it.a)};})}),
@@ -1483,8 +1483,11 @@ GAMES.mill={name:'Die Millionenfrage',kind:'Alle gegen alle · mit Zettel',icon:
       h('div',{class:'mc-grid'},it.o.map((o,k)=>h('div',{class:'mc'+(rev?(k===it.a?' hit':' miss'):'')},h('b',{},LETTERS[k]+':'),' '+o)))];
     body.push(h('p',{class:'muted',style:'margin:0;font-weight:800'},'Noch dabei: '+alive.map(nm).join(', ')+(g.out.length?' · Raus: '+g.out.map(nm).join(', '):'')));
     if(!rev){
+      g.timed=g.timed||{};
+      if(!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(cfg('mill','t'),()=>update());}
+      body.push(T?timerView(cfg('mill','t')):h('div',{class:'warn'},'Zeit um – Stifte weg!'));
       body.push(h('p',{class:'muted',style:'margin:0'},'Alle, die noch dabei sind: Buchstaben auf den Zettel!'));
-      body.push(h('button',{class:'btn gold big',onclick:()=>{g.phase='reveal';sfx.fanfare();update();}},'Auflösen'));
+      body.push(h('button',{class:'btn gold big',onclick:()=>{stopTimer();g.phase='reveal';sfx.fanfare();update();}},'Auflösen'));
     }else{
       body.push(h('div',{class:'kicker'},'Wer lag richtig?'));
       body.push(h('div',{class:'ladder-grid'},alive.map(id=>{const p=P(id),v=r[id],hasJ=!g.jk.includes(id)||v==='j';
