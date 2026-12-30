@@ -340,6 +340,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .geo-row i{width:1.1em;height:1.1em;border-radius:50%;background:var(--red)}
 .geo-row.land i{border-radius:.25em;background:#fffaf0;border:3px solid #2b1d14}
 .geo-row.river i{height:.4em;width:1.4em;border-radius:1em;background:#1f6fc4}
+.pl-foto{display:flex;align-items:center;gap:.8em;margin-top:.4em}.pl-foto .btn{flex:1}.pl-foto .ava{flex:none}
 /* viele Spieler */
 @media (min-width:900px){
 .scorebar.many{gap:.45em;padding-left:.7em;padding-right:.7em;overflow:hidden;flex-wrap:nowrap;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
@@ -3183,7 +3184,7 @@ function setPicker(started){
 function setupView(){
   const started=S.history.length>0||S.current;
   return [h('div',{class:'kicker'},'Vor der Show'),h('h1',{},'Die Kandidaten'),
-    h('p',{class:'muted'},PM()?'Trag die Namen ein (2 bis 12 Kandidaten). Ein Foto kann jeder später am eigenen Handy auswählen.':'Trag die Namen ein (2 bis 12 Kandidaten). Tipp auf den Kreis links, um ein Bild auszuwählen.'),
+    h('p',{class:'muted'},PM()?'Trag die Namen ein (2 bis 12 Kandidaten). Sein Foto wählt jeder selbst am Handy aus.':'Trag die Namen ein (2 bis 12 Kandidaten). Tipp auf den Kreis links, um ein Bild auszuwählen.'),
     h('div',{class:'setup-list'},S.players.map(p=>h('div',{class:'setup-item'},h('button',{class:'ava-btn',title:'Bild auswählen','aria-label':'Bild für '+(p.name||'Kandidat')+' auswählen','data-imgpid':p.id,onclick:()=>pickImage(p)},avatar(p.id,'2.4em'),h('span',{class:'ava-plus'},'📷')),
       h('input',{id:'name-'+p.id,value:p.name,'aria-label':'Name Kandidat '+(S.players.indexOf(p)+1),maxlength:18,oninput:e=>{p.name=e.target.value;save();}}),
       p.img?h('button',{'aria-label':'Bild entfernen: '+(p.name||'Kandidat'),title:'Bild entfernen','data-noremote':'',style:'font-size:.75em',onclick:()=>{delete p.img;update();}},'🗑️'):null,
@@ -3883,9 +3884,10 @@ function handleImg(msg){
 }
 function remotePickImage(pid,name){
   const inp=h('input',{type:'file',accept:'image/*,.jpg,.jpeg,.png,.webp,.gif',style:'display:none'});
-  const status=t=>{const el=document.querySelector(`[data-imgid="${pid}"]`);if(el)el.textContent=t;};
+  const status=t=>document.querySelectorAll(`[data-imgid="${pid}"]`).forEach(el=>{el.textContent=t;});
   const fail=()=>{status('📷 Bild nicht lesbar – anderes Foto probieren');};
   const send=dataUrl=>{
+    if(pid===myPid()) lsSet(MYPIC,pid+'|'+dataUrl);
     const tag=Math.random().toString(36).slice(2,10), size=2800, n=Math.ceil(dataUrl.length/size);
     status(`📤 Sende Bild für ${name} …`);
     let k=0;const next=()=>{ if(k>=n){status(`✓ Bild für ${name} gesendet`);return;}
@@ -4091,6 +4093,7 @@ function playerView(pid){
   else if(S.screen==='ceremony') v.msg='Die Show ist vorbei. Schön, dass du dabei warst!';
   else if(S.screen==='board'||S.screen==='halftime') v.msg='Gleich geht es weiter. Schau auf den Fernseher.';
   else v.msg='Du bist dabei! Gleich geht es los.';
+  if(['setup','opening','board','halftime'].includes(S.screen)) v.fo=P(pid).img?2:1;
   if(PM()){
     const A=pmActs(pid); v.pm=1; v.aid=A.id; v.a=(A.a||[]).map(b=>[b.t,b.s||'',b.c]); if(A.fix&&A.fix.length) v.fix=A.fix.map(b=>[b.t,b.on?1:0]);
     ['card','l','dw','nt'].forEach(k=>{if(A[k]) v[k]=A[k];}); if(A.inp) v.inp={l:A.inp.l,bt:A.inp.bt};
@@ -4178,6 +4181,13 @@ setInterval(()=>{if(PN&&PN.el.isConnected)PN.tick();},200);
 const phRes=r=>h('div',{class:'pl-res '+(r[0]?'ok':'no')},h('div',{class:'pl-ri'},r[0]?'🎉':'🎄'),r[1]);
 function pickMe(pl,title){let close;close=modal(title,h('div',{class:'pl-names'},pl.names.map(([id,n,c,t])=>h('button',{class:'pl-c',style:`--c:${c}`,onclick:()=>{close();setPid(id);}},n+(t&&id!==myPid()?' (schon verbunden)':'')))),myPid()!=null&&!isPlayer()?h('button',{class:'btn ghost',onclick:()=>{close();setPid(null);}},'Doch nur Fernbedienung'):null);}
 let plAid='';
+/* eigenes Foto: auf dem Handy auswählen, auf dem Fernseher erscheint es am Namen */
+const MYPIC='weihnachtsshow.foto';
+function plPhoto(pl,me){
+  const c=me?me[2]:'#888', own=pl.fo===2?(lsGet(MYPIC)||'').split('|'):[], src=own[0]===String(pl.me.id)?own[1]:'';
+  return h('div',{class:'pl-foto'},src?h('img',{class:'ava',src,alt:'Dein Foto',style:`--c:${c};--s:4em`}):h('span',{class:'ava',style:`--c:${c};--s:4em`,'aria-hidden':'true'},pl.fo===2?'✓':'📷'),
+    h('button',{class:'btn r-btn','data-imgid':pl.me.id,onclick:()=>remotePickImage(pl.me.id,'dich')},pl.fo===2?'Anderes Foto auswählen':'📷 Mein Foto auswählen'));
+}
 function plLive(pl){if(pl.q)qPanel(pl.q,false);if(pl.dw)drawPanel(pl.dw);if(plNote)plNote.textContent=pl.nt||'';if(plTm&&pl.tmr){plTm.end=performance.now()+pl.tmr[0];plTm.sec=pl.tmr[1]/1;}}
 function renderPlayer(){
   const app=$('#app'), d=ROOM?ROOM.peers().find(p=>p.presence&&p.presence.role==='display'&&p.presence.pl):null, pl=d?d.presence.pl:null;
@@ -4205,6 +4215,7 @@ function renderPlayer(){
     if(pl.dw) b.push(drawPanel(pl.dw));
     if(pl.inp) b.push(plInput(pl));
     if(pl.pm) b.push(...plButtons(pl));
+    if(pl.fo) b.push(plPhoto(pl,nameOf));
   }
   app.append(h('main',{},h('div',{class:'stage r-stage pl-stage'},b)));
   if(pl) plLive(pl);
