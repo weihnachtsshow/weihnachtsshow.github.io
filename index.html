@@ -340,6 +340,43 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .geo-row i{width:1.1em;height:1.1em;border-radius:50%;background:var(--red)}
 .geo-row.land i{border-radius:.25em;background:#fffaf0;border:3px solid #2b1d14}
 .geo-row.river i{height:.4em;width:1.4em;border-radius:1em;background:#1f6fc4}
+/* viele Spieler */
+@media (min-width:900px){
+.scorebar.many{gap:.45em;padding-left:.7em;padding-right:.7em;overflow:hidden;flex-wrap:nowrap;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.scorebar.many .sb-p{min-width:0;width:auto;padding:.35em .5em;display:flex;flex-direction:column;align-items:center;gap:.05em;position:relative}
+.scorebar.many .sb-ava{display:none}.scorebar.many .sb-name{max-width:100%;font-size:.85em;text-align:center}
+.scorebar.many .sb-score{font-size:1.6em;line-height:1.05}
+.scorebar.many .sb-place{position:absolute;top:auto;bottom:.35em;left:.5em;right:auto;font-size:.75em}.scorebar.many .sb-p.turn .sb-place{display:none}
+.scorebar.many .sb-j{position:absolute;right:.35em;bottom:.3em;top:auto;font-size:.8em}
+}
+@media (min-width:900px){.big-group .table.score-t{display:grid;grid-template-columns:repeat(4,1fr);column-gap:1.4em;max-width:1000px}.big-group .score-t tr{display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}.big-group .score-t td{border:0}.big-group .score-t td{padding:.25em .3em;white-space:nowrap}
+.big-group .ladder-grid{display:grid;grid-template-columns:1fr 1fr;max-width:1200px;column-gap:1.2em}}
+.lk-said{font-size:1.25em;max-width:900px}
+.table.two-col tbody,.table.two-col{display:grid;grid-template-columns:1fr 1fr;column-gap:2em}.table.two-col tr{display:flex;justify-content:space-between}.table.two-col td{flex:none}
+.geo-players.many{grid-template-columns:1fr 1fr;font-size:.82em}.geo-players.many .geo-p{grid-template-columns:4.6em 1fr}.geo-players.many .chip{padding:.25em .5em}
+/* Handy-Modus */
+body.pm .pm-hide{display:none!important}
+.pm-ask .btn.gold,.pm-ask .mu .btn{display:none!important}
+.pm-sound{display:block;margin:.4em auto 0}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%;max-width:880px}
+.mode-b{display:flex;align-items:center;gap:.8em;text-align:left;padding:.7em 1em;border-radius:14px;border:3px solid var(--line);background:var(--paper2);color:var(--ink)}
+.mode-b b{display:block;font-size:1.1em}.mode-b small{color:var(--muted);font-size:.85em;line-height:1.3;display:block}
+.mode-b.on{border-color:var(--mint);box-shadow:0 0 0 3px rgba(31,107,69,.18)}.mode-i{font-size:1.9em}
+.ph-own{display:flex;flex-direction:column;gap:.7em;align-items:center;width:100%}
+.bl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6em;width:100%;max-width:1100px}.bl-grid.many{grid-template-columns:repeat(3,1fr);max-width:none}body.big-group .bl-grid.many{grid-template-columns:repeat(4,1fr)}
+.bl-opt{background:var(--paper2);border:2.5px solid var(--line);border-radius:14px;padding:.55em .9em;font-size:1.2em;font-weight:700;text-align:left;overflow-wrap:anywhere}
+.bl-opt b{color:var(--red)}.bl-opt.real{border-color:var(--mint);background:#e3f2e6}.bl-who{font-size:.8em;color:var(--muted);margin-top:.25em}.bl-opt.real .bl-who{color:var(--mint)}
+.dr-two .dr-cv{width:min(100%,calc((100vh - 345px)*10/7));justify-self:end}
+.pl-stage .pl-buzz{align-self:center}
+.dr-two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2em;width:100%;align-items:start}
+.dr-cv{width:100%;aspect-ratio:10/7;background:#fff;border:3px solid var(--line);border-radius:14px;display:block;touch-action:none}
+.dr-side{display:flex;flex-direction:column;gap:.7em;align-items:center}.dr-feed{font-weight:700;font-size:1.15em;text-align:left;width:100%;overflow-wrap:anywhere}
+.dr-p{display:flex;flex-direction:column;gap:.7em}.dr-tools{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;align-items:center}
+.dr-c{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-size:1.1em}.dr-c.on{border-color:var(--gold);box-shadow:0 0 0 3px var(--ink)}
+.dr-w{background:var(--paper2)}.dr-w i{border-radius:50%;background:var(--ink);display:block}
+.pl-fix summary{font-weight:800;color:var(--muted);text-align:center;padding:.6em;cursor:pointer}
+textarea.field{resize:none;font:inherit;font-size:1.15em;font-weight:700}
+@media (max-width:700px){.modes,.bl-grid,body.big-group .bl-grid.many,.bl-grid.many,.dr-two{grid-template-columns:1fr}}
 /* Mitspieler-Handys */
 .pl-q [hidden]{display:none!important}
 .pl-q.card .pl-buzz:disabled{width:7.5em;font-size:1em}
@@ -2006,10 +2043,43 @@ const MUSIC_SETS=[
  /* Show 7 */ [{"t": "Highway to Hell", "a": "AC/DC", "id": 574044008, "v": 0.47}, {"t": "Wind of Change", "a": "Scorpions", "id": 1440784502, "v": 0.86}, {"t": "Somebody That I Used to Know", "a": "Gotye", "id": 1442387291, "v": 0.49}, {"t": "Wahnsinn", "a": "Wolfgang Petry", "id": 1074872657, "v": 0.48}, {"t": "Hey Ya!", "a": "OutKast", "id": 889958963, "v": 0.42}, {"t": "Santa Baby", "a": "Eartha Kitt", "id": 1742830149, "v": 1}, {"t": "Merry Xmas Everybody", "a": "Slade", "id": 1452758019, "v": 0.68}],
  /* Show 8 */ [{"t": "The Final Countdown", "a": "Europe", "id": 196480329, "v": 0.92}, {"t": "Flowers", "a": "Miley Cyrus", "id": 1702906535, "v": 0.65}, {"t": "Ohne dich (schlaf’ ich heut Nacht nicht ein)", "a": "Münchener Freiheit", "id": 275609053, "v": 1}, {"t": "Macarena", "a": "Los del Río", "id": 255639186, "v": 0.45}, {"t": "Seven Nation Army", "a": "The White Stripes", "id": 1675379764, "v": 0.45}, {"t": "Merry Christmas Everyone", "a": "Shakin’ Stevens", "id": 347010852, "v": 0.45}, {"t": "Weihnachten bin ich zu Haus", "a": "Roy Black", "id": 1442251723, "v": 0.99}]
 ];
-let MILL=[],ORDER=[],TOP=[],GEO=[],MUSIC=[];
+/* Bluff-Lexikon: [Wort, echte Bedeutung] */
+const BLUFF_SETS=[
+ [['Vatermörder','Hoher, steifer Hemdkragen aus dem 19. Jahrhundert'],['Klöpfelnacht','Donnerstag im Advent, an dem Kinder an Haustüren klopfen und um Gaben bitten'],['Petrichor','Geruch von Regen auf trockener Erde'],['Eidam','Altes Wort für den Schwiegersohn'],['Kolk','Tiefes Loch im Flussbett, das strudelndes Wasser ausgespült hat']],
+ [['Fidibus','Gefalteter Papierstreifen zum Anzünden der Pfeife'],['Mettenschicht','Letzte Schicht der Bergleute vor Weihnachten'],['Borborygmus','Fachwort für das Knurren des Magens'],['Hagestolz','Älterer Mann, der überzeugt Junggeselle bleibt'],['Pelzmärtel','Gestalt, die in Franken am Martinstag die Kinder beschenkt']],
+ [['Dachtel','Leichte Ohrfeige'],['Kletzen','Gedörrte Birnen für das Weihnachtsbrot'],['Philtrum','Rinne zwischen Nase und Oberlippe'],['Bratenrock','Langer, feierlicher Herrenrock für Festtage'],['Kujon','Veraltetes Schimpfwort für einen gemeinen Kerl']],
+ [['Klaubauf','Schrecklicher Begleiter des Nikolaus in Tirol'],['Kummet','Gepolsterter Ring um den Hals eines Zugpferds'],['Lunula','Heller Halbmond am unteren Rand des Fingernagels'],['Zeidler','Mittelalterlicher Sammler von wildem Honig im Wald'],['Pesel','Gute Stube in einem norddeutschen Bauernhaus']],
+ [['Quisquilien','Belanglose Kleinigkeiten'],['Moosmann','Weihnachtsfigur aus dem Vogtland mit Kleidern aus Waldpflanzen'],['Gigampfi','Schweizer Wort für eine Wippe'],['Plattner','Handwerker, der Ritterrüstungen herstellt'],['Schnurrant','Umherziehender Straßenmusikant']],
+ [['Frautragen','Adventsbrauch, bei dem ein Marienbild von Haus zu Haus gebracht wird'],['Nietnagel','Eingerissenes Stück Haut am Rand des Fingernagels'],['Hornung','Alter Name für den Monat Februar'],['Schabracke','Verzierte Decke unter oder über dem Sattel'],['Ösfass','Gefäß, mit dem man Wasser aus einem Boot schöpft']],
+ [['Paradeiserl','Bayerischer Vorläufer des Adventskranzes aus Äpfeln und Holzstäben'],['Palimpsest','Pergament, das abgeschabt und neu beschrieben wurde'],['Elwetritsch','Pfälzisches Fabelwesen, das einem Huhn ähnelt'],['Kabache','Schäbige kleine Hütte'],['Aschenklas','Rußiger Begleiter des Weihnachtsmanns in Norddeutschland']],
+ [['Rummelpott','Norddeutscher Silvesterbrauch, bei dem Kinder verkleidet von Tür zu Tür singen'],['Glabella','Stelle zwischen den beiden Augenbrauen'],['Posamentierer','Handwerker, der Borten, Quasten und Fransen herstellt'],['Zibebe','Große, am Rebstock getrocknete Weinbeere'],['Pfnüsel','Schweizer Wort für einen Schnupfen']]
+];
+/* Wer ist der Spion?: [Oberthema, Begriff] */
+const SPY_SETS=[
+ [['Orte','Weihnachtsmarkt'],['Essen','Pizza'],['Tiere','Pinguin'],['Orte','Flughafen'],['Dinge im Haus','Kühlschrank'],['Freizeit','Camping']],
+ [['Winter','Schneemann'],['Orte','Krankenhaus'],['Essen','Spargel'],['Berufe','Feuerwehrmann'],['Tiere','Giraffe'],['Feste','Hochzeit']],
+ [['Feste','Bescherung'],['Orte','Schwimmbad'],['Technik','Drohne'],['Tiere','Igel'],['Essen','Sushi'],['Orte','Friedhof']],
+ [['Weihnachten','Rentier'],['Orte','Zoo'],['Berufe','Zahnarzt'],['Essen','Pommes'],['Dinge im Haus','Badewanne'],['Feste','Fasching']],
+ [['Winter','Skiurlaub'],['Orte','Bibliothek'],['Tiere','Papagei'],['Technik','Navi'],['Essen','Döner'],['Orte','Leuchtturm']],
+ [['Weihnachten','Weihnachtslied'],['Orte','Supermarkt'],['Berufe','Pilot'],['Tiere','Krake'],['Freizeit','Escape Room'],['Dinge im Haus','Staubsauger']],
+ [['Weihnachten','Plätzchen'],['Orte','Kreuzfahrtschiff'],['Berufe','Friseur'],['Essen','Kaviar'],['Tiere','Fledermaus'],['Orte','Kino']],
+ [['Winter','Glühwein'],['Orte','Autobahn'],['Berufe','Lehrer'],['Tiere','Schildkröte'],['Essen','Müsli'],['Freizeit','Freizeitpark']]
+];
+/* Malen und Raten */
+const DRAW_SETS=[
+ ['Schneemann','Schornstein','Rentier','Regenschirm','Vogelscheuche','Zahnbürste','Spinnennetz','Piratenschiff','Schaukelpferd','Leuchtturm','Kaktus','Windmühle'],
+ ['Tannenbaum','Schlitten','Lebkuchenmann','Vulkan','Schubkarre','Zahnarzt','Roboter','Heißluftballon','Schnecke','Hängematte','Krone','Kamel'],
+ ['Weihnachtsmann','Schneeflocke','Pinguin','Fallschirm','Gespenst','Mausefalle','U-Boot','Achterbahn','Wasserhahn','Krokodil','Zirkuszelt','Meerjungfrau'],
+ ['Engel','Handschuh','Eisbär','Ritterburg','Rucksack','Steckdose','Schatzkarte','Bagger','Krake','Kühlschrank','Traktor','Planet'],
+ ['Rakete','Skifahrer','Schneeball','Brille','Ameisenhaufen','Drache','Badewanne','Palme','Nähmaschine','Igel','Fahrstuhl','Mumie'],
+ ['Rentierschlitten','Kamin','Eule','Baumhaus','Feuerlöscher','Hai','Gitarre','Wasserfall','Schlüsselloch','Teekanne','Hubschrauber','Dinosaurier'],
+ ['Adventskranz','Schlittschuh','Wichtel','Schildkröte','Telefonzelle','Lagerfeuer','Bienenstock','Astronaut','Brücke','Rollstuhl','Zauberer','Muschel'],
+ ['Krippe','Iglu','Geschenk','Skelett','Waschmaschine','Taucher','Elefant','Wegweiser','Regenbogen','Vampir','Schatztruhe','Fahrrad']
+];
+let MILL=[],ORDER=[],TOP=[],GEO=[],MUSIC=[],BLUFF=[],SPY=[],DRAW=[];
 function applySet(i){
   const si=Math.max(0,Math.min(SETS.length-1,i|0)), d=SETS[si];
-  MILL=MILL_SETS[si];ORDER=ORDER_SETS[si];TOP=TOP_SETS[si];GEO=GEO_SETS[si];MUSIC=MUSIC_SETS[si];
+  MILL=MILL_SETS[si];ORDER=ORDER_SETS[si];TOP=TOP_SETS[si];GEO=GEO_SETS[si];MUSIC=MUSIC_SETS[si];BLUFF=BLUFF_SETS[si];SPY=SPY_SETS[si];DRAW=DRAW_SETS[si];
   WF=d.wf;EMOJI=d.emoji;ESTIMATE=d.estimate;SPRINT=d.sprint;BOMB=d.bomb;LADDER=d.ladder;
   PERSONS=d.persons.map(a=>({a,h:''}));TABOO=d.taboo;MIME=d.mime;SAME=d.same;LIKELY=d.likely;DUEL_Q=d.duel;
 }
@@ -2018,11 +2088,14 @@ applySet(0);
 const FINAL_VALUE = 8;
 const PLACE_POINTS = [5,3,2,1,0];
 const PLACE_SHARE=[1,.6,.4,.2,0];
-const CFGDEF={wf:{n:6,p:1},emoji:{n:7,t:10,p:1},estimate:{n:4,p:2},sprint:{t:30,p:5},bomb:{tmin:10,tmax:30,p:5},ladder:{n:5,p:5},
+const CFGDEF={bluff:{n:4,t:60,p:5},spy:{n:4,p:5},draw:{t:75,p:5},wf:{n:6,p:1,pt:15},emoji:{n:7,t:10,p:1},estimate:{n:4,p:2,pt:45},sprint:{t:30,p:5},bomb:{tmin:10,tmax:30,p:5},ladder:{n:5,p:5,pt:15},
   who:{p:5},taboo:{t:60,p:1},mime:{t:60,p:1},same:{n:10,t:15,p:1},likely:{n:6,t:15,p:1},duel:{p:2},
-  mill:{n:7,t:20,p:1},order:{n:4,p:5},top:{n:3,t:15,p:1},geo:{n:5,t:45,p:5},music:{n:7,t:5,p:5}};
+  mill:{n:7,t:20,p:1},order:{n:4,p:5,pt:45},top:{n:3,t:15,p:1},geo:{n:5,t:45,p:5},music:{n:7,t:5,p:5,pt:40}};
 function cfg(k,f){const c=S.cfg&&S.cfg[k];const v=c&&c[f];return (v!=null&&!isNaN(v))?v:(CFGDEF[k]||{})[f];}
-const placeScale=k=>PLACE_SHARE.map(x=>Math.round(cfg(k,'p')*x));
+const PM=()=>S.mode==='phones'&&TRANSPORT!=='claude';
+/* ab 8 Spielern bekommen mehr Plätze Punkte */
+const PLACE_SHARE_BIG=[1,.8,.6,.4,.2,.2,0];
+const placeScale=k=>(S.players.length>7?PLACE_SHARE_BIG:PLACE_SHARE).map(x=>Math.round(cfg(k,'p')*x));
 const FINAL_TARGET = 3;
 const COLORS = ['#b3242c','#1f6b45','#b07d14','#2c5d8f','#7b3f8c','#c2571a','#2f7f7a','#a23b6b','#5c6b1e','#7a4a24','#3d3d8f','#8a1f4a'];
 
@@ -2089,14 +2162,14 @@ const sfx={
    Zustand
    ===================================================================== */
 const KEY='weihnachtsshow.v1';
-const DEFAULT_OFF=['wf','sprint','who','geo','music'];
+const DEFAULT_OFF=['wf','sprint','who','geo','music','bluff','spy','draw'];
 function fresh(old){
   const players=(old&&old.players)||['Anna','Ben','Clara','David','Eva','Felix'].map((n,i)=>({id:i+1,name:n,color:COLORS[i]}));
   const setDone=(old&&old.setDone)||[];let set=old&&old.set!=null?old.set:0;if(setDone.includes(set)){const nx=SETS.findIndex((_,i)=>!setDone.includes(i));if(nx>=0)set=nx;}
   return {screen:'setup',players,nextId:(old&&old.nextId)||players.length+1,total:{},jokers:{},played:[],history:[],current:null,next:null,muted:old?old.muted:false,
-    cfg:old&&old.cfg,off:old&&old.off?old.off:DEFAULT_OFF.slice(),big:old&&old.big,noX2:!!(old&&old.noX2),cfgV:2,setDone,set,halftimeDone:false,gv:5};
+    cfg:old&&old.cfg,off:old&&old.off?old.off:DEFAULT_OFF.slice(),big:old&&old.big,noX2:!!(old&&old.noX2),cfgV:2,setDone,set,halftimeDone:false,gv:6,mode:old&&old.mode};
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.players)&&s.screen){if(!s.cfgV){if(s.cfg){if(s.cfg.order)delete s.cfg.order.p;if(s.cfg.same)delete s.cfg.same.n;}s.cfgV=2;}if(s.current&&!s.current.award){s.current=null;if(['intro','game','result'].includes(s.screen))s.screen='board';}s.players.forEach((p,i)=>{if(!COLORS.includes(p.color))p.color=COLORS[i%COLORS.length];});if(!s.gv){s.off=Array.from(new Set([...(s.off||[]),...DEFAULT_OFF.filter(k=>!(s.played||[]).includes(k))]));s.gv=5;}if(s.gv<3){if(!(s.off||[]).includes('who')&&!(s.played||[]).includes('who')&&!(s.current&&s.current.key==='who')&&s.next!=='who')s.off=[...(s.off||[]),'who'];s.gv=3;}if(s.gv<4){if(!(s.off||[]).includes('geo'))s.off=[...(s.off||[]),'geo'];s.gv=4;}if(s.gv<5){if(!(s.off||[]).includes('music'))s.off=[...(s.off||[]),'music'];s.gv=5;}return s;}}catch(e){}return null;}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.players)&&s.screen){if(!s.cfgV){if(s.cfg){if(s.cfg.order)delete s.cfg.order.p;if(s.cfg.same)delete s.cfg.same.n;}s.cfgV=2;}if(s.current&&!s.current.award){s.current=null;if(['intro','game','result'].includes(s.screen))s.screen='board';}s.players.forEach((p,i)=>{if(!COLORS.includes(p.color))p.color=COLORS[i%COLORS.length];});if(!s.gv){s.off=Array.from(new Set([...(s.off||[]),...DEFAULT_OFF.filter(k=>!(s.played||[]).includes(k))]));s.gv=6;}if(s.gv<3){if(!(s.off||[]).includes('who')&&!(s.played||[]).includes('who')&&!(s.current&&s.current.key==='who')&&s.next!=='who')s.off=[...(s.off||[]),'who'];s.gv=3;}if(s.gv<4){if(!(s.off||[]).includes('geo'))s.off=[...(s.off||[]),'geo'];s.gv=4;}if(s.gv<5){if(!(s.off||[]).includes('music'))s.off=[...(s.off||[]),'music'];s.gv=5;}if(s.gv<6){s.off=Array.from(new Set([...(s.off||[]),'bluff','spy','draw']));s.gv=6;}return s;}}catch(e){}return null;}
 let S=load()||fresh();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
@@ -2154,7 +2227,7 @@ function chips(list,selected,onToggle){
 }
 function progress(i,n){return h('div',{class:'progress','aria-label':`${i+1} von ${n}`},Array.from({length:n},(_,k)=>h('i',{class:k<i?'done':k===i?'cur':''})));}
 function toggleIn(arr,id){const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else arr.push(id);}
-const endLink=()=>h('div',{class:'end-link tv-hide'},h('button',{class:'btn ghost',onclick:()=>goResult()},'Spiel vorzeitig auswerten'));
+const endLink=()=>h('div',{class:'end-link tv-hide pm-hide'},h('button',{class:'btn ghost',onclick:()=>goResult()},'Spiel vorzeitig auswerten'));
 
 const GAMES={
   wf:{name:'Wahr oder Falsch',kind:'Alle gegen alle',icon:'⚖️',
@@ -2189,11 +2262,11 @@ const GAMES={
         h('div',{class:'kicker'},`Rätsel ${g.i+1} von ${g.items.length}`),
         h('span',{class:'pill'},it.k),
         h('div',{class:'emoji-big'},it.e),
-        !rev?(T?timerView(cfg('emoji','t')):h('div',{class:'warn'},'Zeit um – Stifte weg!')):null,
+        !rev?(T?timerView(cfg('emoji','t')):h('div',{class:'warn'},PM()?'Zeit um!':'Zeit um – Stifte weg!')):null,
         !rev?h('p',{class:'muted',style:'margin:0'},phPaper('Jeder schreibt seine Antwort auf den Zettel. Nicht verraten!')):null,phStatus(),
         !rev?h('button',{class:'btn gold big',onclick:()=>{stopTimer();g.phase='reveal';sfx.fanfare();update();}},'Auflösen'):null,
         rev?[h('div',{class:'answer'},it.a),phSaid(),
-          h('div',{class:'kicker'},'Wer hatte es richtig? (alle antippen)'),
+          h('div',{class:'kicker'},PM()?'Wer hatte es richtig?':'Wer hatte es richtig? (alle antippen)'),
           chips(ids(),g.marks[g.i],id=>{toggleIn(g.marks[g.i],id);update();}),
           g.i<g.items.length-1?h('button',{class:'btn gold big',onclick:()=>{g.i++;g.phase='ask';update();}},'Nächstes Rätsel'):h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')]:null];
     }},
@@ -2208,7 +2281,7 @@ const GAMES={
       if(!rev){
         const A=phAns(g), on=phIds();
         body.push(phStatus());
-        body.push(h('div',{class:'est-grid'},S.players.filter(p=>!A[p.id]&&!on.has(p.id)).map(p=>h('label',{for:`est-${g.i}-${p.id}`,style:`color:${p.color}`},p.name,
+        body.push(h('div',{class:'est-grid'},S.players.filter(p=>!PM()&&!A[p.id]&&!on.has(p.id)).map(p=>h('label',{for:`est-${g.i}-${p.id}`,style:`color:${p.color}`},p.name,
           h('input',{type:'number',inputmode:'numeric',id:`est-${g.i}-${p.id}`,value:gs[p.id]??'',oninput:e=>{gs[p.id]=e.target.value;save();syncUndoBase();}})))));
         body.push(h('button',{class:'btn gold big',onclick:()=>{
           Object.entries(phAns(g)).forEach(([id,a])=>{const v=phNum(a.v);if(v!=null)gs[id]=String(v);});
@@ -2243,7 +2316,7 @@ const GAMES={
         body.push(h('div',{class:'card'},h('div',{class:'big-text'},g.topics[g.t])));
         if(g.phase==='run') body.push(timerView(cfg('sprint','t')));
         body.push(h('div',{class:'counter'},g.counts[pid]));
-        if(g.phase==='run') body.push(h('div',{class:'row'},
+        if(g.phase==='run') body.push(h('div',{class:'row pm-hide'},
           h('button',{class:'btn ghost',onclick:()=>{g.counts[pid]=Math.max(0,g.counts[pid]-1);update();}},'−1'),
           h('button',{class:'btn mint huge',onclick:()=>{g.counts[pid]++;sfx.click();update();}},'+1'),
           h('button',{class:'btn ghost',onclick:()=>{stopTimer();g.phase='after';update();}},'Stopp')));
@@ -2285,13 +2358,16 @@ const GAMES={
     temp:g=>{const t={};g.out.forEach((id,i)=>t[id]=i+1);g.alive.forEach(id=>t[id]=g.out.length+1);return t;},
     view(g){
       if(g.phase==='run'&&!T) g.phase='boom';
+      if(!g.alive.includes(g.hold)) g.hold=shuffle(g.alive)[0];
+      const holder=t=>h('h2',{style:`color:${P(g.hold).color};margin:0;font-size:2.4em`},t);
       if(g.alive.length<=1) return [h('div',{class:'bomb'},'🏆'),h('h2',{style:`color:${P(g.alive[0]).color}`},nm(g.alive[0])+' überlebt!'),h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')];
       const cat=g.cats[g.ci%g.cats.length];
-      const out=id=>{stopAll();g.alive=g.alive.filter(x=>x!==id);g.out.push(id);g.ci++;g.phase='ready';update();};
+      const out=id=>{if(PM())return pmBombOut(g,id);stopAll();g.alive=g.alive.filter(x=>x!==id);g.out.push(id);g.ci++;g.phase='ready';update();};
       const body=[h('div',{class:'kicker'},`Runde ${g.out.length+1} · noch im Spiel: ${g.alive.length}`),
         h('div',{class:'card',style:'max-width:820px;padding:.7em 1em'},h('div',{class:'kicker'},'Kategorie'),h('div',{class:'big-text'},cat))];
       if(g.phase==='ready'){
         body.push(h('div',{class:'bomb',style:'font-size:clamp(4em,9vw,7em)'},'💣'));
+        if(PM()) body.push(holder(nm(g.hold)+' fängt an'));
         body.push(h('div',{class:'row'},
           h('button',{class:'btn red huge',onclick:()=>{
             {const a=Math.min(cfg('bomb','tmin'),cfg('bomb','tmax')),b2=Math.max(cfg('bomb','tmin'),cfg('bomb','tmax'));g.dur=a+Math.floor(Math.random()*(b2-a+1));} g.phase='run';
@@ -2301,12 +2377,14 @@ const GAMES={
         body.push(h('p',{class:'muted',style:'margin:0'},`Niemand weiß, wann es knallt: irgendwann zwischen ${Math.min(cfg('bomb','tmin'),cfg('bomb','tmax'))} und ${Math.max(cfg('bomb','tmin'),cfg('bomb','tmax'))} Sekunden.`));
       }else if(g.phase==='run'){
         body.push(h('div',{class:'bomb live',style:'font-size:clamp(4em,9vw,7em)'},'💣'));
+        if(PM()){body.push(holder(nm(g.hold)+' hat die Bombe!'),h('p',{class:'muted',style:'margin:0'},'Begriff nennen und am Handy weitergeben!'));if(g.out.length) body.push(h('p',{class:'muted'},'Raus: '+pmNames(g.out)));return body;}
         body.push(h('p',{class:'muted',style:'margin:0'},'Die Bombe tickt … weitergeben!'));
         body.push(h('div',{class:'kicker'},'Fehler gemacht? Sofort raus:'));
         body.push(chips(g.alive,[],id=>{sfx.bad();out(id);}));
         body.push(h('button',{class:'btn ghost tv-hide',onclick:()=>{stopAll();g.phase='ready';update();}},'Runde abbrechen (niemand raus)'));
       }else{
         body.push(h('div',{class:'row',style:'gap:1em'},h('div',{class:'bomb boom',style:'font-size:clamp(3.5em,7vw,5.5em)'},'💥'),h('h2',{style:'color:var(--red);font-size:clamp(2.4em,5vw,4em)'},'BUMM!')));
+        if(PM()) return [...body,holder(nm(g.hold)+' hatte die Bombe'),h('button',{class:'btn gold big',onclick:()=>out(g.hold)},`${nm(g.hold)} scheidet aus`)];
         body.push(h('div',{class:'kicker'},'Wer hatte die Bombe? Er fliegt raus.'));
         body.push(chips(g.alive,[],id=>out(id)));
       }
@@ -2409,7 +2487,10 @@ function stageGame(cfg0){const cfg_=cfg0;
       const card=(cfg0.key==='taboo'?TABOO:MIME)[g.cards[g.ci%g.cards.length]];
       const body=[progress(g.t,g.order.length),h('div',{class:'kicker'},`${cfg0.verb} (${g.t+1} von ${g.order.length})`),h('h2',{style:`color:${P(pid).color}`},nm(pid))];
       if(g.phase==='ready'){
-        if(remoteOn){
+        if(PM()){
+          body.push(h('div',{class:'warn'},onPhone(pid)?`📱 ${nm(pid)} schaut aufs eigene Handy`:`Das Handy von ${nm(pid)} ist nicht verbunden!`));
+          body.push(h('p',{class:'muted',style:'margin:0'},`Der Begriff steht gleich nur auf dem Handy von ${nm(pid)}.`));
+        }else if(remoteOn){
           body.push(h('div',{class:'warn'},`📱 Gib das Handy an ${nm(pid)}`));
           body.push(h('p',{class:'muted'},'Die Karte erscheint nur auf dem Handy. Alle anderen dürfen auf den Fernseher schauen.'));
         }else{
@@ -2419,9 +2500,13 @@ function stageGame(cfg0){const cfg_=cfg0;
         body.push(h('button',{class:'btn gold huge',onclick:()=>{g.phase='run';g.got=0;g.skip=false;startTimer(cfg(cfg0.key,'t'),()=>{g.phase='after';update();});update();}},'Karte zeigen & los'));
       }else if(g.phase==='run'){
         const word=Array.isArray(card)?card[0]:card, forb=Array.isArray(card)?card.slice(1):[];
-        if(remoteOn) body.push(h('div',{class:'card',style:'max-width:760px;padding:.8em 1em'},h('div',{class:'word'},'📱 Begriff steht auf dem Handy')));
+        if(PM()||remoteOn) body.push(h('div',{class:'card',style:'max-width:760px;padding:.8em 1em'},h('div',{class:'word'},PM()?`${nm(pid)} ${cfg0.key==='taboo'?'erklärt':'spielt vor'} …`:'📱 Begriff steht auf dem Handy')));
         else body.push(h('div',{class:'card',style:'max-width:760px;padding:.8em 1em'},h('div',{class:'word'},word),forb.length?[h('div',{class:'kicker',style:'margin-top:.6em'},'Verboten'),h('div',{class:'taboo'},forb.map(f=>h('span',{},f)))]:null));
         body.push(timerView(cfg(cfg0.key,'t')));
+        if(PM()){
+          body.push(h('p',{class:'big-text',style:'font-size:1.35em;margin:0'},'Erraten? Dann am Handy auf „Ich hab’s erraten!“ tippen.'));
+          body.push(h('div',{class:'counter'},g.got),h('div',{class:'muted'},'in dieser Runde erraten'),table());return body;
+        }
         body.push(h('div',{class:'kicker'},'Richtig erraten von …'));
         body.push(chips(ids().filter(x=>x!==pid),[],id=>{g.counts[pid]++;g.counts[id]++;lg[pid]=(lg[pid]||0)+1;lg[id]=(lg[id]||0)+1;g.got++;g.ci++;sfx.good();update();}));
         body.push(h('div',{class:'row'},
@@ -2467,7 +2552,7 @@ GAMES.same={name:'Gleiche Gedanken',kind:'Paare (Rotation)',icon:'🧠',pairs:tr
       if(!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(cfg('same','t'),()=>{g.phase='reveal';sfx.fanfare();update();});}
       if(!T){g.phase='reveal';return GAMES.same.view(g);}
       body.push(timerView(cfg('same','t')));
-      body.push(h('p',{class:'muted',style:'margin:0'},phAny()?'📱 Ein Wort am Handy eingeben, ohne Handy auf den Zettel. Nicht absprechen!':'Jeder schreibt geheim ein Wort auf. Nicht absprechen! Wenn die Zeit um ist, zeigen alle gleichzeitig.'),phStatus());
+      body.push(h('p',{class:'muted',style:'margin:0'},PM()?'📱 Tippt ein einziges Wort ins Handy. Nicht absprechen!':phAny()?'📱 Ein Wort am Handy eingeben, ohne Handy auf den Zettel. Nicht absprechen!':'Jeder schreibt geheim ein Wort auf. Nicht absprechen! Wenn die Zeit um ist, zeigen alle gleichzeitig.'),phStatus());
       body.push(h('button',{class:'btn gold big',onclick:()=>{stopTimer();g.phase='reveal';sfx.fanfare();update();}},'Alle fertig – zeigen!'));
     }else if(g.phase==='count'){
       if(!T){g.phase='reveal';return GAMES.same.view(g);}
@@ -2475,7 +2560,7 @@ GAMES.same={name:'Gleiche Gedanken',kind:'Paare (Rotation)',icon:'🧠',pairs:tr
     }else{
       body.push(h('h2',{style:'color:var(--red)'},'Zeigen!'));
       body.push(phSaid());
-      body.push(h('div',{class:'kicker'},'Welche Paare hatten das gleiche Wort?'));
+      body.push(h('div',{class:'kicker'},PM()?'Diese Paare hatten das gleiche Wort':'Welche Paare hatten das gleiche Wort?'));
       body.push(h('div',{class:'chips'},rd.pairs.map((p,pi)=>h('button',{class:'pairchip'+(m.includes(pi)?' on':''),onclick:()=>{toggleIn(m,pi);m.includes(pi)?sfx.good():sfx.click();update();}},p.map(nm).join(' & ')))));
       body.push(h('button',{class:'btn gold big',onclick:()=>{g.i++;g.phase='think';update();}},g.i<g.topics.length-1?'Nächstes Thema':'Ergebnis'));
     }
@@ -2496,15 +2581,15 @@ GAMES.ladder={name:'Hinweis-Leiter',kind:'Alle gegen alle · mit Zettel',icon:'�
       h('div',{class:'card',style:'max-width:860px;text-align:left'},h('ol',{style:'margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:.35em'},
         it.h.slice(0,rev?5:g.hint+1).map((t,k)=>h('li',{class:k===g.hint&&!rev?'hint cur':'hint'},t))))];
     if(!rev){
-      body.push(h('p',{class:'muted',style:'margin:0'},phAny()?'Sicher? 📱 Am Handy einloggen, ohne Handy Antwort und Hinweis-Nummer auf den Zettel!':'Sicher? Antwort und Hinweis-Nummer auf den Zettel!'),phStatus());
+      body.push(h('p',{class:'muted',style:'margin:0'},PM()?'📱 Sicher? Dann am Handy einloggen. Der nächste Hinweis kommt von allein.':phAny()?'Sicher? 📱 Am Handy einloggen, ohne Handy Antwort und Hinweis-Nummer auf den Zettel!':'Sicher? Antwort und Hinweis-Nummer auf den Zettel!'),phStatus());
       body.push(g.hint<4?h('button',{class:'btn gold big',onclick:()=>{g.hint++;sfx.click();update();}},'Nächster Hinweis')
         :h('button',{class:'btn gold big',onclick:()=>{g.phase='reveal';sfx.fanfare();update();}},'Auflösen'));
     }else{
       const pk=(g.pick[g.i]=g.pick[g.i]||{});
       body.push(h('div',{class:'answer'},it.a));
       body.push(phSaid());
-      body.push(h('div',{class:'kicker'},'Wer lag richtig? Ab welchem Hinweis? (✗ = falsch oder nichts)'));
-      body.push(h('div',{class:'ladder-grid'},S.players.map(p=>h('div',{class:'ladder-row'},
+      body.push(h('div',{class:'kicker pm-hide'},PM()?'Wer lag ab welchem Hinweis richtig?':'Wer lag richtig? Ab welchem Hinweis? (✗ = falsch oder nichts)'));
+      body.push(h('div',{class:'ladder-grid pm-hide'},S.players.map(p=>h('div',{class:'ladder-row'},
         h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
         h('div',{class:'chips'},[1,2,3,4,5,0].map(v=>h('button',{class:'chip'+((pk[p.id]||0)===v&&(v>0||p.id in pk)?' on':''),style:`--c:${p.color}`,
           'aria-label':v?`${p.name}: ab Hinweis ${v}`:`${p.name}: falsch`,onclick:()=>{pk[p.id]=v;sfx.click();update();}},v?String(v):'✗'))),
@@ -2524,10 +2609,10 @@ GAMES.who={name:'Wer bin ich?',kind:'Einer nach dem anderen',icon:'🕵️',
     const body=[progress(g.t,g.order.length),h('div',{class:'kicker'},'Jetzt rät'),h('h2',{style:`color:${P(pid).color}`},nm(pid))];
     const next=()=>{g.t++;g.q=0;g.hint=false;g.phase='ready';update();};
     if(g.phase==='ready'){
-      body.push(h('div',{class:'warn'},`${nm(pid)}: Dreh dich um, nicht auf den Fernseher schauen!`));
+      body.push(h('div',{class:'warn'},PM()?`Alle außer ${nm(pid)} schauen aufs Handy!`:`${nm(pid)}: Dreh dich um, nicht auf den Fernseher schauen!`));
       body.push(h('button',{class:'btn gold huge',onclick:()=>{g.phase='run';sfx.fanfare();update();}},'Person zeigen'));
     }else if(g.phase==='run'){
-      body.push(h('div',{class:'card','data-noremote':'',style:'max-width:760px;padding:.6em 1em'},h('div',{class:'kicker'},`${nm(pid)} ist …`),h('div',{class:'word'},it.a),
+      body.push(h('div',{class:'card','data-noremote':'',style:'max-width:760px;padding:.6em 1em'},h('div',{class:'kicker'},`${nm(pid)} ist …`),h('div',{class:'word'},PM()?'📱 Steht auf den Handys':it.a),
         g.hint?h('p',{style:'margin:.4em 0 0;font-weight:800'},'Hinweis zum Vorlesen: '+it.h):null));
       body.push(h('span',{class:'pill gold'},`${g.q} ${g.q===1?'Frage':'Fragen'} · jetzt ${pts(val)} wert`));
       body.push(h('div',{class:'row'},
@@ -2567,12 +2652,13 @@ GAMES.likely={name:'Wer würde am ehesten …?',kind:'Alle gegen alle · mit Zet
       if(!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(cfg('likely','t'),()=>{g.phase='reveal';sfx.fanfare();update();});}
       if(!T){g.phase='reveal';return GAMES.likely.view(g);}
       body.push(timerView(cfg('likely','t')));
-      body.push(h('p',{class:'muted',style:'margin:0'},phAny()?'📱 Namen am Handy antippen, ohne Handy auf den Zettel schreiben.':'Jeder schreibt geheim einen Namen auf. Dann zeigen alle gleichzeitig.'),phStatus());
+      body.push(h('p',{class:'muted',style:'margin:0'},PM()?'📱 Tippt am Handy einen Namen an.':phAny()?'📱 Namen am Handy antippen, ohne Handy auf den Zettel schreiben.':'Jeder schreibt geheim einen Namen auf. Dann zeigen alle gleichzeitig.'),phStatus());
       body.push(h('button',{class:'btn gold big',onclick:()=>{stopTimer();g.phase='reveal';sfx.fanfare();update();}},'Alle fertig – zeigen!'));
     }else{
       const v=(g.votes[g.i]=g.votes[g.i]||{}), r=likelyRound(g,g.i);
-      body.push(h('div',{class:'kicker'},'Wer hat wen aufgeschrieben?'));
-      body.push(h('div',{class:'ladder-grid'},S.players.map(p=>h('div',{class:'ladder-row'},
+      body.push(h('div',{class:'kicker'},PM()?'Wer hat wen gewählt?':'Wer hat wen aufgeschrieben?'));
+      if(PM()) body.push(h('div',{class:'ph-said lk-said'},S.players.filter(p=>v[p.id]).map(p=>h('span',{class:'ph-st',style:`--c:${P(v[p.id]).color}`},h('b',{},p.name),' → '+nm(v[p.id])+(r.hit.includes(p.id)?' · +1':'')))));
+      else body.push(h('div',{class:'ladder-grid'},S.players.map(p=>h('div',{class:'ladder-row'},
         h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
         h('div',{class:'chips'},S.players.map(q=>h('button',{class:'chip'+(v[p.id]===q.id?' on':''),style:`--c:${q.color}`,
           'aria-label':`${p.name} hat ${q.name} gewählt`,onclick:()=>{v[p.id]=q.id;sfx.click();update();}},q.name))),
@@ -2583,9 +2669,12 @@ GAMES.likely={name:'Wer würde am ehesten …?',kind:'Alle gegen alle · mit Zet
     }
     return body;
   }};
+/* ab 7 Spielern nicht mehr jeder gegen jeden, sondern jeder genau 4 Duelle */
+const DUEL_FULL=6;
 function duelSchedule(){
-  const o=shuffle(ids()), pairs=[];
-  for(let i=0;i<o.length;i++) for(let j=i+1;j<o.length;j++) pairs.push([o[i],o[j]]);
+  const o=shuffle(ids()), pairs=[], n=o.length;
+  if(n>DUEL_FULL) for(let i=0;i<n;i++) pairs.push([o[i],o[(i+1)%n]],[o[i],o[(i+2)%n]]);
+  else for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) pairs.push([o[i],o[j]]);
   let rest=shuffle(pairs), seq=[];
   while(rest.length){
     const last=seq[seq.length-1]||[];
@@ -2596,7 +2685,7 @@ function duelSchedule(){
   return seq;
 }
 GAMES.duel={name:'Duell-Runde',kind:'Jeder gegen jeden',icon:'⚔️',
-  rules:'Ziel: In möglichst vielen Duellen schneller richtig antworten als der Gegner.\nAblauf: Jeder tritt einmal gegen jeden an. Die App zeigt, wer gegeneinander spielt. Dann erscheint eine schnelle Frage, und wer die richtige Antwort zuerst laut ruft, gewinnt das Duell.\nRegeln: Wer eine falsche Antwort ruft, verliert das Duell sofort. Wer gerade nicht spielt, ist Schiedsrichter und entscheidet, wer zuerst gerufen hat.\nPunkte: Jedes gewonnene Duell bringt Punkte.',
+  rules:'Ziel: In möglichst vielen Duellen schneller richtig antworten als der Gegner.\nAblauf: Jeder tritt einmal gegen jeden an, ab 7 Spielern hat jeder 4 Duelle. Die App zeigt, wer gegeneinander spielt. Dann erscheint eine schnelle Frage, und wer die richtige Antwort zuerst laut ruft, gewinnt das Duell.\nRegeln: Wer eine falsche Antwort ruft, verliert das Duell sofort. Wer gerade nicht spielt, ist Schiedsrichter und entscheidet, wer zuerst gerufen hat.\nPunkte: Jedes gewonnene Duell bringt Punkte.',
   per:2,score:'2 Punkte pro gewonnenem Duell',unit:'Duelle gewonnen',
   init:()=>({seq:duelSchedule(),qs:shuffle(DUEL_Q),i:0,phase:'ready',win:{}}),
   temp:g=>{const t={};ids().forEach(id=>t[id]=0);Object.values(g.win).forEach(id=>{if(id)t[id]=(t[id]||0)+1;});return t;},
@@ -2612,15 +2701,16 @@ GAMES.duel={name:'Duell-Runde',kind:'Jeder gegen jeden',icon:'⚔️',
       body.push(h('div',{class:'card',style:'max-width:860px'},h('div',{class:'big-text'},q.q)));
       const bz=(g.bz||{})[g.i], win=id=>{g.win[g.i]=id;g.phase='done';id?sfx.good():sfx.bad();update();};
       if(bz){
-        const ot=bz===a?b:a;
+        const ot=bz===a?b:a, jd=PM()&&duelJudges(g).some(onPhone);
         body.push(h('div',{class:'answer',style:`color:${P(bz).color}`},'🚨 '+nm(bz)+' hat gebuzzert!'));
-        if(!(g.shown||{})[g.i]) body.push(h('p',{class:'muted',style:'margin:0;font-weight:800'},'Ruf jetzt deine Antwort!'),h('button',{class:'btn gold big',onclick:()=>{(g.shown=g.shown||{})[g.i]=1;update();}},'Lösung zeigen'));
+        if(jd) body.push(h('p',{class:'big-text',style:'margin:0;font-size:1.4em'},'Ruf jetzt deine Antwort!'),h('p',{class:'muted',style:'margin:0'},'Die Schiedsrichter entscheiden am Handy.'));
+        else if(!(g.shown||{})[g.i]) body.push(h('p',{class:'muted',style:'margin:0;font-weight:800'},'Ruf jetzt deine Antwort!'),h('button',{class:'btn gold big',onclick:()=>{(g.shown=g.shown||{})[g.i]=1;update();}},'Lösung zeigen'));
         else body.push(h('div',{class:'answer'},q.a),h('div',{class:'row'},h('button',{class:'btn mint big',onclick:()=>win(bz)},'✓ Richtig: '+nm(bz)+' gewinnt'),h('button',{class:'btn red big',onclick:()=>win(ot)},'✗ Falsch: '+nm(ot)+' gewinnt')));
         body.push(scoreTable(tt,'gewonnen'));return body;
       }
       if(duelBuzz(g)){
         body.push(h('p',{class:'ph-hint'},'🚨 Wer es weiß, buzzert am Handy und ruft dann die Antwort.'));
-        body.push(h('button',{class:'btn ghost',onclick:()=>win(null)},'Keiner weiß es'));
+        body.push(h('button',{class:'btn ghost pm-hide',onclick:()=>win(null)},'Keiner weiß es'));
         body.push(scoreTable(tt,'gewonnen'));return body;
       }
       body.push(h('div',{class:'kicker'},'Wer hat das Duell gewonnen?'));
@@ -2659,13 +2749,13 @@ GAMES.mill={name:'Die Millionenfrage',kind:'Alle gegen alle · mit Zettel',icon:
     if(!rev){
       g.timed=g.timed||{};
       if(!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(cfg('mill','t'),()=>update());}
-      body.push(T?timerView(cfg('mill','t')):h('div',{class:'warn'},'Zeit um – Stifte weg!'));
-      body.push(h('p',{class:'muted',style:'margin:0'},phAny()?'📱 Am Handy antippen, ohne Handy Buchstaben auf den Zettel!':'Alle, die noch dabei sind: Buchstaben auf den Zettel!'),phStatus());
+      body.push(T?timerView(cfg('mill','t')):h('div',{class:'warn'},PM()?'Zeit um!':'Zeit um – Stifte weg!'));
+      body.push(h('p',{class:'muted',style:'margin:0'},PM()?'📱 Tippt eure Antwort am Handy an.':phAny()?'📱 Am Handy antippen, ohne Handy Buchstaben auf den Zettel!':'Alle, die noch dabei sind: Buchstaben auf den Zettel!'),phStatus());
       body.push(h('button',{class:'btn gold big',onclick:()=>{stopTimer();g.phase='reveal';sfx.fanfare();update();}},'Auflösen'));
     }else{
       body.push(phSaid());
-      body.push(h('div',{class:'kicker'},'Wer lag richtig?'));
-      body.push(h('div',{class:'ladder-grid'},alive.map(id=>{const p=P(id),v=r[id],hasJ=!g.jk.includes(id)||v==='j';
+      body.push(h('div',{class:'kicker pm-hide'},'Wer lag richtig?'));
+      body.push(h('div',{class:'ladder-grid pm-hide'},alive.map(id=>{const p=P(id),v=r[id],hasJ=!g.jk.includes(id)||v==='j';
         const opt=(val,label,aria)=>h('button',{class:'chip'+(v===val?' on':''),style:`--c:${p.color}`,'aria-label':`${p.name}: ${aria}`,onclick:()=>{r[id]=val;val==='r'?sfx.good():sfx.click();update();}},label);
         return h('div',{class:'ladder-row'},h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
           h('div',{class:'chips'},opt('r','✓ Richtig','richtig'),opt('w','✗ Falsch','falsch, scheidet aus'),hasJ?opt('j','🛟 Falsch, Rettungsjoker','falsch, zieht den Rettungsjoker'):null));})));
@@ -2694,15 +2784,15 @@ GAMES.order={name:'Reihenfolge',kind:'Alle gegen alle · mit Zettel',icon:'🔢'
       h('div',{class:'card',style:'max-width:900px'},h('div',{class:'big-text'},it.q))];
     if(!rev){
       body.push(h('div',{class:'mc-grid'},it.show.map((k,pos)=>h('div',{class:'mc'},h('b',{},LETTERS[pos]+':'),' '+it.it[k]))));
-      body.push(h('p',{class:'muted',style:'margin:0'},phAny()?'📱 Am Handy der Reihe nach antippen, ohne Handy aufschreiben, zum Beispiel „C A D B“.':'Jeder schreibt seine Reihenfolge auf, zum Beispiel „C A D B“.'),phStatus());
+      body.push(h('p',{class:'muted',style:'margin:0'},PM()?'📱 Tippt die Dinge am Handy der Reihe nach an.':phAny()?'📱 Am Handy der Reihe nach antippen, ohne Handy aufschreiben, zum Beispiel „C A D B“.':'Jeder schreibt seine Reihenfolge auf, zum Beispiel „C A D B“.'),phStatus());
       body.push(h('button',{class:'btn gold big',onclick:()=>{g.phase='reveal';sfx.fanfare();update();}},'Auflösen'));
     }else{
       const pk=(g.pick[g.i]=g.pick[g.i]||{});
       body.push(h('div',{class:'answer',style:'font-size:1.6em'},it.it.map((_,k)=>letterOf(k)).join(' – ')));
       body.push(h('ol',{class:'order-list'},it.it.map((x,k)=>h('li',{},h('b',{},letterOf(k)+': '),x,it.v?h('span',{class:'muted'},' · '+it.v[k]):null))));
       body.push(phSaid());
-      body.push(h('div',{class:'kicker'},'Wie viele Plätze hatte jeder richtig?'));
-      body.push(h('div',{class:'ladder-grid'},S.players.map(p=>h('div',{class:'ladder-row'},
+      body.push(h('div',{class:'kicker pm-hide'},'Wie viele Plätze hatte jeder richtig?'));
+      body.push(h('div',{class:'ladder-grid pm-hide'},S.players.map(p=>h('div',{class:'ladder-row'},
         h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
         h('div',{class:'chips'},Array.from({length:N+1},(_,v)=>h('button',{class:'chip'+(pk[p.id]===v?' on':''),style:`--c:${p.color}`,'aria-label':`${p.name}: ${v} richtig`,onclick:()=>{pk[p.id]=v;sfx.click();update();}},String(v)))),
         h('strong',{class:'ladder-pts'},'+'+(pk[p.id]||0))))));
@@ -2732,14 +2822,14 @@ GAMES.geo={name:'Umriss-Rätsel',kind:'Alle gegen alle · mit Zettel',icon:'🗺
     if(!rev){
       g.timed=g.timed||{};
       if(!g.timed[g.i]&&S.screen==='game'){g.timed[g.i]=1;save();startTimer(cfg('geo','t'),()=>update());}
-      side.push(T?timerView(cfg('geo','t')):h('div',{class:'warn'},'Zeit um – Stifte weg!'));
-      side.push(h('p',{class:'muted',style:'margin:0'},phAny()?'📱 Land, Stadt (roter Punkt) und Fluss (blaue Linie) am Handy eingeben, ohne Handy auf den Zettel.':'Schreibt auf: Land, Stadt (roter Punkt) und Fluss (blaue Linie).'),phStatus());
+      side.push(T?timerView(cfg('geo','t')):h('div',{class:'warn'},PM()?'Zeit um!':'Zeit um – Stifte weg!'));
+      side.push(h('p',{class:'muted',style:'margin:0'},PM()?'📱 Tippt Land, Stadt (roter Punkt) und Fluss (blaue Linie) ins Handy.':phAny()?'📱 Land, Stadt (roter Punkt) und Fluss (blaue Linie) am Handy eingeben, ohne Handy auf den Zettel.':'Schreibt auf: Land, Stadt (roter Punkt) und Fluss (blaue Linie).'),phStatus());
       side.push(h('button',{class:'btn gold big',onclick:()=>{stopTimer();g.phase='reveal';sfx.fanfare();update();}},'Auflösen'));
     }else{
       const H=(g.hit[g.i]=g.hit[g.i]||{});
       side.push(phSaid());
       side.push(h('div',{class:'kicker'},'Was hatte jeder richtig?'));
-      side.push(h('div',{class:'geo-players'},S.players.map(p=>{const a=H[p.id]=H[p.id]||[];return h('div',{class:'geo-p'},h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
+      side.push(h('div',{class:'geo-players'+(S.players.length>6?' many':'')},S.players.map(p=>{const a=H[p.id]=H[p.id]||[];return h('div',{class:'geo-p'},h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
         h('div',{class:'chips'},['Land','Stadt','Fluss'].map((x,k)=>h('button',{class:'chip'+(a.includes(k)?' on':''),style:`--c:${p.color}`,'aria-label':`${p.name}: ${x} richtig`,onclick:()=>{toggleIn(a,k);a.includes(k)?sfx.good():sfx.click();update();}},x))));})));
       side.push(h('button',{class:'btn gold big',onclick:()=>{g.i++;g.phase='ask';update();}},g.i<g.items.length-1?'Nächste Karte':'Ergebnis'));
     }
@@ -2809,7 +2899,7 @@ GAMES.music={name:'Hör mal!',kind:'Alle gegen alle · mit Zettel',icon:'🎵',
         MU.fail?h('button',{class:'btn',onclick:()=>{muLoad(g.items);render();}},'Erneut versuchen'):null);
       else{
         if(MU.block) box.push(h('div',{class:'warn'},'Der Browser blockiert den Ton. Bitte einmal am Laptop auf „Abspielen“ klicken.'));
-        box.push(h('p',{class:'muted',style:'margin:0;font-weight:800'},on?'Hört genau hin …':g.heard[g.i]?(phAny()?'📱 Titel und Interpret am Handy eingeben, ohne Handy auf den Zettel.':'Schreibt auf: Titel und Interpret.'):'Alle leise? Dann geht es los.'));
+        box.push(h('p',{class:'muted',style:'margin:0;font-weight:800'},on?'Hört genau hin …':g.heard[g.i]?(PM()?'📱 Tippt Titel und Interpret ins Handy.':phAny()?'📱 Titel und Interpret am Handy eingeben, ohne Handy auf den Zettel.':'Schreibt auf: Titel und Interpret.'):'Alle leise? Dann geht es los.'));
         box.push(h('button',{class:'btn big'+(g.heard[g.i]?'':' gold'),disabled:on,onclick:()=>{g.heard[g.i]=1;muPlay(it,sec);update();}},g.heard[g.i]?'Nochmal abspielen':`${sec} Sekunden abspielen`));
       }
       box.push(phStatus());
@@ -2818,7 +2908,7 @@ GAMES.music={name:'Hör mal!',kind:'Alle gegen alle · mit Zettel',icon:'🎵',
       const H=(g.hit[g.i]=g.hit[g.i]||{});
       box.push(h('div',{class:'card','data-noremote':'',style:'padding:.5em 1.2em'},h('div',{class:'word'},it.t),h('div',{class:'big-text',style:'font-size:1.3em'},it.a)));
       if(m) box.push(h('button',{class:'btn',onclick:()=>{on?muStop():muPlay(it,0);update();}},on?'Musik stoppen':'Weiterhören'));
-      right.push(phSaid(),h('div',{class:'kicker'},'Was hatte jeder richtig?'),h('div',{class:'geo-players'},S.players.map(p=>{const a=H[p.id]=H[p.id]||[];return h('div',{class:'geo-p'},h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
+      right.push(phSaid(),h('div',{class:'kicker'},'Was hatte jeder richtig?'),h('div',{class:'geo-players'+(S.players.length>6?' many':'')},S.players.map(p=>{const a=H[p.id]=H[p.id]||[];return h('div',{class:'geo-p'},h('span',{class:'kicker ladder-name',style:`color:${p.color}`},p.name),
         h('div',{class:'chips'},['Titel','Interpret'].map((x,j)=>h('button',{class:'chip'+(a.includes(j)?' on':''),style:`--c:${p.color}`,'aria-label':`${p.name}: ${x} richtig`,onclick:()=>{toggleIn(a,j);on?0:a.includes(j)?sfx.good():sfx.click();update();}},x))));})));
       right.push(h('button',{class:'btn gold big',onclick:()=>{muStop();g.i++;g.phase='ask';update();}},g.i<g.items.length-1?'Nächstes Lied':'Ergebnis'));
       if(m) box.push(h('p',{class:'mu-src','data-noremote':''},'Hörprobe bereitgestellt von ',m.link?h('a',{href:m.link,target:'_blank',rel:'noopener'},'iTunes'):'iTunes'));
@@ -2849,7 +2939,7 @@ GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
     const body=[progress(g.i,g.lists.length),h('div',{class:'kicker'},`Liste ${g.i+1} von ${g.lists.length} · ${found} von ${L.e.length} aufgedeckt`),
       h('div',{class:'card',style:'max-width:900px;padding:.5em 1em'},h('div',{class:'big-text',style:'font-size:1.6em'},L.t)),
       !done?h('div',{class:'row top-turn'},h('h2',{style:`color:${P(pid).color};margin:0`},'Dran: '+nm(pid)),g.expired===g.i+'-'+g.turn?h('div',{class:'timer-num',style:'font-size:2.4em'},'⏰'):timerView(cfg('top','t'))):null,
-      !done?h('p',{class:'muted top-late',style:'margin:0;font-weight:800'},g.expired===g.i+'-'+g.turn?'Zeit um! Wurde rechtzeitig etwas gerufen? Dann eintippen und prüfen, sonst „Weiß nichts / weiter“.':''):null,
+      !done?h('p',{class:'muted top-late',style:'margin:0;font-weight:800'},g.expired===g.i+'-'+g.turn?(PM()?'Zeit um! Wurde rechtzeitig etwas gerufen?':'Zeit um! Wurde rechtzeitig etwas gerufen? Dann eintippen und prüfen, sonst „Weiß nichts / weiter“.'):''):null,
       g.msg?h('p',{class:g.ok?'top-msg ok':'top-msg'},g.msg):null,
       h('div',{class:'top-grid'},L.e.map((alts,k)=>{const who=rv[k];
         if(who) return h('div',{class:'top-slot hit',style:`--c:${P(who).color}`},h('b',{},(k+1)+'.'),' '+alts[0],h('span',{class:'top-who'},nm(who)));
@@ -2864,18 +2954,19 @@ GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
     if(!done){
       const tkey=g.i+'-'+g.turn;
       if(S.screen==='game'&&g.expired!==tkey&&(g.tk!==tkey||!T)){g.tk=tkey;
-        startTimer(cfg('top','t'),()=>{if(S.current&&S.current.g===g&&g.phase==='play'&&g.tk===tkey){g.expired=tkey;const n=document.getElementById('tval');if(n)n.textContent='⏰';const w=document.querySelector('.top-late');if(w)w.textContent='Zeit um! Wurde rechtzeitig etwas gerufen? Dann eintippen und prüfen, sonst „Weiß nichts / weiter“.';save();publishCtrl();}});}
+        startTimer(cfg('top','t'),()=>{if(S.current&&S.current.g===g&&g.phase==='play'&&g.tk===tkey){g.expired=tkey;const n=document.getElementById('tval');if(n)n.textContent='⏰';const w=document.querySelector('.top-late');if(w)w.textContent=(PM()?'Zeit um! Wurde rechtzeitig etwas gerufen?':'Zeit um! Wurde rechtzeitig etwas gerufen? Dann eintippen und prüfen, sonst „Weiß nichts / weiter“.');save();publishCtrl();}});}
       const check=()=>{
         const typed=(g.typed||'').trim(); if(!typed) return; stopTimer();
         const k=topMatch(L,typed);
         if(k>=0&&!rv[k]){rv[k]=pid;g.ok=true;g.msg=`✓ ${L.e[k][0]}: Treffer für ${nm(pid)}!`;g.misses=0;sfx.good();}
         else{g.ok=false;g.msg=k>=0?`„${typed}“ ist schon aufgedeckt.`:`✗ „${typed}“ steht nicht auf der Liste.`;g.misses++;sfx.bad();}
         g.typed='';g.turn++;endCheck();update();};
-      body.push(h('div',{class:'row'},
+      if(PM()){const sc=topScribe(g);body.push(h('p',{class:'muted',style:'margin:0;font-weight:800'},sc?`📱 ${nm(sc)} tippt ein, was ${nm(pid)} ruft.`:''));}
+      body.push(h('div',{class:'row pm-hide'},
         h('input',{type:'text',class:'field top-input','aria-label':'Genannter Begriff',placeholder:'Genannten Begriff eintippen',autocomplete:'off',value:g.typed||'',
           oninput:e=>{g.typed=e.target.value;save();syncUndoBase();},onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();check();}}}),
         h('button',{class:'btn gold big',onclick:check},'Prüfen')));
-      body.push(h('div',{class:'row'},
+      body.push(h('div',{class:'row pm-hide'},
         h('button',{class:'btn ghost',onclick:()=>{stopTimer();g.ok=false;g.msg=`${nm(pid)} weiß nichts, weiter.`;g.misses++;g.turn++;g.typed='';endCheck();update();}},'Weiß nichts / weiter'),
         h('button',{class:'btn ghost',onclick:()=>{stopTimer();g.phase='done';g.msg='';sfx.fanfare();update();}},'Liste auflösen')));
     }else{
@@ -2886,9 +2977,12 @@ GAMES.top={name:'Top-Liste',kind:'Reihum · alle gegen alle',icon:'📋',
     body.push(scoreTable(tt,'aufgedeckt'));
     return body;
   }};
-const ALL_GAMES=['mill','order','top','geo','music','emoji','estimate','bomb','ladder','who','taboo','mime','same','likely','duel','wf','sprint'];
-const GAME_MIN={geo:8,music:7,wf:8,emoji:7,estimate:9,sprint:9,bomb:6,ladder:10,who:12,taboo:11,mime:11,same:10,likely:8,duel:9,mill:9,order:8,top:10};
-const activeGames=()=>{const off=S.off||[];const a=ALL_GAMES.filter(k=>!off.includes(k));return a.length?a:ALL_GAMES;};
+const ALL_GAMES=['mill','order','top','geo','music','emoji','estimate','bomb','ladder','who','taboo','mime','same','likely','duel','bluff','spy','draw','wf','sprint'];
+const GAME_MIN0={bluff:10,spy:12,draw:10,geo:8,music:7,wf:8,emoji:7,estimate:9,sprint:9,bomb:6,ladder:10,who:12,taboo:11,mime:11,same:10,likely:8,duel:9,mill:9,order:8,top:10};
+/* Dauer: gemessen für 5 Spieler, bei Spielen „jeder ist einmal dran“ wächst sie mit der Zahl der Spieler */
+const gameMin=k=>{const n=S.players.length,m=GAME_MIN0[k],f=['taboo','mime','who','sprint','draw'].includes(k)?n/5:k==='bomb'?(n-1)/4:k==='duel'?(n>DUEL_FULL?2*n:n*(n-1)/2)/10:1;return Math.max(2,Math.round(m*f));};
+const gameOk=k=>!(GAMES[k]&&GAMES[k].pm)||(PM()&&S.players.length>=3);
+const activeGames=()=>{const off=S.off||[];const a=ALL_GAMES.filter(k=>!off.includes(k)&&(gameOk(k)||S.played.includes(k)));return a.length?a:ALL_GAMES.filter(gameOk);};
 const SHOW_GAMES={get length(){return activeGames().length;}};
 function vsView(duel,sc,active){
   return h('div',{class:'vs'},h('div',{class:'vs-p'+(active===duel[0]?' active':''),style:`--c:${P(duel[0]).color}`},h('div',{class:'n'},nm(duel[0])),h('div',{class:'s'},sc[duel[0]]||0)),
@@ -2947,7 +3041,7 @@ function trackUndo(){
 function syncUndoBase(){if(S.screen==='game'&&S.current)undoBase=JSON.stringify(S.current.g);}
 function undo(){
   if(!undoStack.length||!S.current) return;
-  stopAll(); const prev=undoStack.pop(); S.current.g=JSON.parse(prev); undoBase=prev; sfx.click(); save(); render();
+  stopAll(); DRV={id:'',at:0}; const prev=undoStack.pop(); S.current.g=JSON.parse(prev); undoBase=prev; sfx.click(); save(); render();
 }
 
 /* =====================================================================
@@ -2970,6 +3064,9 @@ function render(){
   if(S.screen!=='setup'&&S.screen!=='showintro') app.append(scoreBar());
   document.body.classList.toggle('remote-on',!!remoteOn);
   document.body.classList.toggle('tv-big',!!S.big);
+  document.body.classList.toggle('pm',PM());document.body.classList.toggle('big-group',S.players.length>7);
+  {const N=PM()&&phNow(),st=main.querySelector('.stage');if(st&&N&&N.ask&&N.ready)st.classList.add('pm-ask');}
+  if(PM()&&ROOM&&S.screen!=='setup'&&S.screen!=='showintro'&&(!AC||AC.state!=='running')) main.append(h('button',{class:'btn pm-sound','data-noremote':'',onclick:()=>{const a=ac();if(a)a.resume().then(render,()=>{});}},'🔇 Einmal hier klicken, dann geht der Ton an'));
   fitStage();
   if(S.screen==='board') requestAnimationFrame(drawWheel);
   if(S.screen==='board'){ if(!lightsTimer) lightsTimer=setInterval(()=>{if(!spinning&&S.screen==='board')drawWheel();},450); }
@@ -2987,7 +3084,7 @@ function fitStage(){
   const shrink=min=>{for(let z=.97;z>=min-.001;z-=.03){st.style.zoom=z;st.style.maxWidth=Math.round(base/z)+'px';if(fits())return true;}return false;};
   if(shrink(.76)) return;
   if(S.screen==='game') st.classList.add('compact');
-  shrink(S.screen==='setup'?.75:.55);
+  shrink(S.screen==='setup'?.6:.55);
 }
 addEventListener('resize',()=>fitStage());
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>fitStage());
@@ -3043,7 +3140,7 @@ function headerView(){
   let info='';
   if(S.current){const G=GAMES[S.current.key];info=(S.current.key==='final'?`Finale · ${G.name} · ${FINAL_VALUE} Punkte für den Sieger`:`Spiel ${S.played.length+1} von ${SHOW_GAMES.length} · ${G.name}`);}
   else if(S.screen==='board') info=S.played.length<SHOW_GAMES.length?`Gleich: Spiel ${S.played.length+1} von ${SHOW_GAMES.length}`:'Gleich: die Siegerehrung';
-  return h('header',{},h('div',{class:'logo'},'Die große Weihnachtsshow'),h('div',{class:'hdr-info'},remoteOn?h('span',{title:'Handy-Fernbedienung verbunden','aria-label':'Handy-Fernbedienung verbunden'},'🎛️ '):'',h('span',{id:'ph-count',title:'Verbundene Mitspieler-Handys'},phAny()?'📱'+phIds().size+' ':''),info),
+  return h('header',{},h('div',{class:'logo'},'Die große Weihnachtsshow'),h('div',{class:'hdr-info'},remoteOn&&!PM()?h('span',{title:'Handy-Fernbedienung verbunden','aria-label':'Handy-Fernbedienung verbunden'},'🎛️ '):'',h('span',{id:'ph-count',title:'Verbundene Mitspieler-Handys'},phAny()?'📱'+phIds().size+' ':''),info),
     h('div',{class:'hdr-actions'},
       h('button',{class:'btn',onclick:()=>{S.muted=!S.muted;update();},'aria-label':'Ton an oder aus'},S.muted?'🔇 Ton aus':'🔊 Ton an'),
       h('button',{class:'btn',onclick:()=>{const d=document;try{if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}},'⛶ Vollbild'),
@@ -3055,6 +3152,9 @@ function activeTurn(){
   try{
     if(c.key==='sprint'||c.key==='taboo'||c.key==='mime'||c.key==='who') return g.t<g.order.length?[g.order[g.t]]:[];
     if(c.key==='duel') return g.i<g.seq.length?g.seq[g.i].slice():[];
+    if(c.key==='bomb') return PM()&&g.hold&&g.alive.length>1?[g.hold]:[];
+    if(c.key==='draw') return g.i<g.order.length?[g.order[g.i]]:[];
+    if(c.key==='spy') return g.phase==='talk'&&g.i<g.items.length?[g.items[g.i].o[g.sp%g.items[g.i].o.length]]:[];
     if(c.key==='top') return g.phase==='play'&&g.i<g.lists.length?[g.order[g.turn]]:[];
   }catch(e){}
   return [];
@@ -3062,7 +3162,7 @@ function activeTurn(){
 function scoreBar(){
   const r=ranking(), lead=r.length&&r[0].s>0?r[0].s:null;
   const place={};r.forEach((x,i)=>place[x.id]=i===0||x.s!==r[i-1].s?i+1:place[r[i-1].id]);
-  return h('div',{class:'scorebar',style:`--n:${S.players.length}`},S.players.map(p=>{
+  return h('div',{class:'scorebar'+(S.players.length>7?' many':''),style:`--n:${S.players.length}`},S.players.map(p=>{
     const j=J(p.id), isLead=total(p.id)===lead, turn=activeTurn().includes(p.id);
     return h('button',{class:'sb-p'+(isLead?' lead':'')+(turn?' turn':''),'data-pid':p.id,style:`--c:${p.color}`,onclick:()=>playerModal(p.id),title:'Punkte und Joker bearbeiten'},
       h('span',{class:'sb-ava'},avatar(p.id,'2.7em'),isLead?h('span',{class:'crown'},'👑'):null),
@@ -3083,17 +3183,19 @@ function setPicker(started){
 function setupView(){
   const started=S.history.length>0||S.current;
   return [h('div',{class:'kicker'},'Vor der Show'),h('h1',{},'Die Kandidaten'),
-    h('p',{class:'muted'},'Trag die Namen ein (2 bis 12 Kandidaten). Tipp auf den Kreis links, um ein Bild auszuwählen.'),
+    h('p',{class:'muted'},PM()?'Trag die Namen ein (2 bis 12 Kandidaten). Ein Foto kann jeder später am eigenen Handy auswählen.':'Trag die Namen ein (2 bis 12 Kandidaten). Tipp auf den Kreis links, um ein Bild auszuwählen.'),
     h('div',{class:'setup-list'},S.players.map(p=>h('div',{class:'setup-item'},h('button',{class:'ava-btn',title:'Bild auswählen','aria-label':'Bild für '+(p.name||'Kandidat')+' auswählen','data-imgpid':p.id,onclick:()=>pickImage(p)},avatar(p.id,'2.4em'),h('span',{class:'ava-plus'},'📷')),
       h('input',{id:'name-'+p.id,value:p.name,'aria-label':'Name Kandidat '+(S.players.indexOf(p)+1),maxlength:18,oninput:e=>{p.name=e.target.value;save();}}),
       p.img?h('button',{'aria-label':'Bild entfernen: '+(p.name||'Kandidat'),title:'Bild entfernen','data-noremote':'',style:'font-size:.75em',onclick:()=>{delete p.img;update();}},'🗑️'):null,
       S.players.length>2?h('button',{'aria-label':'Entfernen: '+(p.name||'Kandidat'),onclick:()=>{S.players=S.players.filter(x=>x!==p);update();}},'×'):null))),
+    TRANSPORT==='claude'?null:modePicker(),PM()?phJoinList():null,
     setPicker(started),
     h('div',{class:'row'},
       h('button',{class:'btn','data-noremote':'',onclick:gamesModal},`🎮 Spiele (${activeGames().length})`),
       h('button',{class:'btn','data-noremote':'',onclick:joinHelp},'📱 Handys verbinden'),
       S.players.length<12?h('button',{class:'btn',onclick:()=>{const used=S.players.map(p=>p.color);S.players.push({id:S.nextId++,name:'',color:COLORS.find(c=>!used.includes(c))||COLORS[0]});update();setTimeout(()=>{const l=S.players[S.players.length-1];document.getElementById('name-'+l.id)?.focus();});}},'+ Kandidat'):null,
-      h('button',{class:'btn gold big',onclick:()=>{S.players.forEach((p,i)=>{if(!p.name.trim())p.name='Kandidat '+(i+1);});S.screen=started?(S.current?'game':'board'):'showintro';introStarted=false;update();}},started?'Zurück zur Show':'Show starten'))];
+      h('button',{class:'btn gold big',onclick:()=>{const go=()=>{S.players.forEach((p,i)=>{if(!p.name.trim())p.name='Kandidat '+(i+1);});S.screen=started?(S.current?'game':'board'):'showintro';introStarted=false;update();};const miss=PM()?ids().filter(id=>!onPhone(id)):[];if(!miss.length){go();return;}
+        let close;close=modal('Noch nicht alle verbunden',h('p',{style:'margin:0'},'Im Handy-Modus braucht jeder ein eigenes Handy. Es fehlen noch: '+pmNames(miss)),h('button',{class:'btn gold',onclick:()=>{close();joinHelp();}},'📱 QR-Code zeigen'),h('button',{class:'btn ghost',onclick:()=>{close();go();}},'Trotzdem starten'));}},started?'Zurück zur Show':'Show starten'))];
 }
 function openingView(){
   return [h('div',{class:'kicker'},'Live aus dem Wohnzimmer'),h('h1',{},'Die große Weihnachtsshow'),
@@ -3226,23 +3328,25 @@ function spin(){
     if(p<1) requestAnimationFrame(frame);
     else{spinning=false;wheelRot%=Math.PI*2;S.next=rem[target];sfx.fanfare();update();}
   };
+  if(PM()&&ROOM&&ROOM.push) ROOM.push();
   requestAnimationFrame(frame);
 }
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function introView(){
   const c=S.current, G=GAMES[c.key], g=c.g;
   const avail=ids().filter(id=>!J(id).x2||c.double.includes(id));
-  const parts=[h('div',{class:'kicker'},(c.key==='final'?'Finale':`Spiel ${S.played.length+1}`)+' · '+G.kind),
+  const parts=[h('div',{class:'kicker'},(c.key==='final'?'Finale':`Spiel ${S.played.length+1}`)+' · '+(PM()?G.kind.replace(' · mit Zettel',''):G.kind)),
     h('h1',{},G.icon+' '+G.name),h('span',{class:'pill gold'},c.key==='final'?`Der Sieger bekommt ${FINAL_VALUE} Punkte`:'Wertung: '+scoreText(c.key)),
     settingsLine(c.key)?h('div',{class:'muted',style:'font-weight:800'},settingsLine(c.key)):null,
-    h('div',{class:'card rules-card',style:'max-width:66em'},rulesView(G.rules))];
-  if(c.key==='duel'&&phAny()) parts.push(h('p',{class:'ph-hint'},'🚨 Mit Handy: Wer die Antwort weiß, drückt den Buzzer und ruft sie dann laut. Falsch gerufen heißt: Der andere gewinnt.'));
-  if(PHG[c.key]&&phAny()) parts.push(h('p',{class:'ph-hint'},'📱 Mit Handy: Antwort dort eingeben, die App wertet aus. Ohne Handy: Zettel wie beschrieben.'));
+    h('div',{class:'card rules-card',style:'max-width:66em'},rulesView(PM()&&pmRules[c.key]||G.rules))];
+  if(!PM()&&c.key==='duel'&&phAny()) parts.push(h('p',{class:'ph-hint'},'🚨 Mit Handy: Wer die Antwort weiß, drückt den Buzzer und ruft sie dann laut. Falsch gerufen heißt: Der andere gewinnt.'));
+  if(!PM()&&PHG[c.key]&&phAny()) parts.push(h('p',{class:'ph-hint'},'📱 Mit Handy: Antwort dort eingeben, die App wertet aus. Ohne Handy: Zettel wie beschrieben.'));
   if(G.duel&&c.key!=='final') parts.push(h('div',{class:'kicker'},'Im Ring'),vsView(g.duel,{},null),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
   if(c.key==='final') parts.push(h('div',{class:'kicker'},'Im Showdown'),vsView(g.duel,{},null));
   if(G.pairs&&g.rounds.length<=5) parts.push(h('div',{class:'kicker'},'Die Paarungen (jeder spielt mit jedem)'),rotationView(g.rounds),h('button',{class:'btn ghost tv-hide',onclick:()=>{c.g=G.init();update();}},'Neu auslosen'));
   const eligible=c.key==='final'||S.noX2?[]:ids().filter(id=>avail.includes(id));
-  if(eligible.length) parts.push(h('div',{class:'kicker',style:'margin-top:.5em'},'×2-Joker einsetzen? (vor Spielbeginn)'),chips(eligible,c.double,id=>{toggleIn(c.double,id);update();}));
+  if(eligible.length) parts.push(h('div',{class:'kicker',style:'margin-top:.5em'},PM()?'×2-Joker einsetzen? Am eigenen Handy antippen':'×2-Joker einsetzen? (vor Spielbeginn)'),chips(eligible,c.double,id=>{toggleIn(c.double,id);update();}));
+  if(PM()) parts.push(pmReady(c.rdy||[]));
   parts.push(h('button',{class:'btn gold huge',onclick:()=>{c.double.forEach(id=>J(id).x2=1);S.screen='game';sfx.fanfare();update();}},'Spiel starten'));
   return parts;
 }
@@ -3254,7 +3358,7 @@ function gameView(){
   const c=S.current; if(!c){S.screen='board';return boardView();}
   const G=GAMES[c.key];
   return [h('div',{class:'row',style:'gap:.6em'},h('div',{class:'kicker'},G.icon+' '+G.name+(maxPoints(c.key)&&!/offen/.test(maxPoints(c.key))?' · '+maxPoints(c.key).replace(/ \(mit.*\)/,''):'')+(c.double.length?' · ×2: '+c.double.map(nm).join(', '):'')),
-    undoStack.length?h('button',{class:'btn ghost undo-btn',onclick:undo,title:'Letzten Schritt rückgängig machen'},'↶ Zurück'):null),...[G.view(c.g)].flat(),c.key!=='final'?endLink():null];
+    undoStack.length&&!(PM()&&PHG[c.key])&&!GAMES[c.key].pm?h('button',{class:'btn ghost undo-btn',onclick:undo,title:'Letzten Schritt rückgängig machen'},'↶ Zurück'):null),...[G.view(c.g)].flat(),c.key!=='final'?endLink():null];
 }
 function resultView(){
   const c=S.current, G=GAMES[c.key], t=c.temp||{};
@@ -3291,11 +3395,12 @@ function tiebreakView(){
     h('p',{class:'muted',style:'margin:0'},'Eine Schätzfrage entscheidet. Wer näher dran ist, bekommt 1 Punkt und gewinnt die Show.'),
     h('div',{class:'card',style:'max-width:860px'},h('div',{class:'big-text'},q.q))];
   if(tb.phase==='ask'){
-    body.push(h('div',{class:'est-grid',style:'max-width:760px'},tb.ids.map(id=>h('label',{for:`tb-${tb.qi}-${id}`,style:`color:${P(id).color}`},nm(id),
+    body.push(phStatus(),h('div',{class:'est-grid',style:'max-width:760px'},tb.ids.filter(id=>!PM()&&!onPhone(id)&&!phAns(tb)[id]).map(id=>h('label',{for:`tb-${tb.qi}-${id}`,style:`color:${P(id).color}`},nm(id),
       h('input',{type:'number',inputmode:'numeric',id:`tb-${tb.qi}-${id}`,value:gs[id]??'',oninput:e=>{gs[id]=e.target.value;save();}})))));
     body.push(h('button',{class:'btn gold big',onclick:()=>{
+      Object.entries(phAns(tb)).forEach(([id,a])=>{const n=phNum(a.v);if(n!=null)gs[id]=String(n);});
       const v=tb.ids.filter(id=>gs[id]!==undefined&&gs[id]!==''&&!isNaN(parseFloat(gs[id]))).map(id=>[id,Math.abs(parseFloat(gs[id])-q.a)]);
-      if(!v.length) return;
+      if(!v.length){if(PM()){tb.qi++;update();}return;}
       const best=Math.min(...v.map(x=>x[1])), w=v.filter(x=>x[1]===best).map(x=>x[0]);
       tb.win=w.length===1?w[0]:null; tb.phase='done'; tb.winners=w; sfx.fanfare(); update();}},'Auflösen'));
   }else{
@@ -3320,7 +3425,7 @@ function ceremonyView(){
   return [h('div',{class:'kicker'},'Siegerehrung'),h('h1',{},'🏆 '+places.filter(p=>p.place===1).map(p=>nm(p.id)).join(' & ')),
     h('div',{class:'podium'},pod.map(p=>h('div',{class:'pod',style:`--c:${P(p.id).color}`},avatar(p.id,p.place===1?'5em':'4em'),h('div',{class:'n'},nm(p.id)),h('div',{class:'muted',style:'font-weight:800'},pts(p.s)),
       h('div',{class:'blk',style:`height:${heights[p.place]||'5em'}`},p.place)))),
-    places.length>3?h('table',{class:'table'},places.slice(3).map(p=>h('tr',{},h('td',{},p.place+'. '+nm(p.id)),h('td',{},pts(p.s))))):null,
+    places.length>3?h('table',{class:'table'+(places.length>7?' two-col':'')},places.slice(3).map(p=>h('tr',{},h('td',{},p.place+'. '+nm(p.id)),h('td',{},pts(p.s))))):null,
     last?h('div',{class:'card',style:'max-width:640px'},h('div',{class:'kicker'},'Ehrenpreis'),h('h3',{style:'color:var(--red);margin:.3em 0'},'🌟 Der Goldene Zimtstern'),h('p',{style:'margin:0'},`geht an ${nm(last.id)}, für die schönste Aufholjagd, die nie stattgefunden hat.`)):null,
     h('div',{class:'row'},
       h('button',{class:'btn',onclick:e=>{const txt='Die große Weihnachtsshow, Endstand:\n'+places.map(p=>`${p.place}. ${nm(p.id)}: ${pts(p.s)}`).join('\n');
@@ -3369,12 +3474,13 @@ function scoreText(k){
     default: return 'Platzpunkte '+placeScale(k).join(' · ');
   }
 }
-const CFG_N_LABEL={geo:'Karten',music:'Lieder',wf:'Behauptungen',emoji:'Rätsel',estimate:'Fragen',ladder:'Begriffe',same:'Runden',likely:'Fragen',mill:'Fragen',order:'Aufgaben',top:'Listen'};
-const CFG_MAX_N=()=>({geo:GEO.length,music:MUSIC.length,wf:WF.length,emoji:EMOJI.length,estimate:ESTIMATE.length,ladder:LADDER.length,same:SAME.length,likely:LIKELY.length,mill:MILL.length,order:ORDER.length,top:TOP.length});
+const CFG_N_LABEL={bluff:'Wörter',spy:'Runden',geo:'Karten',music:'Lieder',wf:'Behauptungen',emoji:'Rätsel',estimate:'Fragen',ladder:'Begriffe',same:'Runden',likely:'Fragen',mill:'Fragen',order:'Aufgaben',top:'Listen'};
+const CFG_MAX_N=()=>({bluff:BLUFF.length,spy:SPY.length,geo:GEO.length,music:MUSIC.length,wf:WF.length,emoji:EMOJI.length,estimate:ESTIMATE.length,ladder:LADDER.length,same:SAME.length,likely:LIKELY.length,mill:MILL.length,order:ORDER.length,top:TOP.length});
 function settingsLine(k){
   const d=CFGDEF[k]||{}, parts=[];
   if('n' in d) parts.push(`${cfg(k,'n')} ${CFG_N_LABEL[k]}`);
-  if('t' in d) parts.push(`${cfg(k,'t')} Sek. ${k==='taboo'||k==='mime'||k==='sprint'?'pro Person':k==='top'?'pro Zug':k==='music'?'pro Lied':'pro Frage'}`);
+  if('t' in d) parts.push(`${cfg(k,'t')} Sek. ${k==='taboo'||k==='mime'||k==='sprint'?'pro Person':k==='top'?'pro Zug':k==='music'?'pro Lied':k==='bluff'?'zum Schreiben':k==='draw'?'pro Bild':'pro Frage'}`);
+  if('pt' in d&&PM()) parts.push(`${cfg(k,'pt')} Sek. ${k==='ladder'?'pro Hinweis':'zum Antworten'}`);
   if('tmin' in d) parts.push(`Bombe nach ${Math.min(cfg(k,'tmin'),cfg(k,'tmax'))}–${Math.max(cfg(k,'tmin'),cfg(k,'tmax'))} Sek.`);
   const mx=maxPoints(k); if(mx) parts.push(mx);
   return parts.join(' · ');
@@ -3387,7 +3493,7 @@ function maxPoints(k){
     case 'wf': case 'emoji': case 'likely': m=n*p; break;
     case 'estimate': m=Math.min(n,ESTIMATE.length)*p; break;
     case 'same': { const r=Math.min(n,SAME.length); m=(P%2?r-Math.floor(r/P):r)*p; break; }
-    case 'duel': m=(P-1)*p; break;
+    case 'duel': m=(P>DUEL_FULL?4:P-1)*p; break;
     case 'mill': m=Math.min(n,MILL.length)*p; break;
     case 'top': return 'max. Punkte: offen';
     case 'taboo': case 'mime': return 'max. Punkte: offen';
@@ -3404,7 +3510,8 @@ function cfgModal(k){
   const field=(f,label,min,max)=>{const id=`cfg-${k}-${f}`;fields.push(h('label',{for:id,class:'jk',style:'gap:.8em'},h('span',{style:'flex:1;font-weight:700'},label+(max?` (${min}–${max})`:'')),
     h('input',{type:'number',id,min,max,value:cfg(k,f),style:'width:5.5em',onchange:e=>{let v=parseInt(e.target.value,10);if(isNaN(v))v=d[f];v=Math.max(min,max?Math.min(max,v):v);e.target.value=v;c[f]=v;save();info.textContent=summary();}})));};
   if('n' in d) field('n','Anzahl '+CFG_N_LABEL[k],1,maxN);
-  if('t' in d) field('t',(k==='taboo'||k==='mime'||k==='sprint')?'Sekunden pro Person':k==='top'?'Sekunden pro Zug':k==='music'?'Sekunden Musik pro Lied':'Sekunden pro Frage',k==='music'?1:3,k==='music'?25:180);
+  if('t' in d) field('t',(k==='taboo'||k==='mime'||k==='sprint')?'Sekunden pro Person':k==='top'?'Sekunden pro Zug':k==='music'?'Sekunden Musik pro Lied':k==='bluff'?'Sekunden zum Schreiben':k==='draw'?'Sekunden pro Bild':'Sekunden pro Frage',k==='music'?1:3,k==='music'?25:180);
+  if('pt' in d&&PM()) field('pt',k==='ladder'?'Sekunden pro Hinweis':'Sekunden zum Antworten',5,180);
   if('tmin' in d){field('tmin','Bombe frühestens nach Sekunden',3,120);field('tmax','Bombe spätestens nach Sekunden',3,180);}
   field('p',pLabel,0,50);
   const summary=()=>'Wertung: '+scoreText(k)+(settingsLine(k)?' · '+settingsLine(k):'');
@@ -3421,13 +3528,13 @@ function gamesModal(){
   const off=S.off||(S.off=[]);
   const list=h('div',{style:'display:flex;flex-direction:column;gap:.35em'});
   const sum=h('p',{class:'muted',style:'margin:0;font-weight:800'});
-  const upd=()=>{const a=activeGames();sum.textContent=`${a.length} ${a.length===1?'Spiel':'Spiele'} · ca. ${Math.round((a.reduce((t,k)=>t+GAME_MIN[k],0)+10)/5)*5} Minuten (bei 5 Spielern)`;};
-  ALL_GAMES.forEach(k=>{
+  const upd=()=>{const a=activeGames();sum.textContent=`${a.length} ${a.length===1?'Spiel':'Spiele'} · ca. ${Math.round((a.reduce((t,k)=>t+gameMin(k),0)+10)/5)*5} Minuten (bei ${S.players.length} Spielern)`;};
+  ALL_GAMES.filter(gameOk).forEach(k=>{
     const played=S.played.includes(k), id='gsel-'+k;
     const cb=h('input',{type:'checkbox',id,checked:!off.includes(k),disabled:played,onchange:e=>{
       if(e.target.checked){S.off=S.off.filter(x=>x!==k);}else{if(activeGames().length<=1){e.target.checked=true;return;}S.off.push(k);}
       save();upd();}});
-    list.append(h('div',{class:'jk',style:'justify-content:flex-start'},h('label',{for:id,style:'display:flex;align-items:center;gap:.6em;flex:1;cursor:pointer'},cb,h('span',{style:'flex:1'},GAMES[k].icon+' '+GAMES[k].name),h('span',{class:'muted',style:'font-size:.85em'},played?'schon gespielt':`ca. ${GAME_MIN[k]} Min.`)),
+    list.append(h('div',{class:'jk',style:'justify-content:flex-start'},h('label',{for:id,style:'display:flex;align-items:center;gap:.6em;flex:1;cursor:pointer'},cb,h('span',{style:'flex:1'},GAMES[k].icon+' '+GAMES[k].name,GAMES[k].pm?h('span',{class:'pill gold',style:'margin-left:.5em;font-size:.7em'},'📱 neu'):null),h('span',{class:'muted',style:'font-size:.85em'},played?'schon gespielt':`ca. ${gameMin(k)} Min.`)),
       h('button',{class:'btn',style:'padding:.2em .6em','aria-label':'Einstellungen '+GAMES[k].name,title:'Fragen, Zeit und Punkte einstellen',onclick:()=>{document.querySelectorAll('.modal-bg').forEach(m=>m.remove());cfgModal(k);}},'⚙️')));
   });
   upd();
@@ -3444,10 +3551,12 @@ function menuModal(){
     h('button',{class:'btn',onclick:()=>{close();S.big=!S.big;update();}},S.big?'🔍 Fernseher-Modus ausschalten':'🔍 Fernseher-Modus: Schrift größer'),
     h('button',{class:'btn',onclick:()=>{close();gamesModal();}},'🎮 Spiele auswählen'),
     h('button',{class:'btn',onclick:()=>{close();joinHelp();}},'📱 Handys der Mitspieler verbinden'),
-    h('button',{class:'btn',onclick:()=>{close();remoteHelp();}},'🎛️ Handy als Fernbedienung'),
+    PM()?null:h('button',{class:'btn',onclick:()=>{close();remoteHelp();}},'🎛️ Handy als Fernbedienung'),
+    TRANSPORT==='claude'||S.current?null:h('button',{class:'btn',onclick:()=>{close();S.mode=PM()?'remote':'phones';S.next=null;update();if(PM())joinHelp();}},PM()?'🎛️ Zum Modus mit Fernbedienung wechseln':'📱 Zum Handy-Modus wechseln'),
     h('button',{class:'btn',onclick:()=>{close();stopAll();introStarted=false;S.screen='showintro';update();}},'🎬 Intro nochmal abspielen'),
     h('button',{class:'btn',onclick:()=>{close();stopAll();S.screen='setup';update();}},'Kandidaten bearbeiten'),
     S.screen==='game'||S.screen==='intro'?h('button',{class:'btn',onclick:()=>{close();stopAll();S.current=null;S.screen='board';update();}},'Aktuelles Spiel abbrechen (ohne Punkte)'):null,
+    PM()&&S.screen==='game'?h('button',{class:'btn',onclick:()=>{close();goResult();}},'Spiel vorzeitig auswerten'):null,
     S.screen!=='board'&&!S.current?h('button',{class:'btn',onclick:()=>{close();S.screen='board';update();}},'Zum Zwischenstand'):null,
     h('button',{class:'btn red',onclick:()=>{close();ask('Die ganze Show zurücksetzen? Punkte und gespielte Spiele werden gelöscht.',()=>{stopAll();S=fresh(S);applySet(S.set||0);update();});}},'Show zurücksetzen'));
 }
@@ -3542,7 +3651,7 @@ async function makePeerDisplay(){
   };
   const tell=c=>{const e=b.map.get(c.connectionId),pr=e&&e.presence;if(!pr)return;
     const cs=S.current, inDuel=cs&&cs.key==='duel'&&my.ctrl&&my.ctrl.s&&(cs.g.seq[cs.g.i]||[]).includes(pr.pid);
-    const p=pr.role==='remote'?{...my,...(inDuel?{ctrl:{...my.ctrl,s:null}}:{}),pl:playerView(pr.pid)}:pr.role==='player'?{role:'display',pl:playerView(pr.pid)}:null;
+    const p=PM()&&(pr.role==='remote'||pr.role==='player')?{role:'display',pm:1,pl:playerView(pr.pid)}:pr.role==='remote'?{...my,...(inDuel?{ctrl:{...my.ctrl,s:null}}:{}),pl:playerView(pr.pid)}:pr.role==='player'?{role:'display',pl:playerView(pr.pid)}:null;
     if(p)try{c.send({t:'presence',p});}catch(e){}};
   setInterval(()=>conns.forEach(c=>{if(Date.now()-c.seen>16000){try{c.close();}catch(e){}c.gone();}}),4000);
   start();
@@ -3649,7 +3758,7 @@ function publishCtrl(){
 }
 function displayPeer(){
   if(!ROOM) return null;
-  return ROOM.peers().filter(p=>!p.sameTab&&p.presence&&p.presence.role==='display'&&p.presence.ctrl).sort((a,b)=>b.updatedAt-a.updatedAt)[0]||null;
+  return ROOM.peers().filter(p=>!p.sameTab&&p.presence&&p.presence.role==='display'&&(p.presence.ctrl||p.presence.pm)).sort((a,b)=>b.updatedAt-a.updatedAt)[0]||null;
 }
 function remoteHelp(){
   if(TRANSPORT==='peer'){
@@ -3687,6 +3796,7 @@ let remoteTimer=null;
 function renderRemote(){
   if(isPlayer()) return renderPlayer();
   const app=$('#app');
+  {const d0=displayPeer();if(d0&&d0.presence.pm&&TRANSPORT==='peer') return renderPlayer();}
   const d=displayPeer(), ctrl=d?d.presence.ctrl:null, pl=d&&TRANSPORT==='peer'?d.presence.pl:null;
   const json=JSON.stringify(ctrl)+'|'+!!ROOM+'|'+(ROOM?ROOM.connected():0)+'|'+(ROOM&&ROOM.status?ROOM.status():'')+'|'+(pl?JSON.stringify([pl.me&&pl.me.id,pl.q&&pl.q.id,pl.res]):'');
   if(json===lastRemoteJson&&app.dataset.mode==='remote'){if(pl&&pl.q)qPanel(pl.q,true);return;}
@@ -3759,7 +3869,8 @@ function renderRemote(){
 /* ---- Bilder vom Handy: verkleinern, in Stücken schicken, am Fernseher zusammensetzen ---- */
 const imgParts={};
 function handleImg(msg){
-  if(isRemote()||msg.sameTab||notHost(msg)) return;
+  if(isRemote()||msg.sameTab) return;
+  if(PM()||notHost(msg)){const w=TRANSPORT==='peer'&&ROOM.peers().find(x=>x.peer===msg.peer);if(!w||!w.presence||w.presence.pid!==+(msg.data||{}).id) return;}
   const d=msg.data||{}; if(typeof d.tag!=='string'||typeof d.d!=='string'||!(d.n>0&&d.n<=40)) return;
   const b=(imgParts[d.tag]=imgParts[d.tag]||{n:d.n,parts:{},id:+d.id,t:Date.now()});
   b.parts[d.k]=d.d;
@@ -3794,7 +3905,7 @@ function remotePickImage(pid,name){
 }
 const notHost=m=>{if(TRANSPORT!=='peer')return false;const p=ROOM.peers().find(x=>x.peer===m.peer);return !(p&&p.presence&&p.presence.role==='remote');};
 function handleRemote(topic,msg){
-  if(isRemote()||msg.sameTab||notHost(msg)) return;
+  if(isRemote()||msg.sameTab||PM()||notHost(msg)) return;
   const d=msg.data||{}; if(d.v!==ctrlSeq) return;
   if(topic==='press'){const b=document.querySelector(`main button[data-rid="${Number(d.i)}"]`);if(b)b.click();}
   else{
@@ -3824,6 +3935,8 @@ async function initRoom(){
   ROOM.on('set',m=>handleRemote('set',m),()=>{});
   ROOM.on('img',m=>handleImg(m),()=>{});
   ROOM.on('ans',m=>handleAnswer(m),()=>{});
+  ROOM.on('act',m=>handleAct(m),()=>{});
+  ROOM.on('draw',m=>handleDraw(m),()=>{});
   ROOM.onPeers(ch=>{
     if(isRemote()){renderRemote();return;}
     const on=ch.peers.some(p=>!p.sameTab&&p.presence&&p.presence.role==='remote');
@@ -3896,36 +4009,42 @@ function phHits(g,L,v,sol,strict){const H=(g.hit[g.i]=g.hit[g.i]||{});L.forEach(
 const phHitText=(g,id,n)=>{const k=((g.hit[g.i]||{})[id]||[]).length;return [k?1:0,`${k} von ${n} richtig`];};
 /* aktuelle Frage, falls das laufende Spiel Handy-Antworten kennt */
 function phNow(){
-  const c=S.current; if(!c||S.screen!=='game'||!PHG[c.key]) return null;
-  const G=PHG[c.key], g=c.g, n=(g.items||g.qs||g.topics||[]).length; if(g.i>=n) return null;
-  if(c.key==='mill'&&!G.who(g).length) return null;
-  const ask=g.phase==='ask'||g.phase==='think';
-  return {G,g,c,ask,ready:!G.ready||G.ready(g),open:ask&&(!G.timed||!!T)&&(!G.ready||G.ready(g)),id:[S.played.length,c.key,c.n||0,g.i].join(':')};
+  const c=S.current, tb=S.screen==='tiebreak'&&S.tb; if(!tb&&(!c||S.screen!=='game'||!PHG[c.key])) return null;
+  const G=tb?PHTB:PHG[c.key], g=tb||c.g;
+  if(tb) g.i=g.qi; else if(g.i>=(g.items||g.qs||g.topics||[]).length||(c.key==='mill'&&!G.who(g).length)) return null;
+  const ask=(G.asks||['ask','think']).includes(g.phase), ready=!G.ready||!!G.ready(g), id=[S.played.length,tb?'tb':c.key,tb?0:c.n||0,g.i,...(G.asks?[g.phase]:[])].join(':');
+  const timed=!!G.timed||PM();
+  return {G,g,c:tb?null:c,ask,ready,timed,open:ask&&ready&&(PM()?!!T||DRV.id!==id||(DRV.at>0&&DRV.at!==Infinity):!G.timed||!!T),id};
 }
-const phAns=g=>(g.ph&&g.ph[g.i])||{};
+const phKey=g=>g.pk!=null?g.pk:g.i;
+const phAns=g=>(g.ph&&g.ph[phKey(g)])||{};
 function phApply(k,g){
   g.phx=g.phx||{}; if(g.phx[g.i]) return; g.phx[g.i]=1;
-  const G=PHG[k], A=phAns(g), on=phIds(), L=G.who(g).filter(id=>A[id]||on.has(id));
+  const G=PHG[k], A=phAns(g), on=phIds(), L=G.who(g).filter(id=>PM()||A[id]||on.has(id));
   if(L.length) G.ap(g,L,id=>A[id]?A[id].v:undefined);
 }
 /* Fernseher: wer ist schon fertig? */
 function phStatus(){
   const N=phNow(), on=phIds(); if(!N||!N.ask) return null;
-  const A=phAns(N.g); if(!on.size&&!Object.keys(A).length) return null;
+  const A=phAns(N.g); if(!PM()&&!on.size&&!Object.keys(A).length) return null;
+  const own=PM()&&T&&!N.G.timed;
   const W=N.G.who(N.g), done=W.filter(id=>A[id]&&A[id].d);
-  return h('div',{class:'ph-status',id:'ph-status','data-noremote':''},W.map(id=>{const d=A[id]&&A[id].d, p=on.has(id)||d;
-    return h('span',{class:'ph-st'+(d?' ok':''),style:`--c:${P(id).color}`},(d?'✓ ':p?'📱 ':'✏️ ')+nm(id));}),
+  const row=h('div',{class:'ph-status',id:own?null:'ph-status','data-noremote':''},W.map(id=>{const d=A[id]&&A[id].d, p=on.has(id)||d;
+    return h('span',{class:'ph-st'+(d?' ok':''),style:`--c:${P(id).color}`},(d?'✓ ':p?'📱 ':PM()?'📵 ':'✏️ ')+nm(id));}),
     W.every(id=>done.includes(id)||!on.has(id))?h('strong',{class:'ph-all'},done.length===W.length?'Alle fertig!':'Alle Handys fertig!'):null);
+  return own?h('div',{class:'ph-own',id:'ph-status','data-noremote':''},timerView(T.sec),row):row;
 }
 function phRefresh(){const a=document.getElementById('ph-status'),b=phStatus();if(a&&b)a.replaceWith(b);if(ROOM&&ROOM.push)ROOM.push();}
 /* Fernseher: getippte Antworten nach dem Auflösen */
 function phSaid(){
   const N=phNow(); if(!N||N.ask||!N.G.tx) return null;
-  const A=phAns(N.g), L=N.G.who(N.g).filter(id=>A[id]); if(!L.length) return null;
-  return h('div',{class:'ph-said','data-noremote':''},L.map(id=>h('span',{class:'ph-st',style:`--c:${P(id).color}`},h('b',{},nm(id)+': '),N.G.tx(N.g,A[id].v,A[id])||'–')));
+  const g=N.g, k=N.c&&N.c.key, A=phAns(g), M=PM()&&['mill','order','ladder','wf','emoji'].includes(k), L=N.G.who(g).filter(id=>A[id]||M); if(!L.length) return null;
+  const mark=id=>{if(!M)return '';if(k==='mill')return ({r:'✓ ',w:'✗ raus: ',j:'🛟 '})[(g.res[g.i]||{})[id]]||'';if(k==='order')return '';return N.G.rs(g,id)[0]?'✓ ':'✗ ';};
+  const extra=id=>!M?'':k==='order'?` · ${(g.pick[g.i]||{})[id]||0} richtig`:k==='ladder'&&(g.pick[g.i]||{})[id]>0?` · +${6-g.pick[g.i][id]}`:'';
+  return h('div',{class:'ph-said','data-noremote':''},L.map(id=>h('span',{class:'ph-st',style:`--c:${P(id).color}`},mark(id),h('b',{},nm(id)+': '),(A[id]?N.G.tx(g,A[id].v,A[id]):'')||'–',extra(id))));
 }
 const phAny=()=>phIds().size>0;
-const phPaper=t=>phAny()?'📱 Antwort am Handy eingeben. Ohne Handy: auf den Zettel schreiben.':t;
+const phPaper=t=>PM()?'📱 Tippt eure Antwort ins Handy. Nicht laut raten!':phAny()?'📱 Antwort am Handy eingeben. Ohne Handy: auf den Zettel schreiben.':t;
 /* Buzzer gibt es nur, wenn beide Duellanten ein Handy verbunden haben */
 const duelBuzz=g=>!!(g.bz&&g.bz[g.i])||g.seq[g.i].every(onPhone);
 function handleBuzz(pid,d){
@@ -3939,10 +4058,10 @@ function handleAnswer(m){
   if(S.screen==='game'&&S.current&&S.current.key==='duel'){handleBuzz(pid,d);return;}
   const N=phNow();
   if(!N||!N.open||d.id!==N.id||!N.G.who(N.g).includes(pid)){ROOM.push();return;}
-  const g=N.g, A=((g.ph=g.ph||{})[g.i]=g.ph[g.i]||{});
+  const g=N.g, A=((g.ph=g.ph||{})[phKey(g)]=g.ph[phKey(g)]||{});
   if(N.G.lock&&(A[pid]||d.dr)){ROOM.push();return;}
-  const v=N.G.cl(d.v,g); if(v===undefined) return;
-  if(N.c.key==='order'&&!d.dr&&v.length<g.items[g.i].it.length) return;
+  const v=N.G.cl(d.v,g,pid); if(v===undefined) return;
+  if(N.c&&N.c.key==='order'&&!d.dr&&v.length<g.items[g.i].it.length) return;
   A[pid]={v,d:d.dr?0:1}; if(N.G.lock) A[pid].h=g.hint;
   save(); syncUndoBase(); if(!d.dr) sfx.tick(); phRefresh();
 }
@@ -3956,9 +4075,9 @@ function playerView(pid){
   v.ti=G?G.name:'Die große Weihnachtsshow';
   if(N){
     const A=phAns(N.g)[pid], W=N.G.who(N.g);
-    if(!W.includes(pid)) v.msg=c.key==='mill'?'Du bist ausgeschieden. Schau zu, wie weit die anderen kommen!':'Du setzt diese Runde aus.';
+    if(!W.includes(pid)) v.msg=!c?'Das Stechen läuft. Drück jemandem die Daumen!':c.key==='mill'?'Du bist ausgeschieden. Schau zu, wie weit die anderen kommen!':'Du setzt diese Runde aus.';
     else if(N.ask) v.q={id:N.id,...N.G.q(N.g,pid),open:N.open?1:0,wait:N.ready?0:1,m:A?{v:A.v,d:A.d}:null,st:(()=>{const D=W.filter(id=>phAns(N.g)[id]&&phAns(N.g)[id].d);return [D.length,W.filter(id=>on.has(id)||D.includes(id)).length];})(),
-      tm:T&&N.G.timed?[Math.max(0,Math.round(T.end-performance.now())),T.sec]:null};
+      tm:T&&N.timed?[Math.max(0,Math.round(T.end-performance.now())),T.sec]:null};
     else{const x=N.G.rs(N.g,pid);if(x)v.res=x;}
   }else if(S.screen==='game'&&c.key==='duel'&&c.g.i<c.g.seq.length){
     const g=c.g, pr=g.seq[g.i], bz=(g.bz||{})[g.i], other=pr[0]===pid?pr[1]:pr[0];
@@ -3972,17 +4091,24 @@ function playerView(pid){
   else if(S.screen==='ceremony') v.msg='Die Show ist vorbei. Schön, dass du dabei warst!';
   else if(S.screen==='board'||S.screen==='halftime') v.msg='Gleich geht es weiter. Schau auf den Fernseher.';
   else v.msg='Du bist dabei! Gleich geht es los.';
+  if(PM()){
+    const A=pmActs(pid); v.pm=1; v.aid=A.id; v.a=(A.a||[]).map(b=>[b.t,b.s||'',b.c]); if(A.fix&&A.fix.length) v.fix=A.fix.map(b=>[b.t,b.on?1:0]);
+    ['card','l','dw','nt'].forEach(k=>{if(A[k]) v[k]=A[k];}); if(A.inp) v.inp={l:A.inp.l,bt:A.inp.bt};
+    if(A.m!=null) v.msg=A.m; else if(v.q||v.a.length||S.screen==='board'||S.screen==='game'&&v.res) delete v.msg;
+    if(S.screen==='game'&&c&&c.key!=='bomb'&&T) v.tmr=[Math.max(0,Math.round(T.end-performance.now())),T.sec];
+    if(S.screen==='game'&&c) v.gk=c.key;
+  }
   return v;
 }
 /* Verbindungen haben sich geändert */
 let phSig='';
 function phPeersChanged(){
   const sig=[...phIds()].sort().join(','); if(sig===phSig) return; phSig=sig;
-  const j=document.getElementById('ph-join'); if(j) j.replaceWith(phJoinList());
+  document.querySelectorAll('.ph-joinl').forEach(j=>j.replaceWith(phJoinList()));
   const n=document.getElementById('ph-count'); if(n) n.textContent=phIds().size?'📱'+phIds().size+' ':'';
-  if(phNow()||(S.screen==='game'&&S.current&&S.current.key==='duel')) render(); else ROOM.push();
+  if((PM()&&['game','intro','tiebreak'].includes(S.screen))||phNow()||(S.screen==='game'&&S.current&&S.current.key==='duel')) render(); else ROOM.push();
 }
-function phJoinList(){const on=phIds();return h('div',{class:'ph-status',id:'ph-join'},S.players.map(p=>h('span',{class:'ph-st'+(on.has(p.id)?' ok':''),style:`--c:${p.color}`},(on.has(p.id)?'✓ ':'… ')+(p.name||'Kandidat'))));}
+function phJoinList(){const on=phIds();return h('div',{class:'ph-status ph-joinl'},S.players.map(p=>h('span',{class:'ph-st'+(on.has(p.id)?' ok':''),style:`--c:${p.color}`},(on.has(p.id)?'✓ ':'… ')+(p.name||'Kandidat'))));}
 function joinHelp(){
   if(TRANSPORT!=='peer'||!ROOM||!ROOM.code){modal('📱 Handys der Mitspieler',h('p',{class:'warn',style:'font-size:1em;margin:0'},TRANSPORT==='claude'?'Das geht nur über weihnachtsshow.github.io. Öffne die Show dort, dann kann sich jeder ohne Konto verbinden.':'Der Verbindungsdienst ist gerade nicht erreichbar. Prüf die Internetverbindung und lade die Seite neu. Ihr könnt auch einfach mit Zettel spielen.'));return;}
   const code=ROOM.code(), qr=h('div',{class:'qr-box'},h('p',{class:'muted',style:'margin:0'},'QR-Code wird geladen …'));
@@ -3990,7 +4116,7 @@ function joinHelp(){
     h('p',{style:'margin:0'},'Jeder scannt den Code mit der Handy-Kamera und tippt auf seinen Namen. Ohne App, ohne Konto.'),qr,
     h('p',{style:'margin:0;text-align:center'},'Oder am Handy ',h('b',{},location.host+location.pathname.replace(/\/$/,'')),' öffnen, „Als Mitspieler“ antippen und eingeben:'),
     h('div',{class:'code-big'},code.toUpperCase()),phJoinList(),
-    h('p',{class:'muted',style:'margin:0;font-size:.85em'},'Wer die Fernbedienung hat, tippt dort auf „Selbst mitspielen“. Wer kein Handy nutzt, schreibt weiter auf Zettel.'));
+    h('p',{class:'muted',style:'margin:0;font-size:.85em'},PM()?'Sind alle verbunden, kann jeder am Handy die Show starten.':'Wer die Fernbedienung hat, tippt dort auf „Selbst mitspielen“. Wer kein Handy nutzt, schreibt weiter auf Zettel.'));
   drawQr(qr,remoteUrl(code,'mit'));
 }
 function drawQr(qr,url){
@@ -4028,15 +4154,16 @@ function qPanel(q,host){
     const F=q.ty==='n'?['Deine Zahl']:q.f, a=q.ty==='n'?[cur||'']:(cur||F.map(()=>''));
     const val=()=>q.ty==='n'?inp[0].value:inp.map(i=>i.value.trim()), full=()=>inp.some(i=>i.value.trim());
     const go=()=>{if(!full()||sendBtn.disabled)return;clearTimeout(deb);cur=val();sendAns(cur);if(document.activeElement)document.activeElement.blur();};
-    const inp=F.map((l,i)=>h('input',{class:'field',id:'pl-f'+i,type:'text',inputmode:q.ty==='n'?'decimal':null,maxlength:q.ty==='n'?20:60,autocomplete:'off',autocorrect:'off',spellcheck:'false',enterkeyhint:i<F.length-1?'next':'send',value:a[i]||'',
+    const inp=F.map((l,i)=>h(q.ml?'textarea':'input',{class:'field',id:'pl-f'+i,type:q.ml?null:'text',rows:q.ml?3:null,inputmode:q.ty==='n'?'decimal':null,maxlength:q.ty==='n'?20:q.ml?110:60,autocomplete:'off',autocorrect:'off',spellcheck:'false',enterkeyhint:i<F.length-1?'next':'send',value:a[i]||'',
       oninput:()=>{if(p.q.lk){paint();return;}clearTimeout(deb);deb=setTimeout(()=>{if(p.q.open){cur=val();sendAns(cur,1);}},250);paint();},
       onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();i<F.length-1?inp[i+1].focus():go();}}}));
+    if(q.ml) inp[0].value=a[0]||'';
     sendBtn=h('button',{class:'btn gold big r-btn',onclick:go});
     box.classList.add('one');box.append(...F.map((l,i)=>h('label',{for:'pl-f'+i},l,inp[i])),sendBtn);
     paint=()=>{const lock=p.q.lk&&p.q.m;inp.forEach(i=>i.disabled=!p.q.open||!!lock);sendBtn.disabled=!p.q.open||!full()||!!lock;sendBtn.textContent=p.q.bt||'Absenden';sendBtn.hidden=!!lock;};
   }
   p.show=()=>{
-    if(p.q.ty==='b'){const z=p.q.bz;st.className='pl-st'+(z===1?' ok':'');st.textContent=z===1?'Du warst schneller! Ruf jetzt deine Antwort!':z===2?`${p.q.ot} war schneller.`:p.q.open?'Weißt du es? Drück!':'Gleich kommt die Frage. Finger bereit!';return;}
+    if(p.q.ty==='b'){const z=p.q.bz;if(z||!p.q.open)pend=null;st.className='pl-st'+(z===1?' ok':'');st.textContent=z===1?'Du warst schneller! Ruf jetzt deine Antwort!':z===2?`${p.q.ot} war schneller.`:p.q.open?'Weißt du es? Drück!':'Gleich kommt die Frage. Finger bereit!';return;}
     const q=p.q, m=q.m, same=pend&&pend.id===q.id&&m&&JSON.stringify(m.v)===JSON.stringify(pend.v)&&m.d>=(pend.dr?0:1);
     if(same||(q.lk&&m)) pend=null;
     st.className='pl-st'+(m&&m.d&&!pend?' ok':'');
@@ -4050,24 +4177,38 @@ function qPanel(q,host){
 setInterval(()=>{if(PN&&PN.el.isConnected)PN.tick();},200);
 const phRes=r=>h('div',{class:'pl-res '+(r[0]?'ok':'no')},h('div',{class:'pl-ri'},r[0]?'🎉':'🎄'),r[1]);
 function pickMe(pl,title){let close;close=modal(title,h('div',{class:'pl-names'},pl.names.map(([id,n,c,t])=>h('button',{class:'pl-c',style:`--c:${c}`,onclick:()=>{close();setPid(id);}},n+(t&&id!==myPid()?' (schon verbunden)':'')))),myPid()!=null&&!isPlayer()?h('button',{class:'btn ghost',onclick:()=>{close();setPid(null);}},'Doch nur Fernbedienung'):null);}
+let plAid='';
+function plLive(pl){if(pl.q)qPanel(pl.q,false);if(pl.dw)drawPanel(pl.dw);if(plNote)plNote.textContent=pl.nt||'';if(plTm&&pl.tmr){plTm.end=performance.now()+pl.tmr[0];plTm.sec=pl.tmr[1]/1;}}
 function renderPlayer(){
   const app=$('#app'), d=ROOM?ROOM.peers().find(p=>p.presence&&p.presence.role==='display'&&p.presence.pl):null, pl=d?d.presence.pl:null;
-  const json=JSON.stringify(pl?{...pl,q:pl.q?pl.q.id:0}:null)+'|'+!!ROOM+'|'+(ROOM&&ROOM.status?ROOM.status():'');
-  if(json===lastRemoteJson&&app.dataset.mode==='player'){if(pl&&pl.q)qPanel(pl.q,false);return;}
+  const json=JSON.stringify(pl?{...pl,q:pl.q?pl.q.id:0,names:pl.me?pl.names.filter(n=>n[0]===pl.me.id):pl.names,tmr:pl.tmr?pl.tmr[1]:0,nt:0,dw:pl.dw?pl.dw.id:0}:null)+'|'+!!ROOM+'|'+(ROOM&&ROOM.status?ROOM.status():'');
+  if(json===lastRemoteJson&&app.dataset.mode==='player'){if(pl)plLive(pl);return;}
+  if(DP&&DP.down&&DP.el.isConnected&&pl&&pl.dw&&pl.dw.id===DP.id) return;
   lastRemoteJson=json;app.dataset.mode='player';
+  const oi=document.getElementById('pl-ti'), ti=oi&&pl&&pl.aid===plAid?{v:oi.value,f:document.activeElement===oi}:null; plAid=pl?pl.aid:'';
   const keep=PN&&pl&&pl.q&&PN.id===pl.q.id&&PN.el.contains(document.activeElement)?document.activeElement:null;
   app.replaceChildren();
   const me=pl&&pl.me, nameOf=me?pl.names.find(n=>n[0]===me.id):null;
   app.append(h('header',{},h('div',{class:'logo'},nameOf?nameOf[1]:'🎄 Mitspielen'),h('div',{class:'hdr-info'},me?pts(me.s)+(me.pl?` · Platz ${me.pl}`:''):''),
-    h('div',{class:'hdr-actions'},h('button',{class:'btn','aria-label':'Mehr',onclick:()=>{let close;close=modal('Mitspielen',pl?h('button',{class:'btn',onclick:()=>{close();pickMe(pl,'Wer bist du?');}},'Anderen Namen wählen'):null,h('button',{class:'btn red',onclick:()=>{close();setRole('display');}},'Mitspielen beenden'));}},'⋯'))));
+    h('div',{class:'hdr-actions'},h('button',{class:'btn','aria-label':'Mehr',onclick:()=>{let close;close=modal('Mitspielen',pl?h('button',{class:'btn',onclick:()=>{close();pickMe(pl,'Wer bist du?');}},'Anderen Namen wählen'):null,
+      pl&&pl.me?h('button',{class:'btn','data-imgid':pl.me.id,onclick:()=>remotePickImage(pl.me.id,'dich')},'📷 Mein Foto auswählen'):null,
+      pl&&pl.gk?h('button',{class:'btn',onclick:()=>{close();ask('Dieses Spiel für alle beenden und auswerten?',()=>ROOM.emit('act',{k:'end',key:pl.gk}).catch(()=>{}));}},'Spiel vorzeitig auswerten'):null,
+      h('button',{class:'btn red',onclick:()=>{close();setRole('display');}},'Mitspielen beenden'));}},'⋯'))));
   const b=[];
   if(!pl) b.push(...connectView('Such dir gleich deinen Namen aus.'));
   else if(!me) b.push(h('h2',{},'Wer bist du?'),h('div',{class:'pl-names'},pl.names.map(([id,n,c,t])=>h('button',{class:'pl-c',style:`--c:${c}`,onclick:()=>setPid(id)},n+(t?' (schon verbunden)':'')))));
   else{
     b.push(h('div',{class:'r-top'},h('span',{class:'r-dot'}),pl.ti));
-    if(pl.q) b.push(qPanel(pl.q,false)); else{ if(pl.res) b.push(phRes(pl.res)); if(pl.msg) b.push(h('div',{class:'pl-msg'},pl.msg)); }
+    b.push(...plParts(pl));
+    if(pl.q) b.push(qPanel(pl.q,false)); else if(pl.res) b.push(phRes(pl.res));
+    if(pl.msg) b.push(h('div',{class:'pl-msg'},pl.msg));
+    if(pl.dw) b.push(drawPanel(pl.dw));
+    if(pl.inp) b.push(plInput(pl));
+    if(pl.pm) b.push(...plButtons(pl));
   }
   app.append(h('main',{},h('div',{class:'stage r-stage pl-stage'},b)));
+  if(pl) plLive(pl);
+  if(ti){const ni=document.getElementById('pl-ti');if(ni){ni.value=ti.v;if(ti.f)ni.focus();}}
   if(keep) keep.focus();
 }
 /* Handy-Bildschirm beim Spielen anlassen */
@@ -4076,10 +4217,381 @@ async function keepAwake(){if(!isRemote()||wakeL||!navigator.wakeLock||document.
 addEventListener('pointerdown',()=>keepAwake(),{capture:true});
 
 /* =====================================================================
+   Handy-Modus: Jeder spielt am eigenen Handy, eine Fernbedienung gibt es nicht.
+   Der Fernseher läuft von allein weiter, „Weiter“ kann jeder am Handy tippen.
+   ===================================================================== */
+const pmNames=l=>l.map(nm).join(', ');
+const pmTv=sel=>document.querySelector('main .stage '+sel);
+const pmBtn=(re,sel)=>[...document.querySelectorAll('main .stage '+(sel||'.btn'))].find(b=>!b.disabled&&re.test(b.textContent));
+const pmClick=(re,sel)=>()=>{const b=pmBtn(re,sel);if(b)b.click();};
+/* der goldene Knopf am Fernseher ist immer der nächste Schritt */
+function pmNav(){const b=pmTv('.btn.gold:not(:disabled)')||document.querySelector('main .intro-stage .btn.gold');return b?[{t:b.textContent.trim(),s:'gold',nav:1,f:()=>b.click()}]:[];}
+const pmRules={
+  wf:'Ziel: Erkennen, ob eine Behauptung stimmt.\nAblauf: Auf dem Fernseher erscheint eine Behauptung. Jeder tippt am Handy auf „Wahr“ oder „Falsch“.\nAuflösung: Haben alle getippt oder ist die Zeit um, wird aufgelöst.\nPunkte: Jede richtige Antwort bringt Punkte.',
+  emoji:'Ziel: Erraten, welcher Film, welches Lied oder welches Märchen hinter den Emojis steckt.\nAblauf: Die Emojis erscheinen und eine Uhr läuft. Jeder tippt seine Antwort ins Handy. Nicht laut raten!\nAuflösung: Die App prüft alle Antworten, kleine Tippfehler sind egal.\nPunkte: Jede richtige Antwort bringt Punkte.',
+  estimate:'Ziel: Mit seiner Schätzung möglichst nah an die richtige Zahl kommen.\nAblauf: Eine Frage erscheint, deren Antwort eine Zahl ist. Jeder tippt seine Schätzung ins Handy, die anderen sehen sie erst bei der Auflösung.\nPunkte: Wer am nächsten dran ist, bekommt die vollen Punkte. Der Zweitnächste bekommt die Hälfte. Wer gleich nah dran ist, bekommt gleich viele Punkte.',
+  sprint:'Ziel: In kurzer Zeit so viele passende Begriffe wie möglich nennen.\nAblauf: Jeder ist einmal allein dran und startet seine Runde am Handy. Dann erscheint sein Thema am Fernseher, und er nennt so schnell wie möglich passende Begriffe.\nZählen: Ein Mitspieler zählt am Handy mit. Doppelte Begriffe zählen nicht.\nPunkte: Wer die meisten Begriffe schafft, gewinnt. Am Ende gibt es Punkte nach Platzierung.',
+  bomb:'Ziel: Nicht derjenige sein, bei dem die Bombe hochgeht.\nAblauf: Eine Kategorie erscheint, zum Beispiel „Obstsorten“. Wer die Bombe auf dem Handy hat, nennt laut einen passenden Begriff und tippt dann auf „Weitergeben“. Die Bombe springt zum nächsten Handy.\nDie Bombe: Niemand weiß, wann sie explodiert. Wer sie dann hat, scheidet aus. Danach startet die nächste Runde mit den Übrigen.\nAusscheiden: Wer einen Begriff wiederholt oder einen falschen nennt, scheidet sofort aus. Das tippen die anderen am Handy an.\nPunkte: Wer am längsten im Spiel bleibt, gewinnt. Am Ende gibt es Punkte nach Platzierung.',
+  taboo:'Ziel: Möglichst viele Begriffe erklären, ohne die verbotenen Wörter zu sagen.\nAblauf: Jeder ist einmal Erklärer. Nur auf seinem Handy stehen der Begriff und die verbotenen Wörter. Alle anderen raten und rufen rein.\nErraten: Nickt der Erklärer, tippt der Rater am eigenen Handy auf „Ich hab’s erraten!“. Der Erklärer kann auch selbst den Namen antippen.\nRegeln: Der Begriff und die verbotenen Wörter dürfen nicht fallen, auch nicht in Teilen. Einmal pro Runde darf eine Karte übersprungen werden.\nPunkte: Für jeden erratenen Begriff bekommen der Erklärer und der Rater je einen Punkt.',
+  mime:'Ziel: Möglichst viele Begriffe vorspielen, ganz ohne Worte.\nAblauf: Jeder ist einmal Darsteller. Nur auf seinem Handy steht der Begriff. Alle anderen raten und rufen rein.\nErraten: Nickt der Darsteller, tippt der Rater am eigenen Handy auf „Ich hab’s erraten!“. Dann kommt sofort der nächste Begriff.\nRegeln: Kein Sprechen, keine Geräusche, nicht auf Dinge im Raum zeigen. Einmal pro Runde darf eine Karte übersprungen werden.\nPunkte: Für jeden erratenen Begriff bekommen der Darsteller und der Rater je einen Punkt.',
+  same:'Ziel: Mit dem Partner das gleiche Wort eintippen.\nPaare: In jeder Runde werden neue Paare gebildet, bei einer ungeraden Zahl setzt einer aus.\nAblauf: Ein Thema erscheint, zum Beispiel „Ein Werkzeug“. Jeder tippt ein einziges Wort ins Handy, ohne sich abzusprechen.\nPunkte: Haben beide im Paar dasselbe Wort, bekommen beide einen Punkt.',
+  ladder:'Ziel: Einen gesuchten Begriff möglichst früh erraten, etwa eine Person, einen Ort, ein Essen oder einen Gegenstand.\nAblauf: Nacheinander erscheinen 5 Hinweise, vom schwersten bis zum leichtesten. Der nächste kommt von allein, wenn die Uhr abläuft. Sobald du es weißt, loggst du deine Antwort am Handy ein. Du hast nur einen Versuch!\nPunkte: Richtig bei Hinweis 1 bringt 5 Zähler, bei Hinweis 2 bringt 4 und so weiter, bei Hinweis 5 noch 1. Falsch bringt 0. Am Ende gibt es Punkte nach Platzierung.',
+  who:'Ziel: Mit möglichst wenigen Fragen herausfinden, welche Person man ist.\nAblauf: Jeder ist einmal dran. Alle anderen sehen auf ihrem Handy, wer er ist.\nFragen: Wer dran ist, stellt Fragen, die man nur mit Ja oder Nein beantworten kann, und tippt für jede am Handy auf „Frage gestellt“. Man darf jederzeit einen Namen raten.\nPunkte: Man startet mit 10 Zählern, jede Frage kostet einen. Wer richtig rät, behält den Rest, mindestens 1. Wer aufgibt, bekommt 0. Am Ende gibt es Punkte nach Platzierung.',
+  likely:'Ziel: Vorhersagen, wen die meisten wählen.\nAblauf: Eine Frage erscheint, zum Beispiel „Wer würde am ehesten an Heiligabend auf dem Sofa einschlafen?“. Jeder tippt am Handy einen Namen an, auch der eigene ist erlaubt.\nAuflösung: Der Name mit den meisten Stimmen gewinnt die Frage. Bei Gleichstand gelten alle Namen mit den meisten Stimmen.\nPunkte: Wer einen dieser Namen gewählt hat, bekommt Punkte.',
+  duel:'Ziel: In möglichst vielen Duellen schneller richtig antworten als der Gegner.\nAblauf: Zwei treten gegeneinander an, ihre Handys werden zum Buzzer. Eine schnelle Frage erscheint. Wer die Antwort weiß, drückt den Buzzer und ruft sie laut.\nSchiedsrichter: Alle anderen sehen die Lösung auf ihrem Handy und tippen an, ob die Antwort richtig war. Der Erste entscheidet.\nPunkte: Jedes gewonnene Duell bringt Punkte. Bei einer falschen Antwort gewinnt der andere.',
+  mill:'Ziel: So viele Fragen wie möglich richtig beantworten, ohne rauszufliegen.\nAblauf: Die Fragen werden immer schwerer. Zu jeder gibt es vier Antworten. Wer noch dabei ist, tippt seine Antwort am Handy an, bevor die Uhr abläuft.\nRausfliegen: Wer falsch liegt oder nichts antippt, scheidet aus. Jeder hat einmal einen Rettungsjoker, der dann automatisch eingesetzt wird.\nPunkte: Jede richtige Antwort bringt Punkte.',
+  order:'Ziel: Vier Dinge in die richtige Reihenfolge bringen.\nAblauf: Vier Dinge erscheinen, dazu die Aufgabe, zum Beispiel „Sortiere nach Erscheinungsjahr“. Jeder tippt sie am Handy der Reihe nach an.\nAuflösung: Für jedes Ding am richtigen Platz gibt es einen Zähler.\nPunkte: Wer am Ende die meisten richtigen Plätze hat, gewinnt. Es gibt Punkte nach Platzierung.',
+  geo:'Ziel: Ein Land am Umriss erkennen, dazu eine Stadt und einen Fluss.\nAblauf: Auf dem Fernseher erscheint der Umriss eines Landes mit einem roten Punkt und einer blauen Linie. Jeder tippt Land, Stadt und Fluss ins Handy.\nPunkte: Jede richtige Angabe ist ein Treffer, also bis zu 3 pro Karte. Am Ende gibt es Punkte nach Platzierung.',
+  music:'Ziel: Ein Lied an einem kurzen Ausschnitt erkennen.\nAblauf: Sind alle leise, startet jemand am Handy die Musik. Jeder tippt Titel und Interpret ein. Nicht mitsingen und nicht vorsagen!\nPunkte: Der Titel ist ein Treffer, der Interpret auch, also bis zu 2 pro Lied. Am Ende gibt es Punkte nach Platzierung.',
+  top:'Ziel: Möglichst viele Einträge einer versteckten Liste aufdecken.\nAblauf: Ein Thema erscheint, zum Beispiel „Die 10 längsten Flüsse Europas“. Reihum ruft jeder einen Begriff, bevor die Uhr abläuft. Eingetippt wird er von dem, der vorher dran war.\nTreffer: Steht der Begriff auf der Liste, wird er aufgedeckt und bringt einen Punkt. Sonst gibt es nichts, und der Nächste ist dran.\nRundenende: Die Liste endet, wenn alles aufgedeckt ist oder eine ganze Runde lang niemand mehr trifft.\nPunkte: Jeder aufgedeckte Eintrag bringt Punkte.'
+};
+/* ---- Bluff-Lexikon ---- */
+function pmTotals(g){const t={};ids().forEach(id=>t[id]=0);Object.values(g.add||{}).forEach(r=>Object.entries(r).forEach(([id,v])=>{t[id]=(t[id]||0)+v;}));return t;}
+const pmAdd=(g,id,n)=>{const r=(g.add=g.add||{})[g.i]=(g.add||{})[g.i]||{};r[id]=(r[id]||0)+n;};
+const pmGains=g=>{const r=(g.add||{})[g.i]||{}, l=ids().filter(id=>r[id]);return l.length?h('div',{class:'ph-said'},l.map(id=>h('span',{class:'ph-st',style:`--c:${P(id).color}`},h('b',{},nm(id)),' +'+r[id]))):h('p',{class:'muted',style:'margin:0'},'Diesmal gab es keine Zähler.');};
+const tidy=s=>{s=String(s||'').replace(/\s+/g,' ').trim().replace(/[.!\s]+$/,'');return s.charAt(0).toUpperCase()+s.slice(1);};
+GAMES.bluff={name:'Bluff-Lexikon',kind:'Alle gegen alle · nur mit Handys',icon:'📖',pm:1,
+  rules:'Ziel: Die echte Bedeutung eines seltsamen Wortes erkennen und die anderen reinlegen.\nSchreiben: Ein Wort erscheint, das kaum jemand kennt. Jeder erfindet am Handy eine Erklärung, die möglichst echt klingt.\nRaten: Alle Erklärungen stehen gemischt am Fernseher, die echte ist auch dabei. Jeder tippt an, welche er für echt hält. Die eigene kann man nicht wählen.\nPunkte: Die echte Bedeutung gefunden bringt 2 Zähler. Für jeden, der auf deine Erfindung reinfällt, bekommst du 1 Zähler. Am Ende gibt es Punkte nach Platzierung.',
+  unit:'Zähler',
+  init:()=>({i:0,phase:'write',pk:'0w',add:{},items:shuffle(BLUFF).slice(0,cfg('bluff','n'))}),
+  temp:pmTotals,
+  view(g){
+    if(g.i>=g.items.length) return [h('h2',{},'Alle Wörter gespielt!'),scoreTable(pmTotals(g),'Zähler'),h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')];
+    const [w]=g.items[g.i], rev=g.phase==='reveal', V=rev?((g.ph||{})[g.i+'v']||{}):{};
+    const body=[progress(g.i,g.items.length),h('div',{class:'kicker'},`Wort ${g.i+1} von ${g.items.length}`),h('div',{class:'card',style:'max-width:860px;padding:.6em 1.2em'},h('div',{class:'word'},w))];
+    if(g.phase==='write') body.push(h('p',{class:'big-text',style:'font-size:1.4em;margin:0'},'Was könnte das bedeuten? Erfinde eine Erklärung, die echt klingt!'),phStatus());
+    else{
+      body.push(h('div',{class:'bl-grid'+(g.opts.length>6?' many':'')},g.opts.map((o,k)=>{const who=ids().filter(id=>V[id]&&V[id].v===k);
+        return h('div',{class:'bl-opt'+(rev?(o.by?' fake':' real'):'')},h('div',{},h('b',{},LET(k)+': '),o.t),
+          rev?h('div',{class:'bl-who'},o.by?h('span',{},'✍️ '+pmNames(o.by)):h('span',{},'✓ Die echte Bedeutung'),who.length?h('span',{},' · 👉 '+pmNames(who)):null):null);})));
+      if(!rev) body.push(h('p',{class:'muted',style:'margin:0;font-weight:800'},'Welche Erklärung ist echt? Tippt am Handy.'),phStatus());
+      else body.push(pmGains(g),h('button',{class:'btn gold big',onclick:()=>{g.i++;g.phase='write';g.pk=g.i+'w';update();}},g.i<g.items.length-1?'Nächstes Wort':'Ergebnis'),scoreTable(pmTotals(g),'Zähler'));
+    }
+    return body;
+  }};
+const LET=k=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[k]||'?';
+PHG.bluff={asks:['write','vote'],who:phAll,pt:g=>g.phase==='write'?cfg('bluff','t'):25+3*ids().length,
+  q:(g,id)=>g.phase==='write'?{ty:'t',ml:1,tx:`Was bedeutet „${g.items[g.i][0]}“?`,su:'Erfinde eine Erklärung, auf die die anderen reinfallen.',f:['Deine Erklärung']}
+    :{ty:'c',tx:`Was bedeutet „${g.items[g.i][0]}“ wirklich?`,o:g.opts.map((o,k)=>[k,LET(k)+': '+o.t,o]).filter(x=>!(x[2].by||[]).includes(id)).map(x=>x.slice(0,2))},
+  cl:(v,g,id)=>g.phase==='write'?(Array.isArray(v)&&v.length===1?[String(v[0]||'').slice(0,110)]:undefined):(Number.isInteger(v)&&g.opts[v]&&!(g.opts[v].by||[]).includes(id)?v:undefined),
+  fin:g=>{
+    const A=phAns(g);
+    if(g.phase==='write'){
+      const real=g.items[g.i][1], o=[{t:real,by:null}];
+      ids().forEach(id=>{const t=A[id]?tidy(A[id].v[0]):'';if(phNorm(t).length<2)return;const n=phNorm(t),e=o.find(x=>phNorm(x.t)===n);if(!e)o.push({t,by:[id]});else if(e.by)e.by.push(id);});
+      g.opts=shuffle(o);if(o.length<2){g.phase='reveal';}else{g.phase='vote';g.pk=g.i+'v';}
+    }else{
+      ids().forEach(id=>{const a=A[id];if(!a)return;const o=g.opts[a.v];if(!o.by)pmAdd(g,id,2);else o.by.forEach(x=>pmAdd(g,x,1));});
+      g.phase='reveal';
+    }
+    sfx.fanfare();update();},
+  rs:(g,id)=>{if(g.phase!=='reveal')return null;const a=((g.ph||{})[g.i+'v']||{})[id],n=((g.add||{})[g.i]||{})[id]||0,ok=a&&!g.opts[a.v].by;return [n?1:0,(ok?'Richtig erkannt!':a?'Reingefallen!':'Nichts angetippt.')+(n?` +${n}`:'')];}};
+/* ---- Wer ist der Spion? ---- */
+GAMES.spy={name:'Wer ist der Spion?',kind:'Alle gegen einen · nur mit Handys',icon:'🕶️',pm:1,
+  rules:'Ziel: Den Spion entlarven, oder als Spion nicht auffallen.\nGeheim: Alle bekommen denselben Begriff aufs Handy, nur der Spion nicht. Er sieht nur das Oberthema.\nAblauf: Reihum sagt jeder laut ein einziges Wort, das zum Begriff passt. Nicht zu deutlich, sonst errät ihn der Spion! Der Spion muss mitbluffen.\nAbstimmen: Danach dürft ihr kurz diskutieren, und jeder tippt am Handy an, wen er für den Spion hält.\nPunkte: Für die Stimme auf den Spion gibt es 1 Zähler. Hat er die meisten Stimmen, bekommen alle anderen noch 1 dazu. Bleibt er unentdeckt, bekommt er 3. Wird er erwischt, kann er noch den Begriff erraten und 2 Zähler retten. Am Ende gibt es Punkte nach Platzierung.',
+  unit:'Zähler',
+  init:()=>{const n=cfg('spy','n'),c={};let last=null;const items=shuffle(SPY).slice(0,n).map(([k,w])=>{const pool=ids().filter(id=>(c[id]||0)<2&&(ids().length<4||id!==last));const s=shuffle(pool.length?pool:ids())[0];c[s]=(c[s]||0)+1;last=s;return {k,w,s,o:shuffle(ids())};});return {i:0,phase:'card',rd:[],sp:0,add:{},items};},
+  laps:()=>ids().length<=6?2:1,
+  temp:pmTotals,
+  view(g){
+    if(g.i>=g.items.length) return [h('h2',{},'Alle Runden gespielt!'),scoreTable(pmTotals(g),'Zähler'),h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')];
+    const it=g.items[g.i], n=it.o.length, L=GAMES.spy.laps();
+    const body=[progress(g.i,g.items.length),h('div',{class:'kicker'},`Runde ${g.i+1} von ${g.items.length} · Oberthema: ${it.k}`)];
+    if(g.phase==='card') body.push(h('div',{class:'bomb',style:'font-size:4.5em'},'🕶️'),h('h2',{},'Schaut geheim auf euer Handy!'),h('p',{class:'muted',style:'margin:0'},'Einer von euch ist der Spion und kennt den Begriff nicht.'),
+      pmReady(g.rd),h('button',{class:'btn gold big',onclick:()=>{g.phase='talk';g.sp=0;sfx.fanfare();update();}},'Alle haben gelesen'));
+    else if(g.phase==='talk'){const pid=it.o[g.sp%n];
+      body.push(h('div',{class:'kicker'},L>1?`Durchgang ${Math.floor(g.sp/n)+1} von ${L}`:'Jeder sagt ein Wort'),h('h2',{style:`color:${P(pid).color};font-size:2.6em`},nm(pid)),h('p',{class:'big-text',style:'font-size:1.4em;margin:0'},'sagt ein Wort, das zum Begriff passt.'),
+        h('div',{class:'ph-status'},it.o.map((id,k)=>h('span',{class:'ph-st'+(k<g.sp%n?' ok':''),style:`--c:${P(id).color}`},(k<g.sp%n?'✓ ':k===g.sp%n?'🗣️ ':'')+nm(id)))),
+        h('button',{class:'btn gold big',onclick:()=>{g.sp++;sfx.click();if(g.sp>=n*L){g.phase='vote';g.pk=g.i+'v';sfx.fanfare();}update();}},'Wort gesagt'));}
+    else if(g.phase==='vote') body.push(h('h2',{},'Wer ist der Spion?'),h('p',{class:'big-text',style:'font-size:1.4em;margin:0'},'Diskutiert laut und stimmt am Handy ab!'),phStatus());
+    else{
+      const V=(g.ph||{})[g.i+'v']||{}, R=g.rs[g.i];
+      body.push(h('h2',{style:`color:${P(it.s).color}`},`🕶️ ${nm(it.s)} war der Spion!`),h('p',{style:'margin:0;font-weight:800'},R.caught?'Die Mehrheit hat ihn erwischt.':'Er ist nicht aufgeflogen!'));
+      if(g.phase==='guess') body.push(h('p',{class:'big-text',style:'font-size:1.4em;margin:0'},`Kann ${nm(it.s)} noch den Begriff erraten?`),phStatus());
+      else{
+        const a=((g.ph||{})[g.i+'g']||{})[it.s];
+        body.push(h('div',{class:'answer'},'Der Begriff war: '+it.w),R.caught?h('p',{style:'margin:0;font-weight:800'},a?`${nm(it.s)} rät „${a.v[0]}“. ${R.ok?'Stimmt!':'Leider falsch.'}`:`${nm(it.s)} hat nichts geraten.`):null);
+      }
+      body.push(h('div',{class:'ph-said'},ids().filter(id=>V[id]).map(id=>h('span',{class:'ph-st',style:`--c:${P(id).color}`},h('b',{},nm(id)),' → '+nm(V[id].v)))));
+      if(g.phase==='reveal') body.push(pmGains(g),h('button',{class:'btn gold big',onclick:()=>{g.i++;g.phase='card';g.rd=[];g.sp=0;update();}},g.i<g.items.length-1?'Nächste Runde':'Ergebnis'),scoreTable(pmTotals(g),'Zähler'));
+    }
+    return body;
+  }};
+PHG.spy={asks:['vote','guess'],who:g=>g.phase==='guess'?[g.items[g.i].s]:ids(),pt:g=>g.phase==='vote'?60:30,
+  q:(g,id)=>g.phase==='vote'?{ty:'c',two:1,tx:'Wer ist der Spion?',o:S.players.filter(p=>p.id!==id).map(p=>[p.id,p.name,p.color])}:{ty:'t',tx:'Erwischt! Welcher Begriff war es?',su:'Oberthema: '+g.items[g.i].k,f:['Dein Tipp']},
+  cl:(v,g,id)=>g.phase==='vote'?(ids().includes(v)&&v!==id?v:undefined):phTx(1)(v),
+  fin:g=>{
+    const it=g.items[g.i],A=phAns(g);g.rs=g.rs||{};
+    if(g.phase==='vote'){
+      const c={};Object.values(A).forEach(a=>c[a.v]=(c[a.v]||0)+1);const max=Math.max(0,...Object.values(c)),top=Object.keys(c).filter(k=>c[k]===max).map(Number),caught=max>0&&top.length===1&&top[0]===it.s;
+      ids().forEach(id=>{if(id===it.s)return;if(A[id]&&A[id].v===it.s)pmAdd(g,id,1);if(caught)pmAdd(g,id,1);});
+      if(!caught)pmAdd(g,it.s,3);
+      g.rs[g.i]={caught};if(caught){g.phase='guess';g.pk=g.i+'g';}else g.phase='reveal';
+    }else{const a=A[it.s],ok=!!a&&phMatch(it.w,a.v[0],true);if(ok)pmAdd(g,it.s,2);g.rs[g.i].ok=ok;g.phase='reveal';}
+    sfx.fanfare();update();},
+  rs:(g,id)=>{if(g.phase!=='reveal')return null;const n=((g.add||{})[g.i]||{})[id]||0;return [n?1:0,n?`+${n} für dich!`:'Diesmal nichts für dich.'];}};
+/* ---- Malen und Raten ---- */
+let DR={id:'',st:[]}, DRC=null;
+const DCOL=['#2b1d14','#d0262f','#1f7a47','#2c6fc4','#e5a50a','#8a5a2b','#ffffff'];
+const drawId=()=>{const c=S.current;return ['draw',S.played.length,c.n||0,c.g.i].join(':');};
+function drawLine(x,s,from){
+  const p=s.p;if(p.length<2)return;x.strokeStyle=x.fillStyle=DCOL[s.c]||DCOL[0];x.lineWidth=s.w;x.lineCap=x.lineJoin='round';
+  if(p.length===2){x.beginPath();x.arc(p[0],p[1],s.w/2,0,7);x.fill();return;}
+  const i0=Math.max(0,(from||0)-2);x.beginPath();x.moveTo(p[i0],p[i0+1]);for(let i=i0+2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.stroke();
+}
+function drawAll(cv,st){const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1000,700);st.forEach(s=>drawLine(x,s));}
+function handleDraw(m){
+  if(isRemote()||!PM()||m.sameTab||TRANSPORT!=='peer') return;
+  const pr=ROOM.peers().find(p=>p.peer===m.peer), pid=pr&&pr.presence&&pr.presence.pid, d=m.data||{}, c=S.current;
+  if(S.screen!=='game'||!c||c.key!=='draw'||c.g.phase!=='draw'||c.g.order[c.g.i]!==pid||d.id!==drawId()) return;
+  if(DR.id!==d.id) DR={id:d.id,st:[]};
+  const num=a=>Array.isArray(a)&&a.length%2===0&&a.length<=4000?a.map(v=>Math.max(-50,Math.min(1050,Math.round(+v)||0))):[], mk=s=>({c:DCOL[s&&s.c]?s.c:0,w:Math.max(4,Math.min(80,+(s&&s.w)||10)),p:num(s&&s.p)});
+  const x=DRC&&DRC.getContext('2d');
+  if(d.all){DR.st=(Array.isArray(d.all)?d.all:[]).slice(0,600).map(mk);if(DRC)drawAll(DRC,DR.st);return;}
+  if(d.x||d.u){if(d.x)DR.st=[];else DR.st.pop();if(DRC)drawAll(DRC,DR.st);return;}
+  if(d.s){if(DR.st.length>600)return;const s=mk(d.s);DR.st.push(s);if(x)drawLine(x,s);}
+  else if(d.p&&DR.st.length){const s=DR.st[DR.st.length-1],n=s.p.length;if(n<8000){s.p.push(...num(d.p));if(x)drawLine(x,s,n);}}
+}
+function drawEnd(g){
+  stopTimer();const ok=g.ok[g.i]||[];ok.forEach((id,k)=>pmAdd(g,id,k===0?3:k===1?2:1));if(ok.length)pmAdd(g,g.order[g.i],Math.min(4,ok.length));
+  g.phase='reveal';sfx.fanfare();update();
+}
+function drawGo(g,k){g.w=g.words[g.i][k]||g.words[g.i][0];g.phase='draw';g.ok[g.i]=[];g.feed=[];g.last={};DR={id:drawId(),st:[]};startTimer(cfg('draw','t'),()=>{if(S.current&&S.current.g===g&&g.phase==='draw')drawEnd(g);});sfx.fanfare();update();}
+function drawGuess(g,pid,t){
+  if(g.phase!=='draw'||!t.trim()||g.ok[g.i].includes(pid)||pid===g.order[g.i]) return;
+  if(phMatch(g.w,t,true)){g.ok[g.i].push(pid);sfx.good();const need=ids().filter(id=>id!==g.order[g.i]&&(onPhone(id)||g.ok[g.i].includes(id)));if(need.every(id=>g.ok[g.i].includes(id))){drawEnd(g);return;}}
+  else{g.last[pid]=t;g.feed.push([pid,t]);g.feed=g.feed.slice(-5);sfx.click();}
+  save();syncUndoBase();const f=document.getElementById('dr-side');if(f)f.replaceWith(drawSide(g));ROOM.push();
+}
+const drawSide=g=>h('div',{class:'dr-side',id:'dr-side'},T?timerView(cfg('draw','t')):null,
+  h('div',{class:'ph-status'},ids().filter(id=>id!==g.order[g.i]).map(id=>h('span',{class:'ph-st'+(g.ok[g.i].includes(id)?' ok':''),style:`--c:${P(id).color}`},(g.ok[g.i].includes(id)?'✓ ':'')+nm(id)))),
+  h('div',{class:'dr-feed'},g.feed.map(([id,t])=>h('div',{},h('b',{style:`color:${P(id).color}`},nm(id)+': '),t))));
+GAMES.draw={name:'Malen und Raten',kind:'Jeder malt einmal · nur mit Handys',icon:'🎨',pm:1,
+  rules:'Ziel: Begriffe malen, die die anderen möglichst schnell erkennen.\nAblauf: Jeder malt einmal. Er sucht sich am Handy einen von zwei Begriffen aus und malt ihn dort mit dem Finger. Das Bild entsteht live am Fernseher.\nRaten: Alle anderen tippen ihre Tipps ins Handy, so oft sie wollen. Falsche Tipps sieht jeder am Fernseher. Nicht laut raten!\nRegeln: Keine Buchstaben und keine Zahlen malen, nicht sprechen.\nPunkte: Der Erste, der es errät, bekommt 3 Zähler, der Zweite 2, alle weiteren 1. Der Maler bekommt 1 Zähler pro Person, die es errät, höchstens 4. Am Ende gibt es Punkte nach Platzierung.',
+  unit:'Zähler',
+  init:()=>{const o=shuffle(ids()),w=shuffle(DRAW),two=w.length>=o.length*2;return {i:0,phase:'pick',order:o,words:o.map((_,k)=>two?[w[2*k],w[2*k+1]]:[w[k%w.length]]),ok:{},feed:[],last:{},add:{}};},
+  temp:pmTotals,
+  view(g){
+    if(g.i>=g.order.length) return [h('h2',{},'Alle haben gemalt!'),scoreTable(pmTotals(g),'Zähler'),h('button',{class:'btn gold big',onclick:()=>goResult()},'Spiel auswerten')];
+    const pid=g.order[g.i], nx=()=>{g.i++;g.phase='pick';g.w=null;update();};
+    const body=[progress(g.i,g.order.length),h('div',{class:'kicker'},`Bild ${g.i+1} von ${g.order.length}`),h('h2',{style:`color:${P(pid).color};margin:0`},nm(pid)+(g.phase==='reveal'?' hat gemalt':' malt'))];
+    if(g.phase==='pick') return [...body,h('div',{class:'bomb',style:'font-size:4.5em'},'🎨'),h('p',{class:'big-text',style:'font-size:1.4em;margin:0'},onPhone(pid)?`${nm(pid)} sucht sich am Handy einen Begriff aus.`:`Das Handy von ${nm(pid)} ist nicht verbunden.`),h('button',{class:'btn ghost',onclick:nx},'Überspringen'),scoreTable(pmTotals(g),'Zähler')];
+    if(!DRC) DRC=h('canvas',{class:'dr-cv',width:1000,height:700});
+    drawAll(DRC,DR.id===drawId()?DR.st:[]);
+    if(g.phase==='draw') return [...body,h('div',{class:'dr-two'},DRC,drawSide(g))];
+    return [...body,h('div',{class:'dr-two'},DRC,h('div',{class:'dr-side'},h('div',{class:'answer'},g.w),pmGains(g),h('button',{class:'btn gold big',onclick:nx},g.i<g.order.length-1?'Nächstes Bild':'Ergebnis'),scoreTable(pmTotals(g),'Zähler')))];
+  }};
+/* ---- Stechen am Handy (geht auch mit Fernbedienung) ---- */
+const PHTB={who:g=>g.ids,pt:()=>45,q:g=>({ty:'n',tx:g.qs[g.qi%g.qs.length].q,su:'Stechen: Wer näher dran ist, gewinnt die Show!'}),cl:v=>phNum(v)==null?undefined:String(v).slice(0,20),
+  rs:(g,id)=>g.win?(g.win===id?[1,'Du gewinnst das Stechen!']:[0,nm(g.win)+' war näher dran.']):[1,'Gleich nah dran! Es gibt noch eine Frage.']};
+/* Wer ist bereit? */
+const pmReady=rd=>h('div',{class:'ph-status'},ids().map(id=>h('span',{class:'ph-st'+(rd.includes(id)?' ok':''),style:`--c:${P(id).color}`},(rd.includes(id)?'✓ ':onPhone(id)?'📱 ':'📵 ')+nm(id))));
+const pmAllIn=rd=>{const on=ids().filter(onPhone);return on.length>0&&on.every(id=>rd.includes(id));};
+const duelJudges=g=>ids().filter(id=>!g.seq[g.i].includes(id));
+/* wer bei der Top-Liste tippt: der, der zuletzt dran war (oder der nächste mit Handy) */
+function topScribe(g){const o=g.order,n=o.length;for(let k=1;k<n;k++){const id=o[((g.turn-k)%n+n)%n];if(onPhone(id))return id;}return null;}
+function sprintScribe(g){const o=g.order,n=o.length;for(let k=1;k<n;k++){const id=o[(g.t+k)%n];if(onPhone(id))return id;}return null;}
+/* Spiele, bei denen jedes Handy etwas anderes zeigt */
+const PMA={
+  bomb(g,pid){
+    if(g.alive.length<=1) return {a:pmNav()};
+    const o={m:g.alive.includes(pid)?'':'Du bist ausgeschieden.'}, hold=g.hold;
+    if(g.phase==='ready') return {m:(hold===pid?'Du fängst an!':`${nm(hold)} fängt an.`),a:[{t:'💣 Bombe zünden',s:'red',nav:1,f:pmClick(/Bombe zünden/)},{t:'Andere Kategorie',s:'ghost',nav:1,f:pmClick(/Andere Kategorie/)}]};
+    if(g.phase==='run'){
+      if(hold===pid) return {m:'Du hast die Bombe! Nenne einen Begriff.',a:[{t:'WEITER',s:'bomb',f:()=>{const k=g.alive.indexOf(pid);g.hold=g.alive[(k+1)%g.alive.length];g.pn=(g.pn||0)+1;sfx.click();update();}}]};
+      return {m:(o.m?o.m+' ':'')+`💣 ${nm(hold)} hat die Bombe.`,a:[{t:`✗ Falsch oder doppelt: ${nm(hold)} ist raus`,s:'ghost',f:()=>{sfx.bad();pmBombOut(g,hold);}}]};
+    }
+    return {m:hold===pid?'💥 Bumm! Du hattest die Bombe.':`💥 ${nm(hold)} hatte die Bombe.`,a:pmNav()};
+  },
+  stage(g,pid,key){
+    if(g.t>=g.order.length) return {a:pmNav()};
+    const me=g.order[g.t], mine=me===pid, lg=(g.log=g.log||{})[g.t]=(g.log||{})[g.t]||{};
+    if(g.phase==='ready') return mine?{m:key==='taboo'?'Du erklärst jetzt! Die Karte erscheint hier, sobald du startest.':'Du spielst jetzt vor! Der Begriff erscheint hier, sobald du startest.',a:[{t:'Karte zeigen & los',s:'gold',nav:1,f:pmClick(/Karte zeigen/)}]}
+      :{m:`Gleich ${key==='taboo'?'erklärt':'spielt'} ${nm(me)}${key==='taboo'?'':' vor'}. Mach dich bereit zum Raten!`,a:onPhone(me)?[]:pmNav()};
+    if(g.phase==='run'){
+      const others=ids().filter(x=>x!==me), hit=id=>()=>{const now=performance.now();if(now-(g._h||0)<900)return;Object.defineProperty(g,'_h',{value:now,writable:true,enumerable:false,configurable:true});g.counts[me]++;g.counts[id]++;lg[me]=(lg[me]||0)+1;lg[id]=(lg[id]||0)+1;g.got++;g.ci++;sfx.good();update();};
+      if(!mine) return {m:`${nm(me)} ${key==='taboo'?'erklärt':'spielt vor'}. Ruf laut rein! Warst du der Erste mit der richtigen Antwort, tippe hier:`,a:[{t:'✋ Ich hab’s erraten!',s:'mint',f:hit(pid)}]};
+      const card=(key==='taboo'?TABOO:MIME)[g.cards[g.ci%g.cards.length]], w=Array.isArray(card)?card[0]:card;
+      return {card:{h:key==='taboo'?'Erkläre':'Spiele vor',big:w,tabu:Array.isArray(card)?card.slice(1):null},l:'Erraten von …',
+        a:[...others.map(id=>({t:nm(id),s:'chip',c:P(id).color,f:hit(id)})),...(g.skip?[]:[{t:'Überspringen (1×)',s:'ghost',nav:1,f:()=>{g.skip=true;g.ci++;update();}}]),{t:key==='taboo'?'Verbotenes Wort gesagt':'Geredet oder Geräusch gemacht',s:'ghost',nav:1,f:()=>{g.ci++;sfx.bad();update();}}]};
+    }
+    const adj=(id,d)=>()=>{if(d<0&&g.counts[id]<=0)return;g.counts[id]+=d;lg[id]=(lg[id]||0)+d;update();};
+    return {m:g.got?`${g.got} erraten! Für dich in dieser Runde: +${lg[pid]||0}`:'Leider nichts erraten.',a:pmNav(),fix:ids().flatMap(id=>[{t:`${nm(id)} +1`,f:adj(id,1)},{t:`${nm(id)} −1`,f:adj(id,-1)}])};
+  },
+  taboo:(g,pid)=>PMA.stage(g,pid,'taboo'), mime:(g,pid)=>PMA.stage(g,pid,'mime'),
+  who(g,pid){
+    if(g.t>=g.order.length) return {a:pmNav()};
+    const me=g.order[g.t], mine=me===pid, it=g.ps[g.t%g.ps.length];
+    if(g.phase==='ready') return mine?{m:'Du bist dran! Die anderen sehen gleich, wer du bist.',a:[{t:'Los geht’s',s:'gold',nav:1,f:pmClick(/Person zeigen/)}]}:{m:`Gleich rät ${nm(me)}.`,a:onPhone(me)?[]:pmNav()};
+    if(g.phase==='run') return mine?{m:`Stell Ja-Nein-Fragen. Noch ${pts(Math.max(1,10-g.q))} wert.`,a:[{t:'Frage gestellt (−1)',s:'big',nav:1,f:pmClick(/^Frage gestellt/)},{t:'Ich gebe auf',s:'ghost',nav:1,f:pmClick(/^Aufgeben/)}]}
+      :{card:{h:`${nm(me)} ist`,big:it.a},m:'Antworte nur mit Ja oder Nein.',a:[{t:'✓ Richtig erraten!',s:'mint',nav:1,f:pmClick(/^Richtig erraten/)}]};
+    return {m:g.got?`${nm(me)} bekommt ${pts(g.got)}!`:'Leider nicht erraten.',a:pmNav()};
+  },
+  duel(g,pid){
+    if(g.i>=g.seq.length) return {a:pmNav()};
+    const [a,b]=g.seq[g.i], play=[a,b].includes(pid), J2=duelJudges(g).filter(onPhone), q=g.qs[g.i%g.qs.length], bz=(g.bz||{})[g.i];
+    if(g.phase==='ready') return {a:!play||!J2.length?pmNav():[]};
+    if(g.phase==='done') return {a:pmNav(),...(play&&J2.length?{}:{fix:[{t:'Doch anders entscheiden',f:pmClick(/^Korrigieren/)}]})};
+    if(play&&J2.length) return {a:[]};
+    const o={a:[],card:play?null:{h:'Die Lösung',big:q.a}}, win=id=>()=>{g.win[g.i]=id;g.phase='done';id?sfx.good():sfx.bad();update();};
+    if(play&&bz&&!(g.shown||{})[g.i]) return {a:pmNav()};
+    if(bz){const ot=bz===a?b:a;o.m=`${nm(bz)} hat gebuzzert. Stimmt die Antwort?`;o.a=[{t:`✓ Richtig: ${nm(bz)} gewinnt`,s:'mint',nav:1,f:win(bz)},{t:`✗ Falsch: ${nm(ot)} gewinnt`,s:'red',nav:1,f:win(ot)}];}
+    else if(duelBuzz(g)) o.a=[{t:'Keiner weiß es',s:'ghost',nav:1,f:win(null)}];
+    else o.a=[...[a,b].map(id=>({t:'🏆 '+nm(id),s:'big',nav:1,f:win(id)})),{t:'Keiner',s:'ghost',nav:1,f:win(null)}];
+    return o;
+  },
+  top(g,pid){
+    if(g.i>=g.lists.length||g.phase==='done') return {a:pmNav()};
+    const me=g.order[g.turn%g.order.length], sc=topScribe(g);
+    if(pid===me) return {m:sc?`Du bist dran! Ruf laut einen Begriff. ${nm(sc)} tippt ihn ein.`:'Du bist dran!'};
+    if(pid!==sc) return {m:`${nm(me)} ist dran.`};
+    return {m:`${nm(me)} ist dran, und du tippst!`,inp:{l:`Was hat ${nm(me)} gerufen?`,bt:'Prüfen',f:v=>{g.typed=v;const i=pmTv('.top-input');if(i){i.value=v;pmClick(/^Prüfen/)();}}},a:[{t:'Weiß nichts / weiter',s:'ghost',nav:1,f:pmClick(/^Weiß nichts/)},{t:'Liste auflösen',s:'ghost',nav:1,f:pmClick(/^Liste auflösen/)}]};
+  },
+  sprint(g,pid){
+    if(g.t>=g.order.length) return {a:pmNav()};
+    const me=g.order[g.t], sc=sprintScribe(g), adj=d=>()=>{g.counts[me]=Math.max(0,(g.counts[me]||0)+d);sfx.click();update();};
+    if(g.phase==='ready') return pid===me?{m:'Du bist dran! Dein Thema erscheint beim Start am Fernseher.',a:[{t:'Start',s:'gold',nav:1,f:pmClick(/^Start$/)}]}:{m:pid===sc?`Gleich ist ${nm(me)} dran, und du zählst mit.`:`Gleich ist ${nm(me)} dran.`,a:onPhone(me)?[]:pmNav()};
+    if(g.phase==='run') return pid===sc?{m:`Tippe für jeden gültigen Begriff von ${nm(me)}. Bisher: ${g.counts[me]||0}`,a:[{t:'+1',s:'bomb',f:adj(1)},{t:'−1',s:'ghost',f:adj(-1)}]}:{m:pid===me?'Los! Nenne so viele Begriffe wie möglich.':`${nm(sc)} zählt mit.`};
+    return {m:`${nm(me)} hat ${g.counts[me]||0} Begriffe geschafft.`,a:pmNav(),fix:[{t:'+1',f:adj(1)},{t:'−1',f:adj(-1)}]};
+  },
+  spy(g,pid){
+    if(g.i>=g.items.length||g.phase==='reveal') return {a:pmNav()};
+    const it=g.items[g.i], n=it.o.length, sp=it.o[g.sp%n], card=it.s===pid?{h:'Oberthema: '+it.k,big:'🕶️ Du bist der Spion!'}:{h:'Oberthema: '+it.k,big:it.w};
+    if(g.phase==='card') return g.rd.includes(pid)?{card,m:'Gleich geht es los. Warte auf die anderen.'}:{card,m:it.s===pid?'Lass dir nichts anmerken und finde heraus, worum es geht.':'Einer kennt diesen Begriff nicht. Finde ihn!',a:[{t:'Gelesen',s:'gold',f:()=>{g.rd.push(pid);if(pmAllIn(g.rd)){g.phase='talk';g.sp=0;sfx.fanfare();}update();}}]};
+    if(g.phase==='talk') return {card,m:sp===pid?'Du bist dran! Sag laut ein Wort, das passt.':`${nm(sp)} sagt ein Wort.`,a:sp===pid||!onPhone(sp)?[{t:'✓ Wort gesagt',s:'gold',nav:1,f:pmClick(/^Wort gesagt/)}]:[]};
+    return g.phase==='vote'?{card}:{m:it.s===pid?'':`${nm(it.s)} darf noch raten.`};
+  },
+  draw(g,pid){
+    if(g.i>=g.order.length||g.phase==='reveal') return {a:pmNav()};
+    const me=g.order[g.i];
+    if(g.phase==='pick') return pid===me?{m:'Du malst jetzt! Such dir einen Begriff aus:',a:g.words[g.i].map((w,k)=>({t:w,s:'gold',nav:1,f:()=>drawGo(g,k)}))}:{m:`${nm(me)} malt gleich.`,a:onPhone(me)?[]:[{t:'Überspringen',s:'ghost',nav:1,f:pmClick(/^Überspringen/)}]};
+    if(pid===me) return {card:{h:'Male',big:g.w},dw:{id:drawId(),n:DR.id===drawId()?DR.st.length:0},a:[]};
+    if(g.ok[g.i].includes(pid)) return {m:'✓ Richtig! Verrate nichts.'};
+    return {m:'Was wird da gemalt? Rate, so oft du willst.',nt:g.last[pid]?`„${g.last[pid]}“ ist es nicht.`:'',inp:{l:'Dein Tipp',bt:'Raten',f:v=>drawGuess(g,pid,v)}};
+  }
+};
+function pmBombOut(g,id){const k=g.alive.indexOf(id);if(k<0)return;stopAll();g.alive=g.alive.filter(x=>x!==id);g.out.push(id);g.hold=g.alive[k%g.alive.length];g.ci++;g.phase='ready';update();}
+/* Antworten nach dem Auflösen am Handy korrigieren */
+function pmFix(k,g){
+  const A=phAns(g), q=s=>`„${String(s).slice(0,24)}“`, L=ids().filter(id=>A[id]);
+  if(k==='emoji'){const m=g.marks[g.i]||[];return L.map(id=>({t:`${m.includes(id)?'✓':'✗'} ${nm(id)}: ${q(A[id].v[0])}`,on:m.includes(id),f:()=>{toggleIn(m,id);update();}}));}
+  if(k==='ladder'){const p=g.pick[g.i]||{};return L.map(id=>({t:`${p[id]?'✓':'✗'} ${nm(id)}: ${q(A[id].v[0])}`,on:!!p[id],f:()=>{p[id]=p[id]?0:A[id].h+1;update();}}));}
+  if(k==='same'){const m=g.marks[g.i]||[];return g.rounds[g.i].pairs.map((p,j)=>({t:`${m.includes(j)?'✓':'✗'} ${p.map(nm).join(' & ')}`,on:m.includes(j),f:()=>{toggleIn(m,j);update();}}));}
+  if(k==='geo'||k==='music'){const H=g.hit[g.i]||{};return L.flatMap(id=>A[id].v.map((x,j)=>x?{t:`${(H[id]||[]).includes(j)?'✓':'✗'} ${nm(id)}: ${q(x)}`,on:(H[id]||[]).includes(j),f:()=>{toggleIn(H[id]=H[id]||[],j);update();}}:null).filter(Boolean));}
+  return null;
+}
+/* alles, was ein Handy gerade tun darf */
+function pmActs(pid){
+  const c=S.current, g=c&&c.g, sc=S.screen, tb=S.tb||{};
+  const o={id:[sc,S.played.length,S.next||'',spinning?1:0,...(c?[c.key,c.n||0]:[]),...(g&&sc==='game'?[g.i,g.t,g.phase,g.ci,g.hint,g.turn,g.pn,g.q,g.sp,g.hold]:[]),...(sc==='tiebreak'?[tb.qi,tb.phase]:[])].join('|')};
+  const put=x=>Object.assign(o,x);
+  if(sc==='setup'){const miss=ids().filter(id=>!onPhone(id));return put(miss.length?{m:'Du bist dabei! Wir warten noch auf: '+pmNames(miss)}:{m:'Alle sind da!',a:pmNav()});}
+  if(sc==='intro'&&c){
+    const rd=c.rdy=c.rdy||[], G=GAMES[c.key], x2=!S.noX2&&(!J(pid).x2||c.double.includes(pid)), on=c.double.includes(pid);
+    if(rd.includes(pid)) return put({m:'Du bist bereit. Gleich geht es los.'});
+    return put({m:`Gleich kommt: „${G.name}“. Die Regeln stehen am Fernseher.`,a:[...(x2?[{t:on?'✓ ×2-Joker ist eingesetzt':'×2-Joker einsetzen (einmal pro Show)',s:on?'mint':'',f:()=>{toggleIn(c.double,pid);sfx.click();update();}}]:[]),
+      {t:'Ich bin bereit',s:'gold',f:()=>{rd.push(pid);sfx.tick();if(pmAllIn(rd)){const b=pmTv('.btn.gold.huge');if(b){b.click();return;}}update();}}]});
+  }
+  if(sc==='result'&&c) return put({m:`„${GAMES[c.key].name}“ ist vorbei. Für dich: +${pts(gain(c,pid))}`,a:pmNav()});
+  if(sc==='board') return put(spinning?{m:'Das Glücksrad dreht sich …'}:{m:S.next?`Als Nächstes: ${GAMES[S.next].name}`:'',a:pmNav()});
+  if(sc==='ceremony') return put({a:[{t:'🎉 Konfetti!',s:'',nav:1,f:()=>{confetti(3000);sfx.good();}}]});
+  if(sc!=='game'&&sc!=='tiebreak') return put({a:pmNav()});
+  if(sc==='game'&&PMA[c.key]) return put(PMA[c.key](g,pid));
+  const N=phNow(); if(!N) return put({a:pmNav()});
+  if(c&&c.key==='music'){
+    const bs=[...document.querySelectorAll('main .stage .mu .btn')].filter(b=>!b.disabled&&!b.classList.contains('undo-btn')&&!(N.ask&&N.ready&&/Auflösen/.test(b.textContent)));
+    return put({a:bs.map(b=>({t:b.textContent.trim(),s:b.classList.contains('gold')?'gold':'ghost',nav:1,f:()=>b.click()})),fix:N.ask?null:pmFix('music',g)});
+  }
+  if(N.ask) return o;
+  return put({a:pmNav(),fix:c?pmFix(c.key,g):null});
+}
+let pmLast=0;
+function handleAct(m){
+  if(isRemote()||!PM()||m.sameTab||TRANSPORT!=='peer') return;
+  const pr=ROOM.peers().find(p=>p.peer===m.peer), pid=pr&&pr.presence&&pr.presence.pid, d=m.data||{};
+  if(!S.players.some(p=>p.id===pid)) return;
+  if(d.k==='end'){if(S.screen==='game'&&S.current&&d.key===S.current.key)goResult();return;}
+  const A=pmActs(pid); if(d.id!==A.id){ROOM.push();return;}
+  if(d.k==='inp'){if(A.inp&&typeof d.val==='string'&&d.val.trim())A.inp.f(d.val.slice(0,60));return;}
+  const b=((d.k==='fix'?A.fix:A.a)||[])[d.i]; if(!b||b.t!==d.t){ROOM.push();return;}
+  if(b.nav){const now=performance.now();if(now-pmLast<600)return;pmLast=now;}
+  b.f();
+}
+/* Taktgeber am Fernseher: startet die Uhren, löst auf, wenn alle fertig sind oder die Zeit um ist */
+let DRV={id:'',at:0};
+function pmDrive(){
+  if(isRemote()||!PM()) return;
+  const N=phNow(); if(!N||!N.ask||!N.ready) return;
+  const g=N.g, key=N.c&&N.c.key;
+  if(DRV.id!==N.id){DRV={id:N.id,at:0};if(!T){startTimer(N.G.pt?N.G.pt(g):cfg(key,'pt')||30,()=>update());update();return;}}
+  if(DRV.at===Infinity) return;
+  const A=phAns(g), W=N.G.who(g), all=W.length>0&&W.every(id=>A[id]&&A[id].d);
+  if(!all&&!T&&key==='ladder'&&g.hint<4){g.hint++;sfx.click();startTimer(cfg('ladder','pt'),()=>update());update();return;}
+  if(!all&&T){DRV.at=0;return;}
+  const now=performance.now(); if(!DRV.at){DRV.at=now+(all?1100:800);return;}
+  if(now<DRV.at) return;
+  DRV.at=Infinity;stopTimer();
+  if(N.G.fin) N.G.fin(g); else{const b=pmBtn(/^Auflösen|^Alle fertig|^Zeigen/,'.btn.gold')||(key==='ladder'?null:pmTv('.btn.gold'));if(b)b.click();else if(key==='ladder'){g.phase='reveal';sfx.fanfare();update();}}
+}
+setInterval(pmDrive,250);
+/* nach dem Neuladen des Fernsehers laufen Uhren wieder an */
+function pmResume(){
+  if(!PM()||S.screen!=='game'||!S.current) return;
+  const g=S.current.g;
+  if((g.phase==='ask'||g.phase==='think')&&g.timed) delete g.timed[g.i];
+  if(S.current.key==='draw'&&g.phase==='draw') startTimer(cfg('draw','t'),()=>{if(S.current&&S.current.g===g&&g.phase==='draw')drawEnd(g);});
+}
+function modePicker(){
+  const b=(v,ic,t,s)=>h('button',{class:'mode-b'+((S.mode==='phones')===(v==='phones')?' on':''),'aria-pressed':String((S.mode==='phones')===(v==='phones')),onclick:()=>{S.mode=v;sfx.click();update();if(v==='phones')joinHelp();}},h('span',{class:'mode-i'},ic),h('span',{},h('b',{},t),h('small',{},s)));
+  return h('div',{class:'modes'},b('remote','🎛️','Mit Fernbedienung','Einer steuert, die anderen schreiben auf Zettel oder tippen am Handy.'),b('phones','📱','Jeder mit eigenem Handy','Keine Fernbedienung, alles läuft über die Handys. Dazu gibt es drei neue Spiele.'));
+}
+/* ---- Handy: Karte, Knöpfe, Eingabe, Malfläche ---- */
+let DP=null, fixOpen='', plTm=null, plNote=null;
+function drawPanel(dw){
+  if(DP&&DP.id===dw.id){if(dw.n===0&&DP.st.length&&!DP.down)ROOM.emit('draw',{id:DP.id,all:DP.st}).catch(()=>{});return DP.el;}
+  const p=DP={id:dw.id,st:[],c:0,w:10,down:false,sent:0}, cv=h('canvas',{class:'dr-cv',width:1000,height:700}), x=cv.getContext('2d'); drawAll(cv,[]);
+  const em=d=>ROOM.emit('draw',{id:p.id,...d}).catch(()=>{});
+  const pos=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*1000),Math.round((e.clientY-r.top)/r.height*700)];};
+  const flush=()=>{const s=p.st[p.st.length-1];if(s&&p.sent<s.p.length){em({p:s.p.slice(p.sent)});p.sent=s.p.length;}};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(p.down&&!e.isPrimary)return;flush();try{cv.setPointerCapture(e.pointerId);}catch(_){}p.down=e.pointerId;const s={c:p.c,w:p.c===6?p.w*2.5:p.w,p:pos(e)};p.st.push(s);p.sent=2;em({s});drawLine(x,s);});
+  cv.addEventListener('pointermove',e=>{if(p.down!==e.pointerId)return;const s=p.st[p.st.length-1],n=s.p.length;for(const v of (e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const q=pos(v),k=s.p.length;if(Math.abs(q[0]-s.p[k-2])+Math.abs(q[1]-s.p[k-1])>=3)s.p.push(...q);}if(s.p.length>n)drawLine(x,s,n);});
+  const up=e=>{if(p.down!==e.pointerId)return;flush();p.down=false;setTimeout(renderPlayer,0);};cv.addEventListener('lostpointercapture',up);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  p.iv=setInterval(()=>{if(DP!==p){clearInterval(p.iv);return;}if(p.down)flush();},60);
+  const cols=DCOL.map((c,k)=>h('button',{class:'dr-c'+(k===0?' on':''),style:`background:${c}`,'aria-label':k===6?'Radierer':'Farbe '+(k+1),onclick:()=>{p.c=k;cols.forEach((b,j)=>b.classList.toggle('on',j===k));}},k===6?'🧽':''));
+  const ws=[10,26].map((w,k)=>h('button',{class:'dr-c dr-w'+(k===0?' on':''),'aria-label':k?'Dicker Stift':'Dünner Stift',onclick:()=>{p.w=w;ws.forEach((b,j)=>b.classList.toggle('on',j===k));}},h('i',{style:`width:${k?20:9}px;height:${k?20:9}px`})));
+  p.el=h('div',{class:'dr-p'},cv,h('div',{class:'dr-tools'},cols,ws),h('div',{class:'dr-tools'},h('button',{class:'btn',onclick:()=>{p.st.pop();drawAll(cv,p.st);em({u:1});}},'↶ Strich zurück'),h('button',{class:'btn ghost',onclick:()=>{p.st=[];drawAll(cv,[]);em({x:1});}},'Alles löschen')));
+  return p.el;
+}
+function plAct(pl,d){ROOM.emit('act',{id:pl.aid,...d}).catch(()=>{});try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
+function plParts(pl){
+  const out=[], sec=pl.card;
+  if(sec) out.push(h('div',{class:'card r-secret'},h('div',{class:'kicker'},'🤫 Nur für dich · '+sec.h),h('div',{class:'word',style:'margin:.2em 0'},sec.big),sec.tabu?h('div',{class:'taboo'},sec.tabu.map(f=>h('span',{},f))):null));
+  if(pl.tmr&&!pl.q){const num=h('div',{class:'timer-num',style:'font-size:2.6em'}),bar=h('i',{});plTm={num,bar};out.unshift(h('div',{class:'timer'},num,h('div',{class:'timer-track'},bar)));}
+  return out;
+}
+function plInput(pl){
+  const inp=h('input',{class:'field',id:'pl-ti',type:'text',maxlength:60,autocomplete:'off',autocorrect:'off',spellcheck:'false',enterkeyhint:'send'});
+  const go=()=>{const v=inp.value.trim();if(!v)return;plAct(pl,{k:'inp',val:v});inp.value='';inp.focus();};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
+  plNote=h('p',{class:'pl-st',role:'status'},pl.nt||'');
+  return h('div',{class:'pl-in one'},h('label',{for:'pl-ti'},pl.inp.l,inp),h('button',{class:'btn gold big r-btn',onpointerdown:e=>e.preventDefault(),onclick:go},pl.inp.bt),plNote);
+}
+function plButtons(pl){
+  const out=[], A=pl.a||[], chips=A.map((b,i)=>[b,i]).filter(x=>x[0][1]==='chip'), rest=A.map((b,i)=>[b,i]).filter(x=>x[0][1]!=='chip');
+  const press=(b,i,k)=>()=>plAct(pl,{k,i,t:b[0]});
+  if(chips.length) out.push(h('div',{class:'kicker'},pl.l||''),h('div',{class:'pl-in two'},chips.map(([b,i])=>h('button',{class:'pl-c',style:`--c:${b[2]}`,onclick:press(b,i)},b[0]))));
+  rest.forEach(([b,i])=>out.push(b[1]==='bomb'?h('button',{class:'pl-buzz',onclick:press(b,i)},b[0]):h('button',{class:'btn r-btn '+(b[1]==='ghost'?'ghost':b[1]?'big '+b[1]:''),onclick:press(b,i)},b[0])));
+  if(pl.fix&&pl.fix.length){const d=h('details',{class:'pl-fix'},h('summary',{},'Etwas falsch gewertet?'),h('div',{class:'pl-in one'},pl.fix.map((b,i)=>h('button',{class:'pl-c'+(b[1]?' on':''),onclick:press(b,i,'fix')},b[0]))));
+    d.open=fixOpen===pl.aid;d.addEventListener('toggle',()=>{fixOpen=d.open?pl.aid:'';});out.push(d);}
+  return out;
+}
+setInterval(()=>{if(plTm&&plTm.num.isConnected){const l=Math.max(0,plTm.end-performance.now())/1000;plTm.num.textContent=Math.ceil(l);plTm.bar.style.transform=`scaleX(${plTm.sec?l/plTm.sec:0})`;}},200);
+
+/* =====================================================================
    Start
    ===================================================================== */
 addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-bg').forEach(m=>m.remove());render();}});
-function start(d){ if(d&&Array.isArray(d.players)&&d.screen) S=d; applySet(S.set||0); render(); setTimeout(initRoom,0); }
+function start(d){ if(d&&Array.isArray(d.players)&&d.screen) S=d; applySet(S.set||0); if(!isRemote()&&location.protocol!=='file:'&&!(window.claude&&window.claude.use)) TRANSPORT='peer'; pmResume(); render(); setTimeout(initRoom,0); }
 const hot=window.claude?.hot;
 if(hot&&hot.ready) hot.ready(start); else start();
 </script>
