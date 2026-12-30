@@ -3432,7 +3432,7 @@ function ceremonyView(){
       h('button',{class:'btn',onclick:e=>{const txt='Die große Weihnachtsshow, Endstand:\n'+places.map(p=>`${p.place}. ${nm(p.id)}: ${pts(p.s)}`).join('\n');
         const b=e.currentTarget;navigator.clipboard.writeText(txt).then(()=>{b.textContent='Kopiert ✓';},()=>{modal('Ergebnis',h('textarea',{class:'field',style:'height:12em'},txt));});}},'Ergebnis kopieren'),
       h('button',{class:'btn',onclick:()=>confetti(4000)},'Nochmal Konfetti'),
-      h('button',{class:'btn ghost',onclick:()=>ask('Neue Show starten? Alle Punkte werden gelöscht, die Kandidaten bleiben.',()=>{S=fresh(S);applySet(S.set||0);S.screen='opening';update();})},'Neue Show'))];
+      h('button',{class:'btn ghost',onclick:()=>ask('Neue Show starten? Alle Punkte werden gelöscht, die Kandidaten bleiben.',()=>{S=fresh(S);applySet(S.set||0);S.screen='setup';update();})},'Neue Show'))];
 }
 
 /* =====================================================================
@@ -3614,6 +3614,8 @@ const CODE_CHARS='abcdefghjkmnpqrstuvwxyz23456789';
 const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.append(sc);});}
+/* Bibliotheken liegen neben der Seite; klappt das nicht, kommen sie von außen */
+const loadLib=(file,ext)=>loadScript(file).catch(()=>loadScript(ext));
 function peerOpts(){const ph=QS.get('peerhost');if(ph){const [host,port]=ph.split(':');return {host,port:+port||9000,path:'/',secure:false};}return {};}
 function newCode(){return Array.from({length:6},()=>CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)]).join('');}
 function tvCode(){let c=lsGet('weihnachtsshow.tvcode');if(!c){c=newCode();lsSet('weihnachtsshow.tvcode',c);}return c;}
@@ -3633,15 +3635,18 @@ function busApi(b,extra){return Object.assign({
   connected:()=>b.conn,
   onConnection:f=>{b.connSubs.push(f);setTimeout(()=>f(b.conn));return()=>{};}},extra);}
 async function makePeerDisplay(){
-  await loadScript(PEER_LIB);
-  const b=makeBus(), conns=new Set(); let my={}, code=tvCode(), peer=null;
+  await loadLib('peerjs.min.js',PEER_LIB);
+  const b=makeBus(), conns=new Set(); let my={}, code=tvCode(), peer=null, tries=0;
   const start=()=>{
     peer=new Peer('wxs-'+code,peerOpts());
-    peer.on('open',()=>b.setConn(true));
-    peer.on('disconnected',()=>{b.setConn(false);setTimeout(()=>{try{peer.reconnect();}catch(e){}},2500);});
-    peer.on('error',e=>{if(e&&e.type==='unavailable-id'){code=newCode();lsSet('weihnachtsshow.tvcode',code);try{peer.destroy();}catch(_){} start();}});
+    peer.on('open',()=>{tries=0;b.setConn(true);});
+    peer.on('disconnected',()=>{b.setConn(false);const me=peer;setTimeout(()=>{if(!me.destroyed)try{me.reconnect();}catch(e){}},2500);});
+    peer.on('error',e=>{if(e&&e.type==='unavailable-id'){
+      /* Nach einem Aussetzer ist der alte Code noch kurz belegt: warten, damit niemand neu scannen muss */
+      if(Date.now()-(+lsGet('weihnachtsshow.tvused')||0)<6*3600e3&&tries++<18){try{peer.destroy();}catch(_){} setTimeout(start,4000);return;}
+      code=newCode();lsSet('weihnachtsshow.tvcode',code);try{peer.destroy();}catch(_){} start();}});
     peer.on('connection',c=>{
-      c.on('open',()=>{conns.add(c);c.seen=Date.now();});
+      c.on('open',()=>{conns.add(c);c.seen=Date.now();lsSet('weihnachtsshow.tvused',String(Date.now()));});
       c.on('data',m=>{if(!m||typeof m!=='object')return;c.seen=Date.now();
         if(m.t==='ping'){try{c.send({t:'pong'});}catch(e){}}
         else if(m.t==='presence'){b.map.set(c.connectionId,peerEntry(c.connectionId,m.p));b.peers();tell(c);}
@@ -3660,7 +3665,7 @@ async function makePeerDisplay(){
     presence:async p=>{my={...my,...p};Object.keys(my).forEach(k=>my[k]===null&&delete my[k]);conns.forEach(tell);},push:()=>conns.forEach(tell)});
 }
 async function makePeerRemote(code){
-  await loadScript(PEER_LIB);
+  await loadLib('peerjs.min.js',PEER_LIB);
   const b=makeBus(); let my={}, conn=null, connAt=0, seen=0, status='connecting';
   const peer=new Peer(peerOpts());
   const connect=()=>{
@@ -4123,7 +4128,7 @@ function joinHelp(){
   drawQr(qr,remoteUrl(code,'mit'));
 }
 function drawQr(qr,url){
-  (window.QRCode?Promise.resolve():loadScript(QR_LIB)).then(()=>{qr.replaceChildren();new QRCode(qr,{text:url,width:220,height:220,colorDark:'#2b1d14',colorLight:'#fffaf0'});})
+  (window.QRCode?Promise.resolve():loadLib('qrcode.min.js',QR_LIB)).then(()=>{qr.replaceChildren();new QRCode(qr,{text:url,width:220,height:220,colorDark:'#2b1d14',colorLight:'#fffaf0'});})
     .catch(()=>{qr.replaceChildren(h('p',{class:'muted',style:'margin:0;word-break:break-all'},url));});
 }
 /* ---- Ansicht auf dem Handy des Mitspielers ---- */
@@ -4224,8 +4229,10 @@ function renderPlayer(){
 }
 /* Handy-Bildschirm beim Spielen anlassen */
 let wakeL=null;
-async function keepAwake(){if(!isRemote()||wakeL||!navigator.wakeLock||document.hidden)return;try{wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null;});}catch(e){wakeL=null;}}
+async function keepAwake(){if(wakeL||(!isRemote()&&(S.screen==='setup'||S.screen==='ceremony'))||!navigator.wakeLock||document.hidden)return;try{wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null;});if(document.hidden)wakeL.release();}catch(e){wakeL=null;}}
 addEventListener('pointerdown',()=>keepAwake(),{capture:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake();});
+setInterval(()=>{if(!isRemote())keepAwake();},15000);
 
 /* =====================================================================
    Handy-Modus: Jeder spielt am eigenen Handy, eine Fernbedienung gibt es nicht.
