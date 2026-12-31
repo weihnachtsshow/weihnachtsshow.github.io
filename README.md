@@ -1,6 +1,6 @@
-# Die große Weihnachtsshow
+# Die große Spieleshow
 
-Eine Weihnachts-Gameshow für den Fernseher: mehrere Kandidaten, Glücksrad, 12 Spiele (Quiz, Zettel-, Bühnen- und Paarspiele), Punkteleiste, Treppchen und Siegerehrung.
+Eine Gameshow für den Fernseher: mehrere Kandidaten, Glücksrad, bis zu 20 Spiele (Quiz, Zettel-, Bühnen- und Paarspiele), Punkteleiste, Treppchen und Siegerehrung.
 
 ## Spielen
 
